@@ -1,0 +1,18 @@
+# 빌드 결과물 (CMake / STM32CubeIDE for VS Code)
+build/
+firmware/**/build/
+*.o
+*.d
+*.elf.map
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# 편집기·OS
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
