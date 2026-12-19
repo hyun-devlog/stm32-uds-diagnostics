@@ -16,3 +16,5 @@ __pycache__/
 .vscode/*
 !.vscode/settings.json
 !.vscode/launch.json
+
+docs/project-story.md

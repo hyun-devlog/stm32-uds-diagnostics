@@ -1,0 +1,238 @@
+# 코드 출처 기록
+
+> 코드마다 **어디서 출발했고, 무엇을 왜 바꿨으며, 무엇을 직접 확인했는지**를 기록한다. 블로그의 "참고한 코드와 검증" 단락은 이 문서에서 옮겨 쓴다.
+>
+> 기록 형식: 코드 / 기준 자료 / 기준과 같은 점 / 바꾼 점과 이유 / 직접 확인한 것 / 아직 확인하지 않은 것
+
+---
+
+## CAN 수신 필터와 수신 콜백 (`can_drv.c`, Day 1, 2026-12-19)
+
+### 기준 자료
+
+| 자료 | 위치 | 버전 |
+|---|---|---|
+| ST HAL CAN 드라이버 소스 | [stm32f4xx_hal_driver / Src/stm32f4xx_hal_can.c](https://github.com/STMicroelectronics/stm32f4xx_hal_driver/blob/master/Src/stm32f4xx_hal_can.c) | 드라이버 V1.8.6, 커밋 `fc6e7d8` (2026-12-16) |
+| ST 공식 CAN 예제 | [STM32CubeF4 / Projects/STM324xG_EVAL/Examples/CAN/CAN_Networking/Src/main.c](https://github.com/STMicroelectronics/STM32CubeF4/blob/master/Projects/STM324xG_EVAL/Examples/CAN/CAN_Networking/Src/main.c) | 커밋 `fedbbfd` (2026-12-18) |
+| ST 참조 매뉴얼 | [RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf), bxCAN 장 | 원문 대조 예정 |
+
+### 기준과 같은 점: API와 호출 순서
+
+**API와 호출 순서는 ST 공식 예제의 형태를 그대로 따른다.** HAL 소스 맨 위 주석인 "How to use this driver"에서 안내하는 순서와도 같다.
+
+| 순서 | ST 예제 `CAN_Config()` | 내 코드 `can_drv_init()` |
+|---|---|---|
+| 1. 필터 설정 | `HAL_CAN_ConfigFilter()` | 같음 |
+| 2. CAN 시작 | `HAL_CAN_Start()` | 같음 |
+| 3. 수신 알림 켜기 | `HAL_CAN_ActivateNotification(..., CAN_IT_RX_FIFO0_MSG_PENDING)` | FIFO0 + FIFO1 |
+| 4. 콜백에서 꺼내기 | `HAL_CAN_RxFifo0MsgPendingCallback()` 안에서 `HAL_CAN_GetRxMessage()` | 같음, FIFO1 콜백 추가 |
+| 필터 기본값 | `FilterBank = 0`, `FilterScale = CAN_FILTERSCALE_32BIT`, `SlaveStartFilterBank = 14` | 같음 |
+
+### 바꾼 점과 이유: 설계 결정 D4
+
+**필터 방식, FIFO 분리, 콜백 처리 방식은 프로젝트의 설계 결정 D4(하드웨어 필터 + FIFO 분리 + ISR은 기록만)에 맞춰 변경했다.**
+
+| ST 예제 | 내 코드 | 이유 |
+|---|---|---|
+| `CAN_FILTERMODE_IDMASK` + ID·마스크 모두 0 → 모든 ID 통과 | `CAN_FILTERMODE_IDLIST` + `0x7E0`, `0x7DF`만 | 진단 ID가 아니면 인터럽트 자체가 발생하지 않도록 |
+| 필터 1개, FIFO0만 사용 | 뱅크 0 → FIFO0(`0x7E0`), 뱅크 1 → FIFO1(`0x7DF`) | 수신을 분리하고 FIFO마다 다른 인터럽트 우선순위를 설정하기 위해 (2주차 창문 명령 대비) |
+| 콜백 안에서 바로 처리 (LED 표시) | 기록하고 링 버퍼에 넣은 뒤 바로 반환 | ISR을 짧게 유지하고 처리는 메인 루프에서 수행 |
+| `HAL_CAN_GetRxMessage()` 실패 시 `Error_Handler()`로 멈춤 | 실패하면 반환만 함 | 수신 하나의 실패로 ECU 전체가 멈추지 않도록. 한계: 실패 횟수는 집계하지 않음 |
+| Filter Match Index를 사용하지 않음 | `FilterMatchIndex`를 프레임과 함께 저장 | 어느 필터에 걸렸는지 실험으로 확인하기 위해 |
+| (없음) | 프레임마다 ISR 수신 순번 `n` 기록 | 손실 시험에서 메인 루프가 카운터를 초기화해도 ISR 수신 수를 정확히 계산하기 위해 |
+
+### 직접 확인한 것 (HAL 소스 기준)
+
+1. **`id << 5`의 앞 절반:** `HAL_CAN_ConfigFilter()`는 32비트 스케일일 때 `FR1 = (FilterIdHigh << 16) | FilterIdLow`로 기록한다. 즉, `FilterIdHigh`가 필터 레지스터의 위쪽 16비트(bit 31:16)가 된다.
+2. **콜백 이름:** 실제 함수 이름은 `HAL_CAN_RxFifo0MsgPendingCallback`이다. HAL 주석에는 `RxFIFO0`로 표기되어 있지만 함수 이름과는 다르다.
+3. **IRQ 처리:** `HAL_CAN_IRQHandler()`는 FIFO에 메시지가 남아 있으면(`RF0R`의 `FMP0 != 0`) 콜백을 한 번 호출하고 반환한다. 한 번에 하나씩 꺼내는 구조다.
+4. **수신 방식의 다른 선택지:** HAL 주석은 "콜백에서 바로 꺼내기" 외에도 "알림을 끄고 나중에 꺼낸 뒤 다시 켜기"를 안내한다. 2주차 RTOS 이전 시 검토할 수 있다.
+
+### 실험으로 확인한 것 (2026-12-19, Pi `cansend`/`cangen` + miniterm)
+
+| 항목 | 실험 | 결과 |
+|---|---|---|
+| `0x7E0` → FIFO0, `0x7DF` → FIFO1 | `cansend can0 7E0#...`, `cansend can0 7DF#...` | `FIFO0 cnt=1 id=0x7E0 fmi=0`, `FIFO1 cnt=1 id=0x7DF fmi=0` |
+| FMI는 FIFO마다 따로 번호를 매긴다 | 위 두 프레임의 FMI 비교 | 뱅크 0(FIFO0)과 뱅크 1(FIFO1) 모두 FMI 0 → FIFO별 번호 매기기와 일치 |
+| 진단 ID가 아닌 프레임은 하드웨어에서 버린다 | `cangen can0 -I 123 -L 8 -n 1000 -g 1` | 수신 카운터 변화 없음 (콜백 0회) |
+| `FilterIdLow = 0`이면 RTR 프레임이 걸러진다 | `cansend can0 7E0#R` | 수신 카운터 변화 없음 |
+| 필터와 상관없이 STM32가 ACK를 보낸다 | 위 실험 후 Pi `ip -details -statistics link show can0` | TX 1,003개, TX errors 0, bus-errors 0, ERROR-ACTIVE 유지 |
+| 버스 사용률 약 90%에서도 수신 FIFO가 넘치지 않는다 | 1,000개 × 간격 0 ms (버스 기록 0.248 s) | `isr` 1,000, `fovr` 0 |
+
+### 아직 확인하지 않은 것
+
+| 항목 | 확인 방법 |
+|---|---|
+| `id << 5`의 뒤 절반: 표준 ID(STID[10:0])가 필터 레지스터 bit 31:21에 위치 | RM0090 bxCAN 장, 필터 뱅크 레지스터 구성 그림 (실험상으로는 이 배치로 필터가 정확히 동작함) |
+| FMI 번호 규칙의 문서 근거 | RM0090 "Filter match index" 절 |
+| FIFO에 메시지가 남아 있으면 인터럽트가 다시 들어오는지 | RM0090 "Receive FIFO" 절 |
+
+### 블로그에 옮길 문장 (초안)
+
+> CAN 수신 코드에서 API와 호출 순서는 ST 공식 예제(`CAN_Networking`)의 형태를 그대로 따랐고, 필터 방식(모든 ID 통과 → 진단 ID만 리스트로), FIFO 분리(FIFO0 하나 → 물리 요청은 FIFO0, 기능 요청은 FIFO1), 콜백 처리 방식(콜백에서 처리 → 기록만 하고 반환)은 설계 결정 D4에 맞춰 변경했다. 코드는 ST HAL 소스와 공식 예제로 대조했고, 필터 레지스터 배치와 FMI 번호 규칙은 RM0090과 실제 버스 실험으로 확인했다.
+
+(마지막 문장은 RM0090 대조를 마친 뒤 결과에 맞게 수정한다.)
+
+---
+
+## candump 로그 파서 (`analysis/parse_log.py`, Day 1, 2026-12-19)
+
+### 기준 자료
+
+| 자료 | 위치 | 버전 |
+|---|---|---|
+| python-can `CanutilsLogReader` 소스 | [python-can / can/io/canutils.py](https://github.com/hardbyte/python-can/blob/main/can/io/canutils.py) | python-can 4.6.1 |
+| candump `-L` 로그 형식 | [can-utils / candump.c](https://github.com/linux-can/can-utils/blob/master/candump.c) | 대조 예정 |
+
+### 기준과 같은 점
+
+- 로그 한 줄을 직접 자르지 않고 `can.CanutilsLogReader(path)`로 `can.Message`를 하나씩 읽는다. 시각(`timestamp`), ID(`arbitration_id`), `dlc`, `data`, `is_remote_frame`, `is_error_frame`은 python-can이 해석한 값을 그대로 사용한다.
+
+### 바꾼 점과 이유
+
+| 기준 | 내 코드 | 이유 |
+|---|---|---|
+| `can.Message` 객체의 나열 | pandas DataFrame으로 변환 (`t`, `id`, `dlc`, `data`, `rtr`, `err`, `t_rel`) | 응답 시간·간격·손실률을 표 계산(groupby, diff)으로 구하기 위해 |
+| 절대 시각 | 첫 프레임 기준 상대 시각 `t_rel` 추가 | 그래프 가로축을 0초부터 표시하기 위해 |
+
+### 직접 확인한 것
+
+1. `CanutilsLogReader`는 `(시각) 채널 ID#데이터` 형식을 읽고, `#R`은 원격 프레임(RTR), ID가 3자리를 넘으면 확장 ID로 처리한다 (소스의 `__iter__`).
+2. 샘플 로그(Day 1 ISO-TP 시험 프레임 + `7E0#R`)로 실행해 ID별 개수(0x123 1, 0x321 3, 0x7E0 1)가 맞게 나옴.
+3. Pi에서 기록한 실제 로그로 확인 (2026-12-19):
+   - `day1_isotp.log`: 프레임 3개, 기간 11.467 s, 0x7DF 1 / 0x7E0 2 (RTR 포함)
+   - 고부하 시험 로그 9개: 프레임 수가 모두 송신 수와 같음 (1,000개 × 6개, 96개 × 2개, 1,001개 × 1개)
+
+### 아직 확인하지 않은 것
+
+| 항목 | 확인 방법 |
+|---|---|
+| 에러 프레임이 로그에 어떻게 기록되고 `err`가 True가 되는지 | Day 2 이후 버스 오류 시험 |
+
+---
+
+## 수신 손실 시험: 순번 확인 소비자와 순번 송신기 (Day 1, 2026-12-19)
+
+### 기준 자료
+
+| 자료 | 위치 | 버전 |
+|---|---|---|
+| python-can `SocketcanBus.send()` | [python-can / can/interfaces/socketcan/socketcan.py](https://github.com/hardbyte/python-can/blob/main/can/interfaces/socketcan/socketcan.py) | python-can 4.6.1 |
+| Cortex-M4 DWT 사이클 카운터 정의 (`DWT->CYCCNT`, `CoreDebug->DEMCR`) | 프로젝트 안의 `Drivers/CMSIS/Include/core_cm4.h` | CubeMX가 넣은 CMSIS |
+| bxCAN 수신 FIFO 오버런 플래그 (`CAN_RF0R_FOVR0`) | 프로젝트 안의 `stm32f407xx.h`, RM0090 bxCAN "Receive FIFO" 절 | 대조 예정 |
+
+### 기준과 같은 점
+
+- 송신은 `can.Bus(interface="socketcan", channel="can0")`와 `bus.send(msg, timeout=...)`를 그대로 사용한다.
+- 소스에서 확인한 동작: `timeout`을 주면 송신 큐에 자리가 날 때까지 해당 시간만큼 기다리고, 끝내 자리가 없으면 `can.CanOperationError("Transmit buffer full")`을 발생시킨다. `timeout`이 없으면 바로 실패할 수 있다.
+
+### 바꾼 점과 이유
+
+| 항목 | 내 코드 | 이유 |
+|---|---|---|
+| 송신 데이터 | 앞 4바이트에 순번(리틀 엔디언 uint32) | 수신 측에서 순번의 빈틈으로 손실 프레임 수를 직접 계산할 수 있도록 |
+| 받는 쪽 처리 시간 | `WORK_US`만큼 바쁜 대기 | 이후 ISO-TP·UDS 처리 시간을 모사해 처리 지연 상황을 재현하기 위해 |
+| 카운터 | ISR 수신 수, 메인 루프 처리 수, 순번 빈틈 수, 링 버퍼 버림 수·최대 사용량, FIFO 오버런 횟수 | 손실이 하드웨어(FIFO)에서 발생했는지 소프트웨어에서 발생했는지 구분하기 위해 |
+| ISR 수신 수 계산 | 순번 0 처리 시 프레임의 ISR 수신 순번 `n`으로 기준값(`isr_base`) 설정 | 초기에는 메인 루프에서 카운터를 0으로 초기화해 ISR이 이미 센 첫 프레임이 누락됐음. 수정 후 `isr` = 송신 수 |
+| 비교 방법 | `USE_RING` 값 하나로 링 버퍼 사용 여부 전환 | 나머지 코드를 동일하게 유지하고 조건 하나만 변경하기 위해 |
+
+### 실험으로 확인한 것 (2026-12-19)
+
+| 항목 | 결과 |
+|---|---|
+| 손실 위치 구분 | 모든 조건에서 `isr` = 송신 수, `fovr` = 0 → 손실은 모두 소프트웨어 |
+| 바쁜 대기 1 ms가 실제로 약 1 ms인지 (간접) | 링 버퍼 미적용 0 ms: 버스 0.248 s 동안 `proc` 246. 링 버퍼 적용: 248 + 64 = 312와 측정값 312 일치 |
+| 순번 빈틈(`lost`)의 한계 | 마지막 프레임 손실은 셀 수 없음. 링 버퍼 적용 0 ms에서 `lost` 685 < `drop` 688, 순번 1000 프레임을 추가로 보내자 `lost` 688 |
+| 같은 조건에서 결과가 같은지 | 링 버퍼 적용 0 ms 2회 모두 `proc` 312 / `drop` 688 / `last` 996 |
+| 메인 루프에서 FOVR0을 폴링하면 오버런을 잡는가 | 잡지 못함. ISR 지연 시험에서 ISR 안 `RF0R` 누적값 0x1B(FOVR0 켜짐), 메인 루프 `RF0R` 0x00. 확인을 ISR(FIFO 꺼내기 전)로 옮기자 96회 검출 |
+
+### 아직 확인하지 않은 것
+
+| 항목 | 확인 방법 |
+|---|---|
+| ST-LINK 없이도 DWT 사이클 카운터가 정확히 동작하는지 (직접 측정) | 바쁜 대기 전후 `HAL_GetTick()` 차이를 1,000회 누적해 비교 |
+| `RF0R`에 1을 써서 FOVR0만 지울 때 다른 비트에 영향이 없는지 | RM0090 CAN_RF0R 레지스터 설명 |
+| 32개 몰림 3회의 회차별 값 | 1초 요약 출력에 회차 번호 추가 |
+| FIFO 해제 시 하드웨어에서 FOVR0이 자동으로 해제되는지 | `HAL_CAN_GetRxMessage()` 직후 ISR에서 `RF0R`을 읽어 상태 확인. RM0090의 Receive FIFO 절 및 STM32F40x 에라타 대조 |
+
+---
+
+## 수신 링 버퍼 (`ringbuf.c`, Day 1, 2026-12-19)
+
+### 기준 자료
+
+| 자료 | 위치 | 버전 |
+|---|---|---|
+| Linux 커널 문서 "Circular Buffers" | [kernel.org / core-api / circular-buffers](https://www.kernel.org/doc/html/latest/core-api/circular-buffers.html) | latest (2026-12-18 기준 사본) |
+| `__DMB()` 정의 | 프로젝트 안의 `Drivers/CMSIS/Include/cmsis_gcc.h` | CubeMX가 넣은 CMSIS |
+
+### 기준과 같은 점
+
+- 생산자(ISR)만 head를, 소비자(메인 루프)만 tail을 움직인다. 생산자와 소비자가 하나씩이면 양쪽을 하나의 잠금으로 묶지 않아도 된다.
+- 크기를 2의 거듭제곱으로 설정해 나머지 연산 대신 비트 AND(`& (SIZE-1)`)로 위치를 계산한다.
+- 순서 보장: 생산자는 데이터를 쓴 **뒤** head를 갱신하고, 소비자는 head를 읽은 **뒤** 데이터를 읽고, 다 읽은 **뒤** tail을 갱신한다. 커널 문서의 release/acquire 순서와 같은 위치에 `__DMB()`를 둔다.
+
+### 바꾼 점과 이유
+
+| 커널 문서 | 내 코드 | 이유 |
+|---|---|---|
+| head·tail을 매번 `& (size-1)`로 감아 저장, 한 칸을 항상 비워 가득 참과 빔을 구분 | head·tail을 감지 않고 계속 증가(uint32), 위치만 `& (SIZE-1)`로 계산. `head - tail`이 개수 | 64칸을 모두 사용할 수 있고, 개수 계산이 뺄셈 하나로 끝남. uint32 넘침은 뺄셈에서 자연히 맞음 (2의 거듭제곱 크기 전제) |
+| `smp_store_release()`, `smp_load_acquire()` (다중 CPU용) | Cortex-M `__DMB()` | 단일 코어에서 ISR과 메인 루프 사이의 순서 보장. 컴파일러가 순서를 바꾸지 못하게 하는 역할이 큼 (추정) |
+| 생산자·소비자 각각 spinlock으로 감싼 예제 | 잠금 없음 | 생산자 1개(ISR), 소비자 1개(메인 루프) |
+| 가득 찼을 때의 정책은 사용자 몫 | **새 프레임을 버리고 `dropped`를 집계** | 이미 쌓인 프레임의 순서를 지켜 ISO-TP 재조립이 덜 깨지도록. 버린 개수는 숫자로 기록 |
+| (없음) | 최대 사용량 `hwm` 기록 | 링 버퍼 크기를 측정값으로 정하기 위해 |
+
+### 실험으로 확인한 것 (2026-12-19, `USE_RING 1`)
+
+| 항목 | 결과 |
+|---|---|
+| 가득 차면 새 프레임을 버리고 센다 | 1,000개 × 0 ms: `proc` 312 + `drop` 688 = `isr` 1,000 |
+| `hwm`이 64를 넘지 않는다 | 최대 64 |
+| 순간 몰림을 흡수한다 | 32개 × 0 ms: 손실 0, `hwm` 24 (계산값 32 − 약 8 = 24와 일치) |
+| 송신 간격의 불균일을 흡수한다 | 1,000개 × 1 ms: 링 버퍼 미적용 시 3개 손실 → 적용 시 0, `hwm` 5 |
+| 지속적인 과부하는 막지 못한다 | 1,000개 × 0 ms: 손실률 75.4% → 68.8% |
+| 통계 초기화와 ISR의 순서 | `USE_RING 0` 펌웨어(꺼내는 쪽 없음) 3회차 `drop` 31: 순번 0이 버려진 뒤 메인 루프가 통계를 초기화함 |
+| 메모리 비용 | bss +3,128 B = 링 버퍼 2개 3,104 B (`s_rb` `0xc20`) + 손실 시험 변수 24 B. 프레임 구조체 24 B는 `g_last_rx` `0x30`(2개)으로 확인 |
+
+### 아직 확인하지 않은 것
+
+| 항목 | 확인 방법 |
+|---|---|
+| `__DMB()`가 컴파일러 장벽 역할도 하는지 (`memory` clobber) | `cmsis_gcc.h`의 `__DMB` 정의 확인 |
+| `__DMB()`를 빼면 실제로 문제가 생기는지 | 단일 코어 Cortex-M4에서는 재현이 어려울 수 있음 (추정). 역어셈블로 명령 순서 비교 |
+| 메인 루프가 꺼내는 도중 ISR이 들어오는 경우 | 꺼내기 중간에 일부러 지연을 넣은 시험 |
+| 가득 참 정책(새 프레임 버리기)이 ISO-TP에 더 나은지 | Day 2 멀티 프레임 폭주 시험 |
+
+---
+
+## 손실률 그래프 (`analysis/plot_loss.py`, Day 1, 2026-12-19)
+
+### 기준 자료
+
+| 자료 | 위치 | 버전 |
+|---|---|---|
+| matplotlib 공식 갤러리 "Grouped bar chart with labels" | [matplotlib.org / gallery / barchart](https://matplotlib.org/stable/gallery/lines_bars_and_markers/barchart.html) | 페이지 표기 3.11.2 (Pi 설치 버전과 같음) |
+
+### 기준과 같은 점
+
+- `plt.subplots(layout="constrained")` → `ax.grouped_bar(dict, tick_labels=..., group_spacing=1)` → `bar_containers`마다 `ax.bar_label(padding=3)` 순서.
+
+### 바꾼 점과 이유
+
+| 기준 | 내 코드 | 이유 |
+|---|---|---|
+| `plt.show()` | `matplotlib.use("Agg")` + `fig.savefig()` | 화면 없는 Pi에서 파일로 저장 |
+| 기본 색 | `colors=` 지정, 위·오른쪽 테두리 제거, 옅은 가로 격자 | 두 조건을 색으로 구분하고 막대 값에 눈이 가도록 |
+| 값 그대로 표시 | `fmt="%.1f%%"` | 손실률(%)로 표시 |
+| (해당 없음) | 링 버퍼 쪽 값은 `lost`가 아니라 `drop` | 순번 빈틈으로는 마지막 프레임 손실을 셀 수 없음 (순번 1000 표시 프레임 시험으로 확인) |
+| (해당 없음) | 라벨은 영어 | Pi 기본 글꼴에 한글이 없어 깨질 수 있음 (추정) |
+
+### 직접 확인한 것
+
+- matplotlib 3.11.0에서 실행해 그림이 저장되고 막대 값(75.4 / 68.8 / 0.3 / 0 / 0 / 0 / 71.9 / 0 %)이 `day-1.md` ③ 결과 표와 같음을 확인.
+
+### 아직 확인하지 않은 것
+
+| 항목 | 확인 방법 |
+|---|---|
+| `grouped_bar`가 어느 버전에 추가됐는지 | matplotlib 변경 기록(What's new). 이전 버전에서는 동작하지 않을 수 있음 (추정) |
