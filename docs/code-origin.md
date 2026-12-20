@@ -270,29 +270,32 @@
 
 ### 검증 완료 사항
 
-- **단위시험**: macOS 기반 단위시험 80개 항목 모두 통과
-  - SF·FF·CF 수신
-  - FC 송신 및 BS 기반 수신 흐름 제어
-  - SN 불일치 및 순환 처리
-  - N_Cr 타임아웃 처리
-  - SF·FF·CF 송신
-  - STmin 기반 CF 전송 간격 제어
-  - BS 기반 FC 수신 대기
-  - FC(WT) 처리 및 N_Bs 타임아웃
-  - FC(OVFLW) 및 예약된 Flow Status 처리
-  - CAN 송신 요청 실패 시 재시도
-  - Tick Counter 오버플로우 대응
+- **단위시험 (macOS 호스트, 82개 항목 모두 통과)**
+  - 수신: SF·FF·CF 수신, FC 송신 및 BS 기반 수신 흐름 제어, SN 불일치 및 순환(15 → 0) 처리, N_Cr 타임아웃
+  - 송신: SF·FF·CF 송신, STmin 기반 CF 전송 간격 제어, BS 기반 FC 수신 대기, FC(WT) 처리 및 N_Bs 타임아웃,
+    FC(OVFLW) 및 예약된 Flow Status 처리, CAN 송신 요청 실패 시 재시도
+  - 시각: Tick Counter 오버플로우(약 49.7일) 경계에서의 마감 시각 판정
+- **시험 보완 이력**
+  - 80 → 81개: STmin 간격 수정에 맞춰 CF 전송 시점 확인 수정. ms 시계의 내림 때문에 STmin보다 최대 1 ms 일찍 보낼 수 있어,
+    0이 아닌 간격에 1틱을 더 기다리도록 변경하고 마감 직전(+20틱)에는 보내지 않는지 확인 추가
+  - 81 → 82개: 마감 시각 판정을 단순 크기 비교(`now_ms >= deadline`)로 바꾼 변이 시험(Mutation Testing)이 기존 시험을 모두 통과함을 발견.
+    "시각은 넘침 전, 마감은 넘침 후" 구간 확인을 추가해 해당 변이를 검출하도록 보완
 - **Linux 커널 구현 대조**
-  - FC 송신 시 블록 카운터 초기화(`isotp_send_fc`)
-  - 해당 프레임의 수신 대기 상태가 아닌 경우 CF 및 FC 폐기(`isotp_rcv_cf`, `isotp_rcv_fc`)
-  - 마지막 CF에 한하여 기존 수신 프레임 길이보다 짧은 프레임 허용(`isotp_rcv_cf`)
-  - 예약된 STmin 값에 대해 127 ms 적용(`isotp_rcv_fc`)
-  - 기본 설정에서 최초 FC 수신 시에만 BS 및 STmin 설정(`isotp_rcv_fc`)
-- **펌웨어 빌드 및 링크 결과**
+  - FC 송신 시 블록 카운터 초기화 (`isotp_send_fc`)
+  - 수신 대기 상태가 아닐 때 CF·FC 폐기 (`isotp_rcv_cf`, `isotp_rcv_fc`)
+  - 마지막 CF에 한해 8바이트보다 짧은 프레임 허용 (`isotp_rcv_cf`)
+  - 예약된 STmin 값에 127 ms 적용 (`isotp_rcv_fc`)
+  - 기본 설정에서 최초 FC 수신 시에만 BS·STmin 설정 (`isotp_rcv_fc`)
+- **펌웨어 빌드 및 링크**
   - `isotp.c.obj` 생성 확인 (text 1,988 B)
-  - ISO-TP 관련 함수가 참조되지 않아 `--gc-sections` 옵션에 의해 최종 ELF에서 해당 섹션 제거
-  - `nm` 명령을 통해 최종 ELF에 ISO-TP 관련 심볼이 존재하지 않음을 확인
-  - 펌웨어 메모리 사용량은 Day 1과 동일하게 유지됨
+  - 아직 호출하는 곳이 없어 `--gc-sections`로 최종 ELF에서 제거됨 (`nm` 결과 ISO-TP 심볼 없음)
+  - 펌웨어 메모리 사용량은 Day 1과 동일 (text 16,088 / data 92 / bss 5,204)
+- **메모리 (ARM 타깃, `arm-none-eabi-gcc -mcpu=cortex-m4`)**
+  - `sizeof(isotp_t)` 592 B, `sizeof(isotp_config_t)` 20 B (`nm -S`)
+  - `-fno-short-enums` 적용 시 `sizeof(isotp_t)` 600 B
+  - 호스트(616 B)와의 차이: 포인터 크기(8 B → 4 B), 정렬 및 패딩, `enum` 크기(1 B / 4 B)
+  - 스택(`isotp.c.su`, Debug 빌드): 최장 경로 `isotp_on_can_rx → rx_ff/rx_cf → send_fc → send_frame` 120 B
+    (`_Min_Stack_Size` 1 KB의 약 11.7%, `can_tx`(HAL)·라이브러리 함수 제외)
 
 ### 미검증 사항 및 검증 계획
 
@@ -301,5 +304,4 @@
 | Linux 커널의 1초 타임아웃 설정과 ISO 15765-2의 N_Bs 및 N_Cr 타이밍 요구사항 간의 일치 여부 | ISO 15765-2 표준 원문 또는 신뢰할 수 있는 기술 자료 대조 |
 | Raspberry Pi의 `can-isotp`와 구현한 ISO-TP 모듈 간의 상호운용성 | 보드 복구 후 실제 CAN 버스 기반 ISO-TP 에코 시험 수행 |
 | ISO-TP 모듈을 메인 루프에 연결한 이후의 실제 Flash·RAM 사용량 증가분 및 함수별 스택 사용량 | 연결 전후 `arm-none-eabi-size` 결과 비교, `arm-none-eabi-nm --size-sort -S`로 함수·변수별 크기 확인, `isotp.c.su`로 함수별 스택 사용량 확인 |
-| ARM 타깃 환경에서의 `sizeof(isotp_t)` 측정값 (호스트 환경 측정값: 616 B) | 정적 `isotp_t` 변수 선언 후 `arm-none-eabi-nm -S`로 해당 심볼 크기 확인. 호스트와의 차이는 포인터 크기(8 B → 4 B)와 정렬 여백으로 설명되는지 대조 |
 

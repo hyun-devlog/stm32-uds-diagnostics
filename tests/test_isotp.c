@@ -321,6 +321,8 @@ static void test_rx_timeout_wrap(void)
     uint32_t t0 = 0xFFFFFF00u;                   /* 넘어가기 256 ms 전 */
 
     isotp_on_can_rx(&tp, ff, 8, t0);
+    isotp_poll(&tp, t0 + 10u);                   /* 시각은 아직 안 넘었고 마감(t0+1000)만 넘은 상태 */
+    CHECK(tp.rx_state == RX_WAIT_CF);
     isotp_poll(&tp, t0 + 999u);                  /* 이미 0을 넘은 값 */
     CHECK(tp.rx_state == RX_WAIT_CF);
     isotp_poll(&tp, t0 + 1000u);
