@@ -47,6 +47,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/Src/app/can_drv.c
     Core/Src/app/ringbuf.c
+    Core/Src/app/isotp.c
 )
 
 # Add include paths

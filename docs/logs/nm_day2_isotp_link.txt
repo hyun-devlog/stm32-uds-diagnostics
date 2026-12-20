@@ -1,0 +1,7 @@
+# isotp.c.obj
+   text	   data	    bss	    dec	    hex	filename
+   1988	      0	      0	   1988	    7c4	build/Debug/CMakeFiles/firmware.dir/Core/Src/app/isotp.c.obj
+# firmware.elf
+   text	   data	    bss	    dec	    hex	filename
+  16088	     92	   5204	  21384	   5388	build/Debug/firmware.elf
+# nm grep isotp (empty = removed by --gc-sections)

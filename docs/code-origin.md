@@ -236,3 +236,70 @@
 | 항목 | 확인 방법 |
 |---|---|
 | `grouped_bar`가 어느 버전에 추가됐는지 | matplotlib 변경 기록(What's new). 이전 버전에서는 동작하지 않을 수 있음 (추정) |
+
+---
+
+## ISO-TP (`isotp.c`, Day 2, 2026-12-20)
+
+### 기준 자료
+
+| 자료 | 위치 | 버전 |
+|---|---|---|
+| Linux 커널 ISO-TP 소스 | [net/can/isotp.c](https://github.com/torvalds/linux/blob/master/net/can/isotp.c) | master, 커밋 `1e61db4` (2026-12-20) |
+| Linux 커널 ISO-TP 헤더 | [include/uapi/linux/can/isotp.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/can/isotp.h) | 동일 커밋 기준 |
+| Linux 커널 ISO-TP 문서 | [iso15765-2.rst](https://docs.kernel.org/networking/iso15765-2.html) | 열람일: 2026-12-20 |
+| ISO 15765-2 요약 자료 | [Wikipedia](https://en.wikipedia.org/wiki/ISO_15765-2) | 표준 원문 미확인 |
+
+### 기준 구현과 동일한 사항
+
+- PCI 첫 번째 바이트의 상위 4비트를 기반으로 프레임 유형 판별(SF: `0x0`, FF: `0x1`, CF: `0x2`, FC: `0x3`)
+- Classical CAN 및 Normal Addressing 기준으로 SF_DL이 0이거나 실제 가용 데이터 길이를 초과하는 경우 해당 프레임 폐기(`isotp_rcv_sf`)
+- SF 수신 시 진행 중인 멀티 프레임 수신 중단 및 수신 상태 초기화(`isotp_rcv_sf`의 상태 초기화 로직)
+- 기본 패딩 값 `0xCC` 및 FC 수신 대기 타임아웃 1초 적용(`isotp.h`, `ISOTP_FC_TIMEOUT`)
+
+### 기준 구현과의 차이 및 설계 근거
+
+| Linux 커널 구현 | 프로젝트 구현 | 설계 근거 |
+|---|---|---|
+| Socket, `hrtimer`, `skb` 사용 | CAN 송신 기능은 함수 포인터로 주입하고, 현재 시각은 함수 인자(`now_ms`)로 전달받으며, `isotp_poll()`에서 타임아웃 만료 시점 확인 | HAL 의존성 제거(D5) 및 호스트 기반 단위시험 지원(D20) |
+| 필요한 경우 수신 버퍼 동적 확장 | 구조체 내부에 256 B 크기의 고정 버퍼 할당, 수신 용량 초과 시 FC(OVFLW) 전송 | 동적 메모리 할당 배제 및 메모리 사용량 고정(D15) |
+| CAN FD, Extended Addressing, 32비트 FF 길이 표현 지원 | Classical CAN(최대 8바이트), Normal Addressing, 12비트 FF 길이 표현만 지원 | 대상 하드웨어(bxCAN) 및 프로젝트의 진단 통신 요구사항에 맞춰 구현 범위 제한 |
+| STmin 기반 CF 전송 간격 제어 | 고해상도 타이머(`hrtimer`)를 활용하여 µs 단위의 STmin 처리 | 1 ms 해상도의 시간 카운터(`HAL_GetTick()`) 사용. STmin `0xF1~0xF9`는 1 ms로 올림하고, 0이 아닌 전송 간격에는 1틱의 보정 시간 추가 | ms 단위 시간 카운터의 양자화 오차로 인해 `now + gap`만으로는 실제 대기 시간이 설정된 간격보다 최대 1 ms 미만으로 짧아질 수 있음. 단위시험 작성 과정에서 해당 문제를 발견하고 보정 로직 적용 후 총 81개 검증 항목 통과 |
+| FC(CTS) 수신 후 CAN 프레임의 송신 완료(Echo)를 기반으로 후속 CF 전송 | `isotp_poll()` 호출당 최대 1개의 CF 전송. CAN 송신 요청 실패 시 동일한 CF 재시도 | bxCAN의 송신 메일박스 용량(3개) 고려 및 SN 연속성 유지. SN 불일치 시 수신 측에서 메시지 재조립을 중단하므로 송신 요청 성공 여부에 따라 SN 갱신 |
+| 송신 오류 원인을 소켓 오류 코드(`ECOMM`, `EMSGSIZE`, `EBADMSG`)로 전달 | 오류 유형별 카운터(`err_timeout_bs`, `err_fc_ovflw`, `err_fc_bad`)를 통해 구분 | 소켓 인터페이스가 없는 임베디드 환경에서 오류 유형별 발생 횟수를 기록하여 장애 원인 분석 지원 |
+
+### 검증 완료 사항
+
+- **단위시험**: macOS 기반 단위시험 80개 항목 모두 통과
+  - SF·FF·CF 수신
+  - FC 송신 및 BS 기반 수신 흐름 제어
+  - SN 불일치 및 순환 처리
+  - N_Cr 타임아웃 처리
+  - SF·FF·CF 송신
+  - STmin 기반 CF 전송 간격 제어
+  - BS 기반 FC 수신 대기
+  - FC(WT) 처리 및 N_Bs 타임아웃
+  - FC(OVFLW) 및 예약된 Flow Status 처리
+  - CAN 송신 요청 실패 시 재시도
+  - Tick Counter 오버플로우 대응
+- **Linux 커널 구현 대조**
+  - FC 송신 시 블록 카운터 초기화(`isotp_send_fc`)
+  - 해당 프레임의 수신 대기 상태가 아닌 경우 CF 및 FC 폐기(`isotp_rcv_cf`, `isotp_rcv_fc`)
+  - 마지막 CF에 한하여 기존 수신 프레임 길이보다 짧은 프레임 허용(`isotp_rcv_cf`)
+  - 예약된 STmin 값에 대해 127 ms 적용(`isotp_rcv_fc`)
+  - 기본 설정에서 최초 FC 수신 시에만 BS 및 STmin 설정(`isotp_rcv_fc`)
+- **펌웨어 빌드 및 링크 결과**
+  - `isotp.c.obj` 생성 확인 (text 1,988 B)
+  - ISO-TP 관련 함수가 참조되지 않아 `--gc-sections` 옵션에 의해 최종 ELF에서 해당 섹션 제거
+  - `nm` 명령을 통해 최종 ELF에 ISO-TP 관련 심볼이 존재하지 않음을 확인
+  - 펌웨어 메모리 사용량은 Day 1과 동일하게 유지됨
+
+### 미검증 사항 및 검증 계획
+
+| 검증 항목 | 검증 방법 |
+|---|---|
+| Linux 커널의 1초 타임아웃 설정과 ISO 15765-2의 N_Bs 및 N_Cr 타이밍 요구사항 간의 일치 여부 | ISO 15765-2 표준 원문 또는 신뢰할 수 있는 기술 자료 대조 |
+| Raspberry Pi의 `can-isotp`와 구현한 ISO-TP 모듈 간의 상호운용성 | 보드 복구 후 실제 CAN 버스 기반 ISO-TP 에코 시험 수행 |
+| ISO-TP 모듈을 메인 루프에 연결한 이후의 실제 Flash·RAM 사용량 증가분 및 함수별 스택 사용량 | 연결 전후 `arm-none-eabi-size` 결과 비교, `arm-none-eabi-nm --size-sort -S`로 함수·변수별 크기 확인, `isotp.c.su`로 함수별 스택 사용량 확인 |
+| ARM 타깃 환경에서의 `sizeof(isotp_t)` 측정값 (호스트 환경 측정값: 616 B) | 정적 `isotp_t` 변수 선언 후 `arm-none-eabi-nm -S`로 해당 심볼 크기 확인. 호스트와의 차이는 포인터 크기(8 B → 4 B)와 정렬 여백으로 설명되는지 대조 |
+
