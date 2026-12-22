@@ -42,12 +42,13 @@
 | ECUReset | `0x11` | | | | | 구현 예정 (Day 6) |
 | ClearDiagnosticInformation | `0x14` | | | | | 구현 예정 (Day 5~) |
 | ReadDTCInformation | `0x19` | | | | | 구현 예정 (Day 5~) |
-| ReadDataByIdentifier | `0x22` | | | | | 구현 예정 (Day 4) |
+| ReadDataByIdentifier | `0x22` | O | O | (Day 16) | 아니요 (DID별 세션 접근 조건은 6절 참조) | 구현 (Day 4) |
 | SecurityAccess | `0x27` | | | | | 구현 예정 (Day 16) |
 | TesterPresent | `0x3E` | O | O | (Day 16) | 아니요 | 구현 완료 (서브 기능 `0x00`) |
 
 - 서브 기능 바이트의 최상위 비트(Bit 7, `0x80`)는 긍정 응답 억제 비트(`suppressPosRspMsgIndicationBit`)로 처리한다.
 - 구현 예정인 서비스의 세션별 지원 여부 및 보안 접근 조건은 해당 서비스의 구현 단계에서 정의한다.
+- `0x22` 서비스는 기본 및 확장 진단 세션에서 모두 허용하며, 개별 DID의 읽기 접근 조건은 6절에서 정의한다. 요청한 DID가 모두 현재 진단 세션에서 접근 불가능한 경우, 서비스 자체는 허용되므로 NRC `0x7F`가 아닌 `0x31`을 반환한다.
 
 ## 4. 서비스별 요구사항 (Day 3~)
 
@@ -59,6 +60,10 @@
 | `REQ-DIAG-005` | ECU는 서브 기능의 `suppressPosRspMsgIndicationBit`가 1로 설정된 경우 긍정 응답을 억제해야 한다. 부정 응답에는 해당 비트에 따른 응답 억제를 적용하지 않아야 하며, 기능 주소 기반 요청에 대한 별도의 응답 억제 규칙은 `REQ-DIAG-007`을 따라야 한다. | AUTOSAR `SWS_Dcm_00200` | `test_dsc_suppressed_still_changes_session`, `test_mixed_errors` |
 | `REQ-DIAG-006` | ECU는 5절에서 정의한 NRC 판정 순서에 따라 진단 요청을 검증하고, 최초로 충족하지 못한 검증 조건에 해당하는 NRC를 반환해야 한다. 단, 기능 주소 기반 요청에 대한 응답 억제 규칙은 `REQ-DIAG-007`을 따라야 한다. | AUTOSAR `SWS_Dcm_00827`, D8 | `test_single_errors`, `test_mixed_errors` |
 | `REQ-DIAG-007` | ECU는 기능 주소(`0x7DF`)로 수신한 진단 요청의 처리 결과가 NRC `0x11`, `0x12`, `0x31`, `0x7E`, `0x7F` 중 하나에 해당하는 경우 부정 응답을 억제해야 한다. | AUTOSAR `SWS_Dcm_00001` | `test_functional_suppression` |
+| `REQ-DIAG-008` | ECU는 `22 <DID 2B> [<DID 2B> ...]` 요청(DID 1~4개)을 수신하면, 읽기 가능한 각 DID에 대해 요청 순서대로 `<DID 2B> <데이터>`를 구성하여 `62`로 시작하는 긍정 응답을 반환해야 한다. 요청 길이가 `1 + 2×n`(1 ≤ n ≤ 4)을 충족하지 않으면 NRC `0x13`, 요청한 DID를 모두 읽을 수 없으면 NRC `0x31`, 전체 응답 길이가 `UDS_RSP_MAX`(256 B)를 초과하면 NRC `0x14`를 반환해야 한다. 단, 기능 주소 기반 요청에 대한 NRC 억제 규칙은 `REQ-DIAG-007`을 따라야 한다. | AUTOSAR Dcm 요구사항 `SWS_Dcm_01335`(허용 DID 개수 초과 시 NRC `0x13`), `SWS_Dcm_00438`(요청한 모든 DID가 미지원인 경우 NRC `0x31`), `SWS_Dcm_00434`(요청한 모든 DID를 현재 세션에서 읽을 수 없는 경우 NRC `0x31`)를 정의 근거로 적용한다. 요청 길이 형식(`1 + 2×n`) 검사, 일부 DID에 대한 읽기 불가 시 해당 DID를 응답에서 제외하는 처리 방식, 응답 길이 초과 시 NRC `0x14` 반환 조건은 해당 절에서 명시적인 근거를 확인하지 못했으므로 프로젝트의 설계 가정으로 정의한다. | `test_rdbi_length`, `test_rdbi_unknown_did`, `test_rdbi_multi`, `test_rdbi_partial` |
+| `REQ-DIAG-009` | ECU는 기본 및 확장 진단 세션에서 `22 F1 90` 요청을 수신하면 17 B의 ASCII 형식 VIN 데이터를 포함하여 `62 F1 90 <VIN 17B>` 형식으로 긍정 응답을 반환해야 한다. | ISO 14229-1 표준 DID(`VINDataIdentifier`) | `test_rdbi_vin` |
+| `REQ-DIAG-010` | ECU는 기본 및 확장 진단 세션에서 `22 F1 95` 요청을 수신하면 8 B의 ASCII 형식 소프트웨어 버전 데이터를 포함하여 `62 F1 95 <버전 8B>` 형식으로 긍정 응답을 반환해야 한다. | ISO 14229-1 표준 DID(`systemSupplierECUSoftwareVersionNumber`), 데이터 길이 및 인코딩 방식은 프로젝트 정의 | `test_rdbi_sw_version` |
+| `REQ-DIAG-011` | ECU는 확장 진단 세션에서 `22 01 01` 요청을 수신하면 창문 위치(0~100 %)를 1 B 데이터로 인코딩하여 `62 01 01 <위치 1B>` 형식으로 긍정 응답을 반환해야 한다. 기본 진단 세션에서 동일한 요청을 수신하면 NRC `0x31`을 반환해야 한다. 단, 기능 주소 기반 요청에 대한 NRC 억제 규칙은 `REQ-DIAG-007`을 따라야 한다. | 프로젝트 설계 결정(진단 세션별 DID 접근 조건 검증용) | `test_rdbi_window_pos_session` |
 
 ## 5. NRC 판정 순서 (Day 3)
 
@@ -83,7 +88,16 @@
 
 | DID | 데이터 항목명 | 데이터 길이 | 데이터 형식 | 읽기 허용 세션 | 요구사항 ID |
 |---|---|---|---|---|---|
-| | | | | | |
+| `0xF190` | VIN (차대번호) | 17 B | ASCII, 학습용 모의 VIN | 기본, 확장 | `REQ-DIAG-009` |
+| `0xF195` | 공급사 ECU 소프트웨어 버전 | 8 B | ASCII, `SW 0.4.0` | 기본, 확장 | `REQ-DIAG-010` |
+| `0x0101` | 창문 위치 (모의 센서) | 1 B | 부호 없는 정수, 0~100 (%) | 확장 | `REQ-DIAG-011` |
+
+- 서비스 공통 규칙(요청 및 응답 형식, NRC 반환 조건)은 4절의 `REQ-DIAG-008`을 따른다.
+- `0xF190`과 `0xF195`는 ISO 14229-1에서 정의한 표준 DID이며, `0x0101`은 제조사 정의 범위에서 선정한 프로젝트 전용 DID이다.
+- 정의 근거 및 한계:
+  - 요청한 DID 중 일부를 읽을 수 없는 경우, 해당 DID를 응답에서 제외하고 읽기 가능한 DID의 데이터만 포함하여 긍정 응답을 반환한다. 해당 처리 정책은 표준 원문과 대조하지 못했으므로 설계 가정으로 정의했으며, 공개된 UDS 서버 구현(`driftregion/iso14229`)과 비교하여 검증한다. `udsoncan`은 다중 DID 응답 해석 및 클라이언트 상호운용성 검증에 활용한다.
+  - 현재 DID 정의 테이블에서 동일 DID의 중복 요청을 허용한다고 가정할 경우, 최대 응답 길이는 `1 + 4 × (2 + 17) = 77 B`이다. 이는 `UDS_RSP_MAX`(256 B) 이내이므로 현재 정의된 DID 및 요청 개수 제한에서는 NRC `0x14`의 반환 조건이 발생하지 않는다.
+  - NRC `0x14` 판정 로직은 향후 DID 추가 및 응답 데이터 길이 증가에 대비한 방어적 구현이다. 시험용 DID를 주입하여 응답 버퍼 용량 초과 조건을 검증하기 전까지 요구사항 추적표에서 해당 검증 항목을 **미검증**으로 표시한다.
 
 ## 7. DTC 정의 (Day 5~)
 

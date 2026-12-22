@@ -25,6 +25,10 @@
 
 #define UDS_RSP_MAX 256u /* 응답 최대 길이: ISO-TP 버퍼(ISOTP_BUF_SIZE)와 같게 */
 
+#define UDS_NRC_RTL 0x14u /* responseTooLong */                                             /* UDS_NRC_IMLOIF 아래 */
+#define UDS_NRC_ROOR 0x31u /* requestOutOfRange */                                          /* UDS_NRC_SFNSIAS 위 */
+#define UDS_RDBI_MAX_DID 4u /* 0x22 한 요청의 DID 개수 상한 (AUTOSAR DcmDspMaxDidToRead) */ /* UDS_RSP_MAX 아래 */
+
 typedef struct
 {
   uint8_t session;      /* 현재 세션 */

@@ -3,6 +3,11 @@
 #include <stdio.h>
 #include <string.h>
 #include "app/uds.h"
+#include "app/did.h"
+
+/* "지원하지 않는 서비스" 시험에 쓰는 SID.
+   구현 계획(Day 1~21)에 없는 서비스를 고른다. 서비스를 추가하면 여기부터 확인 */
+#define SID_UNSUPPORTED 0x23u   /* ReadMemoryByAddress */
 
 static int g_checks, g_fails;
 #define CHECK(c) do { g_checks++; if (!(c)) { g_fails++; \
@@ -12,6 +17,12 @@ static int g_checks, g_fails;
 static uint8_t  g_rsp[UDS_RSP_MAX];
 static uint16_t g_rsp_len;
 static int      g_sent;
+
+/* ---- 0x22 ReadDataByIdentifier (REQ-DIAG-008~011) ----
+   기대값은 did.c가 아니라 diag-spec 6절에서 가져온다 */
+static const uint8_t k_exp_vin[17] = { 'L','R','N','U','D','S','1','2','3','4','5','6','7','8','9','0','1' };
+static const uint8_t k_exp_ver[8]  = { 'S','W',' ','0','.','4','.','0' };
+
 
 /* 요청 하나를 보내고 응답을 g_rsp에 받는다 */
 static void req(uds_t *u, const uint8_t *r, uint16_t n, uint8_t functional, uint32_t now)
@@ -145,8 +156,8 @@ static void test_single_errors(void)
 {
     uds_t u; uds_init(&u);
 
-    req(&u, (const uint8_t[]){ 0x22, 0xF1, 0x90 }, 3, 0, 0);
-    CHECK(nrc_is(0x22, UDS_NRC_SNS));              /* 미지원 SID */
+    req(&u, (const uint8_t[]){ SID_UNSUPPORTED, 0xF1, 0x90 }, 3, 0, 0);
+    CHECK(nrc_is(SID_UNSUPPORTED, UDS_NRC_SNS));   /* 미지원 SID */
 
     req(&u, (const uint8_t[]){ 0x10 }, 1, 0, 0);
     CHECK(nrc_is(0x10, UDS_NRC_IMLOIF));           /* 서브 기능 없음 */
@@ -167,8 +178,8 @@ static void test_mixed_errors(void)
 {
     uds_t u; uds_init(&u);
 
-    req(&u, (const uint8_t[]){ 0x22, 0xF1 }, 2, 0, 0);
-    CHECK(nrc_is(0x22, UDS_NRC_SNS));              /* SID(1) > 길이 */
+    req(&u, (const uint8_t[]){ SID_UNSUPPORTED, 0xF1 }, 2, 0, 0);
+    CHECK(nrc_is(SID_UNSUPPORTED, UDS_NRC_SNS));   /* SID(1) > 길이 */
 
     req(&u, (const uint8_t[]){ 0x10, 0x05, 0x00 }, 3, 0, 0);
     CHECK(nrc_is(0x10, UDS_NRC_SFNS));             /* 서브 기능(5) > 전체 길이(7) */
@@ -188,7 +199,7 @@ static void test_functional_suppression(void)
 {
     uds_t u; uds_init(&u);
 
-    req(&u, (const uint8_t[]){ 0x22, 0xF1 }, 2, 1, 0);
+    req(&u, (const uint8_t[]){ SID_UNSUPPORTED, 0xF1 }, 2, 1, 0);
     CHECK(g_sent == 0);                            /* 0x11 억제 */
 
     req(&u, (const uint8_t[]){ 0x10, 0x05 }, 2, 1, 0);
@@ -219,6 +230,108 @@ static void test_s3_restarted_by_negative_request(void)
     CHECK(u.session == UDS_SESSION_DEFAULT);
 }
 
+/* 응답의 off 위치부터 <DID 2B> <데이터>가 있는가 */
+static int has_did_at(uint16_t off, uint16_t did, const uint8_t *data, uint16_t n)
+{
+    return g_rsp_len >= off + 2u + n &&
+           g_rsp[off] == (uint8_t)(did >> 8) && g_rsp[off + 1u] == (uint8_t)(did & 0xFFu) &&
+           memcmp(&g_rsp[off + 2u], data, n) == 0;
+}
+
+static void test_rdbi_vin(void)                       /* REQ-DIAG-009 */
+{
+    uds_t u; uds_init(&u);
+
+    req(&u, (const uint8_t[]){ 0x22, 0xF1, 0x90 }, 3, 0, 0);      /* 기본 세션 */
+    CHECK(g_sent == 1 && g_rsp[0] == 0x62 && g_rsp_len == 1 + 2 + 17);
+    CHECK(has_did_at(1, 0xF190, k_exp_vin, 17));
+
+    req(&u, (const uint8_t[]){ 0x10, 0x03 }, 2, 0, 0);            /* 확장 세션 */
+    req(&u, (const uint8_t[]){ 0x22, 0xF1, 0x90 }, 3, 0, 0);
+    CHECK(has_did_at(1, 0xF190, k_exp_vin, 17));
+}
+
+static void test_rdbi_sw_version(void)                /* REQ-DIAG-010 */
+{
+    uds_t u; uds_init(&u);
+
+    req(&u, (const uint8_t[]){ 0x22, 0xF1, 0x95 }, 3, 0, 0);
+    CHECK(g_sent == 1 && g_rsp[0] == 0x62 && g_rsp_len == 1 + 2 + 8);
+    CHECK(has_did_at(1, 0xF195, k_exp_ver, 8));
+}
+
+static void test_rdbi_window_pos_session(void)        /* REQ-DIAG-011 */
+{
+    uds_t u; uds_init(&u);
+    did_set_window_pos(42);
+
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x01 }, 3, 0, 0);      /* 기본 세션: 읽기 불가 */
+    CHECK(nrc_is(0x22, UDS_NRC_ROOR));
+
+    req(&u, (const uint8_t[]){ 0x10, 0x03 }, 2, 0, 0);
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x01 }, 3, 0, 0);      /* 확장 세션: 읽기 가능 */
+    CHECK(rsp_is((const uint8_t[]){ 0x62, 0x01, 0x01, 42 }, 4));
+
+    did_set_window_pos(150);                                       /* 범위 밖 → 100으로 */
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x01 }, 3, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x62, 0x01, 0x01, 100 }, 4));
+}
+
+static void test_rdbi_length(void)                    /* REQ-DIAG-008: 1 + 2n */
+{
+    uds_t u; uds_init(&u);
+
+    req(&u, (const uint8_t[]){ 0x22 }, 1, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_IMLOIF));                           /* DID 없음 */
+    req(&u, (const uint8_t[]){ 0x22, 0xF1 }, 2, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_IMLOIF));                           /* DID 반쪽 */
+    req(&u, (const uint8_t[]){ 0x22, 0xF1, 0x90, 0x00 }, 4, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_IMLOIF));                           /* 1바이트 남음 */
+    req(&u, (const uint8_t[]){ 0x22, 0x12, 0x34, 0x56 }, 4, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_IMLOIF));                           /* 없는 DID여도 길이가 먼저 */
+}
+
+static void test_rdbi_unknown_did(void)               /* REQ-DIAG-008: 0x31, REQ-DIAG-007 */
+{
+    uds_t u; uds_init(&u);
+
+    req(&u, (const uint8_t[]){ 0x22, 0x12, 0x34 }, 3, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_ROOR));
+    req(&u, (const uint8_t[]){ 0x22, 0x12, 0x34 }, 3, 1, 0);      /* 기능 주소: 0x31 억제 */
+    CHECK(g_sent == 0);
+}
+
+static void test_rdbi_multi(void)                     /* REQ-DIAG-008: 순서, 상한 */
+{
+    uds_t u; uds_init(&u);
+    did_set_window_pos(7);
+
+    req(&u, (const uint8_t[]){ 0x10, 0x03 }, 2, 0, 0);
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x01, 0xF1, 0x95 }, 5, 0, 0);   /* 요청 순서대로 */
+    CHECK(g_sent == 1 && g_rsp[0] == 0x62 && g_rsp_len == 1 + 3 + 10);
+    CHECK(has_did_at(1, 0x0101, (const uint8_t[]){ 7 }, 1));
+    CHECK(has_did_at(4, 0xF195, k_exp_ver, 8));
+
+    req(&u, (const uint8_t[]){ 0x22, 0xF1,0x90, 0xF1,0x95, 0x01,0x01, 0xF1,0x90 }, 9, 0, 0);
+    CHECK(g_sent == 1 && g_rsp_len == 1 + 19 + 10 + 3 + 19);      /* 4개: 상한 안 */
+
+    req(&u, (const uint8_t[]){ 0x22, 0xF1,0x90, 0xF1,0x95, 0x01,0x01, 0xF1,0x90, 0xF1,0x95 }, 11, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_IMLOIF));                           /* 5개: 상한 초과 */
+}
+
+static void test_rdbi_partial(void)                   /* REQ-DIAG-008: 일부만 읽기 가능 (설계 가정) */
+{
+    uds_t u; uds_init(&u);
+
+    req(&u, (const uint8_t[]){ 0x22, 0xF1, 0x90, 0x01, 0x01 }, 5, 0, 0);   /* 기본 세션 */
+    CHECK(g_sent == 1 && g_rsp_len == 1 + 2 + 17);                 /* 0x0101은 빠짐 */
+    CHECK(has_did_at(1, 0xF190, k_exp_vin, 17));
+
+    req(&u, (const uint8_t[]){ 0x22, 0x12, 0x34, 0xF1, 0x95 }, 5, 0, 0);   /* 없는 DID가 앞 */
+    CHECK(g_sent == 1 && g_rsp_len == 1 + 2 + 8);
+    CHECK(has_did_at(1, 0xF195, k_exp_ver, 8));
+}
+
 int main(void)
 {
     printf("test_dsc_extended\n");                         test_dsc_extended();
@@ -234,6 +347,13 @@ int main(void)
     printf("test_mixed_errors\n");                         test_mixed_errors();
     printf("test_functional_suppression\n");               test_functional_suppression();
     printf("test_s3_restarted_by_negative_request\n");     test_s3_restarted_by_negative_request();
+    printf("test_rdbi_vin\n");                             test_rdbi_vin();
+    printf("test_rdbi_sw_version\n");                      test_rdbi_sw_version();
+    printf("test_rdbi_window_pos_session\n");              test_rdbi_window_pos_session();
+    printf("test_rdbi_length\n");                          test_rdbi_length();
+    printf("test_rdbi_unknown_did\n");                     test_rdbi_unknown_did();
+    printf("test_rdbi_multi\n");                           test_rdbi_multi();
+    printf("test_rdbi_partial\n");                         test_rdbi_partial();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;
