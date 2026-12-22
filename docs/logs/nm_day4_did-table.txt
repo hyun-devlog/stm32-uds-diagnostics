@@ -1,0 +1,59 @@
+# Day 4 DID 표: nm / size 결과
+Tue Dec 22 21:03:27 KST 2026
+arm-none-eabi-gcc (GNU Tools for STM32 15.3.rel2.20261015-0600) 15.3.1 20260627
+
+## arm-none-eabi-nm -S did.o
+00000000 0000001a T did_allowed
+00000000 00000034 T did_find
+00000000 00000010 T did_set_window_pos
+00000000 00000018 r k_dids
+00000000 00000009 r k_sw_version
+00000000 00000012 r k_vin
+00000000 00000010 t read_sw_version
+00000000 0000001c t read_vin
+00000000 0000000c t read_window_pos
+00000000 00000001 b s_window_pos
+
+## arm-none-eabi-size -A did.o
+/tmp/did.o  :
+section                    size   addr
+.text                         0      0
+.data                         0      0
+.bss                          0      0
+.text.read_window_pos        12      0
+.text.read_sw_version        16      0
+.text.read_vin               28      0
+.text.did_find               52      0
+.text.did_allowed            26      0
+.text.did_set_window_pos     16      0
+.rodata.k_dids               24      0
+.bss.s_window_pos             1      0
+.rodata.k_sw_version          9      0
+.rodata.k_vin                18      0
+.comment                     68      0
+.ARM.attributes              46      0
+Total                       316
+
+
+
+## firmware.elf (진단 모드, 0x22 연결 후)
+   text	   data	    bss	    dec	    hex	filename
+  20592	     92	   6332	  27016	   6988	firmware/build/Debug/firmware.elf
+
+20000060 00000018 b object.0
+200011b8 00000018 b s_st
+20000080 00000028 B hcan1
+20000d28 00000030 B g_last_rx
+200000a8 00000048 B huart1
+20000010 0000004c D _impure_data
+20000fb8 00000100 b s_req
+200010b8 00000100 b s_rsp
+200011d0 00000138 B __sf
+20000d5c 00000250 b s_tp
+20001318 00000600 B _end
+200000f4 00000c20 b s_rb
+
+0800501c 00000018 r k_dids
+08005010 00000009 r k_sw_version
+08004ffc 00000012 r k_vin
+20000d58 00000001 b s_window_pos
