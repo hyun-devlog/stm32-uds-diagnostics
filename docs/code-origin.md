@@ -354,3 +354,128 @@
 | 형식 검사 세부 판정 순서 및 부정 응답이 발생하는 요청에 대한 S3 타이머 재시작 정책의 ISO 14229-1/-2 적합성 | 표준 원문 또는 신뢰할 수 있는 기술 자료와 대조 |
 | 실제 보드에서의 S3 타임아웃에 따른 기본 진단 세션 복귀 시점 | 보드 복구 이후 `candump` 타임스탬프와 세션별 접근 조건이 설정된 후속 요청의 응답을 비교하여 복귀 시점의 범위 확인 |
 | `udsoncan` 클라이언트와의 상호운용성 | Day 4 Tester 구현 이후 `udsoncan`을 통해 동일한 진단 요청을 전송하고 응답 해석 결과를 교차 검증 |
+
+---
+
+## DID 표 (`did.h`, `did.c`)
+
+### 기준 자료
+
+- [AUTOSAR SWS Diagnostic Communication Manager R20-11](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf): DID 설정(`DcmDspDid`, `DcmDspData`) 및 읽기 콜백(`ReadData`) 구조
+- [driftregion/iso14229](https://github.com/driftregion/iso14229): C 언어로 작성된 오픈소스 UDS 서버 구현
+- [udsoncan ReadDataByIdentifier](https://udsoncan.readthedocs.io/en/latest/udsoncan/services.html#readdatabyidentifier): 진단기 측 ReadDataByIdentifier 처리 방식 교차 확인
+
+### 기준과 같은 점
+
+- DID 번호, 데이터 길이, 읽기 함수를 하나의 항목으로 구성하여 테이블로 관리한다. 이는 AUTOSAR의 `DcmDspDid`, `DcmDspData` 및 `ReadData` 콜백 구조와 유사하다.
+- DID별 읽기 허용 세션을 정의한다. 이는 AUTOSAR의 `DcmDspDidRead`에서 세션 접근 조건을 참조하는 구조와 유사하다.
+
+### 바꾼 점과 이유
+
+- AUTOSAR에서는 설정 도구를 통해 DID 테이블을 생성하지만, 이 프로젝트에서는 테이블을 직접 작성하고 `_Static_assert`로 데이터 길이를 검사한다. 별도의 설정 도구 없이 발생할 수 있는 설정 오류를 컴파일 단계에서 방지하기 위해서다.
+- 보안 접근 조건(`DcmDspDidReadSecurityLevelRef`)은 구현 범위에서 제외했다. SecurityAccess는 Day 16에 구현할 예정이다.
+- 세션 비트 정의를 `uds.c`와 분리하여 `did.h`에 별도로 정의했다. UDS 디스패처를 수정하지 않고 DID별 세션 접근 조건을 관리하기 위한 선택이다. 다만 동일한 개념의 정의가 두 모듈에 존재하므로 향후 통합 관리가 필요할 수 있다.
+
+### 직접 확인한 것
+
+- 호스트 `gcc`(`-std=c11 -Wall -Wextra -Werror`)와 `arm-none-eabi-gcc`(`-Os`)에서 경고 없이 컴파일되는 것을 확인했다. (작업용 환경)
+- ARM 대상 컴파일 결과:
+  - `sizeof(did_entry_t)`: 8 B
+  - `k_dids`: 24 B, `.rodata` (`r`)
+  - `s_window_pos`: 1 B, `.bss` (`b`)
+
+### 아직 확인하지 않은 것
+
+- AUTOSAR 사양서의 DID 관련 세부 조항 번호(`SWS_Dcm_xxxxx`).
+  - 확인 방법: ReadDataByIdentifier 처리 함수를 구현할 때 관련 원문을 대조하고, `diag-spec.md` 4절의 정의 근거에 조항 번호를 기록한다.
+- `driftregion/iso14229`의 실제 DID 처리 코드와의 비교.
+  - 확인 방법: ReadDataByIdentifier 처리 함수를 구현하는 단계에서 관련 소스를 분석하고, 공통점과 차이점을 추가로 기록한다.
+- Mac 툴체인 및 최종 `firmware.elf`에서의 구조체 크기와 메모리 배치.
+  - 확인 방법: 펌웨어 빌드 후 `nm` 결과를 확인하고, `docs/logs/nm_day4_did-table.txt`에 기록한다.
+
+## 0x22 처리 함수 (`uds.c`의 `svc_read_data_by_id`)
+
+### 기준 자료
+
+- [AUTOSAR SWS Dcm R20-11 7.6.2.6절](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf): `SWS_Dcm_01335`, `SWS_Dcm_00438`, `SWS_Dcm_00434`
+
+### 같은 점
+
+- 요청한 DID 개수가 허용 상한을 초과하면 NRC `0x13`을 반환하고, 요청한 DID를 하나도 읽을 수 없으면 NRC `0x31`을 반환한다.
+
+### 바꾼 점과 이유
+
+- 요청 길이 형식(`1 + 2×n`) 검사와 응답 길이 초과에 대한 NRC `0x14` 판정 로직을 추가했다. 해당 절에서 명시적인 근거를 확인하지 못했으므로 프로젝트의 설계 가정으로 정의했다.
+
+### 직접 확인한 것
+
+- 단위시험 7개(23 checks)가 모두 통과했으며, 뮤테이션 시험에서 주입한 결함 5개(DID 개수 상한, 세션 검사, NRC `0x31` 반환, 기능 주소 요청에 대한 NRC 억제, 데이터 범위 제한)를 모두 검출했다.
+- 실제 보드에서 `22 F1 90` 요청에 대한 응답이 진단 사양서의 기대값과 일치하는 것을 확인했다. (테스터 PASS)
+
+### 아직 확인하지 않은 것
+
+- NRC `0x14` 반환 경로: 현재 DID 테이블에서는 응답 길이 초과 조건이 발생하지 않는다.
+  - 확인 방법: `-DUDS_RSP_MAX=32` 옵션을 적용한 시험용 빌드에서 응답 길이 초과 조건을 검증한다.
+- 동일한 DID를 여러 번 요청하는 경우의 표준 처리 방식.
+  - 확인 방법: `udsoncan`의 클라이언트 구현 및 `driftregion/iso14229`의 서버 구현과 비교한다.
+
+## 진단 연결 모듈 (`diag.c`)과 CAN 송신 (`can_drv_send`)
+
+### 기준 자료
+
+- [Linux 커널 ISO-TP 문서](https://www.kernel.org/doc/html/latest/networking/iso15765-2.html): ISO 15765-2 기반 기능 주소 요청의 SF 전송 방식
+- [STM32F4 HAL UM1725](https://www.st.com/resource/en/user_manual/um1725-description-of-stm32f4-hal-and-lowlayer-drivers-stmicroelectronics.pdf): `HAL_CAN_AddTxMessage()`, `HAL_CAN_GetTxMailboxesFreeLevel()`
+- [RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf): bxCAN 송신 우선순위 및 `TXFP` 설정
+
+### 같은 점
+
+- AUTOSAR의 계층 구조를 참고하여 CAN 드라이버, 전송 계층(ISO-TP), 진단 서비스 계층(UDS)을 분리하고, 계층 간 연동은 별도의 진단 연결 모듈에서 담당하도록 구성했다.
+
+### 바꾼 점과 이유
+
+- 기능 주소(`0x7DF`) 기반 요청은 별도의 ISO-TP 인스턴스를 생성하지 않고 SF를 직접 해석하도록 구현했다. 현재 프로젝트에서 기능 주소 요청은 SF로 제한하므로 별도의 멀티 프레임 수신 상태 관리가 필요하지 않다.
+- CAN 송신 요청은 메인 루프에서만 수행하며, 가용 송신 메일박스가 없으면 대기하지 않고 `-1`을 반환하도록 구현했다. CF 송신 요청에 실패한 경우 ISO-TP 계층에서 다음 `isotp_poll()` 호출 시 재시도한다.
+
+### 직접 확인한 것
+
+- 호스트 환경에서 CAN 송신 함수를 시험용 함수로 대체하여 전체 진단 처리 경로를 검증했다.
+  - 멀티 프레임 응답(FF 1개 + CF 2개)
+  - 기능 주소 기반 SF 요청에 대한 응답
+  - 기능 주소 요청에 대한 NRC `0x31` 응답 억제
+- 실제 보드에서 `candump`를 통해 총 5개의 CAN 프레임과 송수신 순서를 확인했다.
+- 하트비트에서 `phys=sent`, `busy=err=drop=0`을 확인했다.
+
+### 아직 확인하지 않은 것
+
+- 송신 완료 타임아웃(N_As) 미구현: ACK가 발생하지 않아 송신 메일박스가 지속적으로 점유되면 ISO-TP가 `TX_SENDING` 상태에 머무를 수 있다.
+  - 확인 방법: Day 14 버스 복구 작업에서 검토한다.
+- ECU의 멀티 프레임 요청 수신 경로.
+  - 확인 방법: 9 B 이상의 진단 요청을 전송하여 FC 송신 및 메시지 재조립 동작을 검증한다.
+- 실제 보드에서의 기능 주소 기반 진단 요청 처리.
+  - 확인 방법: 테스터에 기능 주소 기반 시험 시나리오를 추가한다.
+
+## 테스터 v0.1 (`tester/uds_tester.py`)
+
+### 기준 자료
+
+- [Python socket 문서](https://docs.python.org/3/library/socket.html): `CAN_ISOTP` 소켓 인터페이스
+- [Linux 커널 ISO-TP 문서](https://www.kernel.org/doc/html/latest/networking/iso15765-2.html): `CAN_ISOTP_OPTS`, `CAN_ISOTP_TX_PADDING`
+
+### 같은 점
+
+- `isotpsend`, `isotprecv`와 동일한 Linux 커널 ISO-TP 소켓 인터페이스를 사용하며, 송신 프레임의 패딩 값은 `0xCC`로 설정한다.
+
+### 바꾼 점과 이유
+
+- 단일 ISO-TP 소켓에서 진단 요청 송신과 응답 수신을 모두 처리하도록 구현했다. 동일한 통신 경로에 복수의 수신 소켓이 존재할 경우 발생할 수 있는 중복 FC 송신을 방지하기 위해서다.
+
+### 직접 확인한 것
+
+- 실제 응답과 기대값이 일치하는 경우 PASS 판정 및 종료 코드 `0`을 확인했다.
+- 기대값을 의도적으로 변경하여 실제 응답과 불일치하는 경우 FAIL 판정, 종료 코드 `1`, 기대값과 실제값의 출력 여부를 확인했다.
+
+### 아직 확인하지 않은 것
+
+- P2 응답 시간 판정: 현재는 응답 데이터의 일치 여부만 검증한다.
+  - 확인 방법: 요청 전송 완료 시점부터 첫 번째 응답 프레임까지의 시간을 측정하고, P2 응답 시간 요구사항 충족 여부를 판정 기준에 추가한다.
+- 소켓 옵션 구조체의 크기 및 메모리 정렬: 현재 구현은 Linux 커널 헤더의 구조체 정의와 일치하는 것으로 판단하지만, 다른 아키텍처에서의 호환성은 아직 검증하지 않았다.
