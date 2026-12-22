@@ -28,6 +28,8 @@
 #include <string.h>
 #include "app/can_drv.h"
 #include "app/ringbuf.h"
+#include "app/diag.h"
+#include "app/did.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -37,7 +39,9 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define APP_MODE_RX_TEST  0   /* Day 1 수신 시험: 0x7E0 프레임 순번 검사, 응답 없음 */
+#define APP_MODE_DIAG     1   /* 진단 ECU: ISO-TP + UDS, 0x7E8로 응답 */
+#define APP_MODE          APP_MODE_DIAG
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -48,6 +52,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+#if APP_MODE == APP_MODE_RX_TEST
 #define USE_RING 1      /* 1: 링 버퍼 사용, 0: 마지막 값 하나만 (비교용) */
 #if USE_RING == 0       /* USE_RING 0에서만 사용 */
 static uint32_t seen_isr;
@@ -59,6 +64,7 @@ static uint32_t seen_isr;
 static uint32_t isr_base;   /* 시험 시작 프레임의 ISR 순번 - 1 */
 static uint32_t processed, lost, last_seq;
 static int      have_seq;
+#endif
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -69,6 +75,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+#if APP_MODE == APP_MODE_RX_TEST
 /* DWT 사이클 카운터로 µs 단위 바쁜 대기 (168 MHz → 1 µs = 168 사이클) */
 static void busy_wait_us(uint32_t us)
 {
@@ -97,6 +104,7 @@ static void handle_frame(const can_frame_t *f)
     processed++;
     busy_wait_us(WORK_US);
 }
+#endif
 /* USER CODE END 0 */
 
 /**
@@ -131,14 +139,24 @@ int main(void)
   MX_USART1_UART_Init();
   MX_CAN1_Init();
   /* USER CODE BEGIN 2 */
-  char boot[80];
+  char boot[128];
+#if APP_MODE == APP_MODE_DIAG
   int len = snprintf(boot, sizeof boot,
-                     "\r\nboot WORK_US=%lu RB_SIZE=%lu ISR_DELAY_US=%lu\r\n",
+                     "\r\nboot fw=%s mode=diag built=%s %s\r\n",
+                     DID_SW_VERSION_STR, __DATE__, __TIME__);
+#else
+  int len = snprintf(boot, sizeof boot,
+                     "\r\nboot fw=%s mode=rx_test built=%s %s WORK_US=%lu RB_SIZE=%lu ISR_DELAY_US=%lu\r\n",
+                     DID_SW_VERSION_STR, __DATE__, __TIME__,
                      (unsigned long)WORK_US, (unsigned long)RB_SIZE,
                      (unsigned long)ISR_DELAY_US);
+#endif
   HAL_UART_Transmit(&huart1, (uint8_t *)boot, (uint16_t)len, 100);
 
   HAL_StatusTypeDef st = can_drv_init(&hcan1);
+#if APP_MODE == APP_MODE_DIAG
+  diag_init();
+#endif
 
   char msg[80];
   int n = snprintf(msg, sizeof msg, "can_drv_init=%d state=%d err=0x%08lX\r\n",
@@ -158,6 +176,28 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+#if APP_MODE == APP_MODE_DIAG
+    uint32_t now = HAL_GetTick();
+    can_frame_t f;
+    while (can_drv_pop(0, &f)) diag_on_frame(&f, now);   /* 0x7E0 물리 */
+    while (can_drv_pop(1, &f)) diag_on_frame(&f, now);   /* 0x7DF 기능 */
+    diag_poll(now);
+
+    static uint32_t last_hb;
+    if (now - last_hb >= 1000u) {
+        last_hb = now;
+        const diag_stats_t *ds = diag_stats();
+        char s[128];
+        int k = snprintf(s, sizeof s,
+            "diag phys=%lu func=%lu sent=%lu busy=%lu err=%lu fbad=%lu drop0=%lu drop1=%lu\r\n",
+            (unsigned long)ds->req_phys, (unsigned long)ds->req_func,
+            (unsigned long)ds->rsp_sent, (unsigned long)ds->rsp_busy,
+            (unsigned long)ds->rsp_err,  (unsigned long)ds->func_bad,
+            (unsigned long)can_drv_dropped(0), (unsigned long)can_drv_dropped(1));
+        HAL_UART_Transmit(&huart1, (uint8_t *)s, (uint16_t)k, 100);
+        HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
+    }
+#else
 #if USE_RING
     can_frame_t f;
     while (can_drv_pop(0, &f)) {            /* 쌓인 프레임을 모두 꺼내 처리 */
@@ -192,6 +232,7 @@ int main(void)
 #endif
         HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
     }
+#endif
   }
   /* USER CODE END 3 */
 }

@@ -2,6 +2,7 @@
 #include "app/ringbuf.h"
 
 static ringbuf_t s_rb[2];   /* FIFO0용, FIFO1용 */
+static CAN_HandleTypeDef *s_hcan;   /* 송신에 쓸 핸들 (can_drv_init에서 저장) */
 
 volatile uint32_t g_rf0r_seen;   /* 진단용: ISR에서 본 RF0R 값을 OR로 누적 */
 volatile uint32_t g_fovr_isr;    /* ISR에서 FIFO0 오버런(FOVR0)을 발견한 횟수 */
@@ -31,6 +32,7 @@ static HAL_StatusTypeDef filter_list_std(CAN_HandleTypeDef *hcan,
 
 HAL_StatusTypeDef can_drv_init(CAN_HandleTypeDef *hcan)
 {
+    s_hcan = hcan;
     if (filter_list_std(hcan, 0, 0x7E0, CAN_FILTER_FIFO0) != HAL_OK) return HAL_ERROR; /* 물리 진단 요청 */
     if (filter_list_std(hcan, 1, 0x7DF, CAN_FILTER_FIFO1) != HAL_OK) return HAL_ERROR; /* 기능 진단 요청 */
 
@@ -81,3 +83,23 @@ int      can_drv_pop(uint8_t fifo, can_frame_t *f) { return rb_pop(&s_rb[fifo], 
 uint32_t can_drv_dropped(uint8_t fifo)              { return s_rb[fifo].dropped; }
 uint32_t can_drv_hwm(uint8_t fifo)                  { return s_rb[fifo].hwm; }
 void     can_drv_reset_stats(uint8_t fifo)          { s_rb[fifo].dropped = 0; s_rb[fifo].hwm = 0; }
+
+int can_drv_send(uint32_t id, const uint8_t *data, uint8_t len)
+{
+    CAN_TxHeaderTypeDef h;
+    uint32_t mailbox;
+
+    if (s_hcan == NULL || len > 8u)
+        return -1;
+    if (HAL_CAN_GetTxMailboxesFreeLevel(s_hcan) == 0u)
+        return -1;                                   /* 메일박스 3개가 모두 차 있음 */
+
+    h.StdId              = id;
+    h.ExtId              = 0u;
+    h.IDE                = CAN_ID_STD;
+    h.RTR                = CAN_RTR_DATA;
+    h.DLC                = len;
+    h.TransmitGlobalTime = DISABLE;
+
+    return (HAL_CAN_AddTxMessage(s_hcan, &h, (uint8_t *)data, &mailbox) == HAL_OK) ? 0 : -1;
+}
