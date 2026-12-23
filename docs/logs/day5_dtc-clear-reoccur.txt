@@ -1,0 +1,148 @@
+# 실험 ② 삭제 후 재발 + 실험 ④ FDC 추세
+# 날짜: 2026-12-23 (Day 5)
+# 펌웨어: SW 0.4.0 diag deb=5 (22:46:57 빌드, D-55 삭제 감지 반영)
+# 조건: f(FDC 기록) -> P -> Pi: 14 FF FF FF; 19 02 FF 연달아 -> P 끔
+# 출처: 실험 중 miniterm 화면을 복사한 출력. 줄 앞의 p, P, y, f는 --echo로 표시된 입력 키
+
+## miniterm
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 23 2026 22:46:57
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+ffdc t=4545 -128 -128 -128
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+Pfdc t=8655 25 -128 -128
+fdc t=8665 50 -128 -128
+fdc t=8675 76 -128 -128
+fdc t=8685 101 -128 -128
+evt reg dtc=96011C t=8695 lat=48 regs=1
+fdc t=8695 127 -128 -128
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+fdc t=21185 25 -25 -25
+fdc t=21195 50 -51 -51
+fdc t=21205 76 -76 -76
+fdc t=21215 101 -102 -102
+evt reg dtc=96011C t=21225 lat=40 regs=2
+fdc t=21225 127 -128 -128
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=2/0/0 gapmax=16 ore=0
+Pfdc t=30405 101 -128 -128
+fdc t=30415 76 -128 -128
+fdc t=30425 50 -128 -128
+fdc t=30435 25 -128 -128
+fdc t=30445 0 -128 -128
+fdc t=30455 -25 -128 -128
+fdc t=30465 -51 -128 -128
+fdc t=30475 -76 -128 -128
+fdc t=30485 -102 -128 -128
+fdc t=30495 -128 -128 -128
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+fdiag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=2/0/0 gapmax=16 ore=0
+diag phys=2 func=0 sent=2 busy=0 err=0 fbad=0 drop0=0 drop1=0
+## Pi isotprecv
+54
+59 02 7F 96 01 1C 50 96 02 19 50 C1 40 87 50
+
+## 요약
+# 첫 등록 lat=48 (t=8695). 삭제 뒤 첫 판정 t=21185에 FDC 25/-25/-25 (세 DTC 카운터 0으로 초기화)
+# 재등록 t=21225 lat=40 (삭제 뒤 첫 판정부터), regs 1 -> 2
+# 삭제 직후 19 02 FF: 세 DTC 모두 상태 0x50 (재등록 전 도착)
+# 고장 해제 뒤 FDC 127 -> -128까지 판정 10번 (t=30405 ~ 30495)
+
+## 참고: 첫 시도 (lat 측정 오류, D-55 전 펌웨어)
+# 19 02 09 -> 59 02 7F 96 01 1C 2F, 14 FF FF FF -> 54
+# evt reg dtc=96011C t=302905 lat=12253 regs=7  <- 고장을 켠 시각부터 잰 값이라 H3에 쓸 수 없음
