@@ -1,9 +1,10 @@
 /* UDS 디스패처 단위시험 (맥북 호스트)
-   빌드: cc -std=c11 -Wall -Wextra -I firmware/Core/Inc tests/test_uds.c firmware/Core/Src/app/uds.c -o build_test/test_uds */
+   빌드: cc -std=c11 -Wall -Wextra -I firmware/Core/Inc tests/test_uds.c firmware/Core/Src/app/uds.c firmware/Core/Src/app/did.c firmware/Core/Src/app/dtc.c -o build_test/test_uds */
 #include <stdio.h>
 #include <string.h>
 #include "app/uds.h"
 #include "app/did.h"
+#include "app/dtc.h"
 
 /* "지원하지 않는 서비스" 시험에 쓰는 SID.
    구현 계획(Day 1~21)에 없는 서비스를 고른다. 서비스를 추가하면 여기부터 확인 */
@@ -332,6 +333,85 @@ static void test_rdbi_partial(void)                   /* REQ-DIAG-008: 일부만
     CHECK(has_did_at(1, 0xF195, k_exp_ver, 8));
 }
 
+/* ---- 0x19 ReadDTCInformation, 0x14 ClearDiagnosticInformation (REQ-DIAG-015~017) ----
+   기대값은 diag-spec 7절에서 가져온다 */
+static void make_pos_fault(void)                      /* B1601-1C를 등록 상태로 */
+{
+    for (int i = 0; i < DTC_DEBOUNCE_THRESHOLD; i++) dtc_report(DTC_POS_RANGE, 1);
+}
+
+static void test_rdtc_count(void)                     /* REQ-DIAG-015 */
+{
+    uds_t u; uds_init(&u); dtc_init();
+
+    req(&u, (const uint8_t[]){ 0x19, 0x01, 0x09 }, 3, 0, 0);       /* TF | CDTC */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x00 }, 6));
+
+    make_pos_fault();
+    req(&u, (const uint8_t[]){ 0x19, 0x01, 0x09 }, 3, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x01 }, 6));
+
+    req(&u, (const uint8_t[]){ 0x19, 0x01, 0xFF }, 3, 0, 0);       /* 0x50도 마스크와 겹침 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x03 }, 6));
+}
+
+static void test_rdtc_list(void)                      /* REQ-DIAG-016 */
+{
+    uds_t u; uds_init(&u); dtc_init();
+
+    req(&u, (const uint8_t[]){ 0x19, 0x02, 0x09 }, 3, 0, 0);       /* 고장 없음 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x02, 0x7F }, 3));
+
+    make_pos_fault();
+    req(&u, (const uint8_t[]){ 0x19, 0x02, 0x09 }, 3, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x02, 0x7F, 0x96, 0x01, 0x1C, 0x2F }, 7));
+
+    req(&u, (const uint8_t[]){ 0x19, 0x02, 0x80 }, 3, 0, 0);       /* 지원하지 않는 비트만 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x02, 0x7F }, 3));
+}
+
+static void test_rdtc_format(void)                    /* REQ-DIAG-015, 016: 길이와 서브 기능 */
+{
+    uds_t u; uds_init(&u); dtc_init();
+
+    req(&u, (const uint8_t[]){ 0x19, 0x01 }, 2, 0, 0);
+    CHECK(nrc_is(0x19, UDS_NRC_IMLOIF));
+    req(&u, (const uint8_t[]){ 0x19, 0x02, 0x09, 0x00 }, 4, 0, 0);
+    CHECK(nrc_is(0x19, UDS_NRC_IMLOIF));
+    req(&u, (const uint8_t[]){ 0x19, 0x0A }, 2, 0, 0);             /* 미지원 서브 기능이 길이보다 먼저 */
+    CHECK(nrc_is(0x19, UDS_NRC_SFNS));
+}
+
+static void test_clear_dtc(void)                      /* REQ-DIAG-017 */
+{
+    uds_t u; uds_init(&u); dtc_init();
+
+    make_pos_fault();
+    req(&u, (const uint8_t[]){ 0x14, 0xFF, 0xFF, 0xFF }, 4, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x54 }, 1));
+    CHECK(dtc_get(DTC_POS_RANGE)->status == DTC_ST_INIT);
+
+    req(&u, (const uint8_t[]){ 0x19, 0x02, 0x09 }, 3, 0, 0);       /* 지운 뒤 조회 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x02, 0x7F }, 3));
+}
+
+static void test_clear_dtc_errors(void)               /* REQ-DIAG-017, REQ-DIAG-007 */
+{
+    uds_t u; uds_init(&u); dtc_init();
+
+    make_pos_fault();
+    req(&u, (const uint8_t[]){ 0x14, 0xFF, 0xFF }, 3, 0, 0);
+    CHECK(nrc_is(0x14, UDS_NRC_IMLOIF));
+    req(&u, (const uint8_t[]){ 0x14, 0x96, 0x01, 0x1C }, 4, 0, 0); /* DTC 하나 지우기: 미지원 */
+    CHECK(nrc_is(0x14, UDS_NRC_ROOR));
+    CHECK(dtc_get(DTC_POS_RANGE)->status & DTC_ST_TF);            /* 실패한 요청은 지우지 않음 */
+
+    req(&u, (const uint8_t[]){ 0x14, 0x96, 0x01, 0x1C }, 4, 1, 0); /* 기능 주소: 0x31 억제 */
+    CHECK(g_sent == 0);
+    req(&u, (const uint8_t[]){ 0x14, 0xFF, 0xFF, 0xFF }, 4, 1, 0); /* 기능 주소 삭제는 응답 */
+    CHECK(rsp_is((const uint8_t[]){ 0x54 }, 1));
+}
+
 int main(void)
 {
     printf("test_dsc_extended\n");                         test_dsc_extended();
@@ -354,6 +434,11 @@ int main(void)
     printf("test_rdbi_unknown_did\n");                     test_rdbi_unknown_did();
     printf("test_rdbi_multi\n");                           test_rdbi_multi();
     printf("test_rdbi_partial\n");                         test_rdbi_partial();
+    printf("test_rdtc_count\n");                           test_rdtc_count();
+    printf("test_rdtc_list\n");                            test_rdtc_list();
+    printf("test_rdtc_format\n");                          test_rdtc_format();
+    printf("test_clear_dtc\n");                            test_clear_dtc();
+    printf("test_clear_dtc_errors\n");                     test_clear_dtc_errors();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;

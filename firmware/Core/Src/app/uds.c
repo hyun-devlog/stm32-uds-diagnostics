@@ -1,5 +1,6 @@
 #include "app/uds.h"
 #include "app/did.h"
+#include "app/dtc.h"
 #include <stddef.h>
 
 /* ---------- 세션을 비트로: 서비스 표에서 "허용 세션"을 한 바이트로 적기 위해 ---------- */
@@ -39,7 +40,11 @@ static uint8_t svc_session_control(uds_t *u, const uint8_t *req, uint16_t len,
 static uint8_t svc_tester_present(uds_t *u, const uint8_t *req, uint16_t len,
                                   uint8_t *rsp, uint16_t *rsp_len);
 static uint8_t svc_read_data_by_id(uds_t *u, const uint8_t *req, uint16_t len,
-                                   uint8_t *rsp, uint16_t *rsp_len);                                  
+                                   uint8_t *rsp, uint16_t *rsp_len);     
+static uint8_t svc_clear_dtc(uds_t *u, const uint8_t *req, uint16_t len,
+                             uint8_t *rsp, uint16_t *rsp_len);
+static uint8_t svc_read_dtc_info(uds_t *u, const uint8_t *req, uint16_t len,
+                                 uint8_t *rsp, uint16_t *rsp_len);                             
 
 static const uds_subfn_t k_dsc_subfns[] = {
     { UDS_SESSION_DEFAULT,  SESS_ALL },
@@ -49,11 +54,18 @@ static const uds_subfn_t k_tp_subfns[] = {
     { 0x00u, SESS_ALL },             /* zeroSubFunction */
 };
 
+static const uds_subfn_t k_rdtc_subfns[] = {
+    { 0x01u, SESS_ALL },             /* reportNumberOfDTCByStatusMask */
+    { 0x02u, SESS_ALL },             /* reportDTCByStatusMask */
+};
+
 /* 서비스 표 (SID 순서대로) */
 static const uds_service_t k_services[] = {
-    { 0x10u, SESS_ALL, k_dsc_subfns, 2u, svc_session_control },  /* REQ-DIAG-002 */
-    { 0x22u, SESS_ALL, NULL,         0u, svc_read_data_by_id },  /* REQ-DIAG-008 */
-    { 0x3Eu, SESS_ALL, k_tp_subfns,  1u, svc_tester_present  },  /* REQ-DIAG-004 */
+    { 0x10u, SESS_ALL, k_dsc_subfns,  2u, svc_session_control },  /* REQ-DIAG-002 */
+    { 0x14u, SESS_ALL, NULL,          0u, svc_clear_dtc       },  /* REQ-DIAG-017 */
+    { 0x19u, SESS_ALL, k_rdtc_subfns, 2u, svc_read_dtc_info   },  /* REQ-DIAG-015, 016 */
+    { 0x22u, SESS_ALL, NULL,          0u, svc_read_data_by_id },  /* REQ-DIAG-008 */
+    { 0x3Eu, SESS_ALL, k_tp_subfns,   1u, svc_tester_present  },  /* REQ-DIAG-004 */
 };
 #define N_SERVICES (sizeof k_services / sizeof k_services[0])
 
@@ -241,6 +253,72 @@ static uint8_t svc_read_data_by_id(uds_t *u, const uint8_t *req, uint16_t len,
     if (n_ok == 0u)
         return UDS_NRC_ROOR;
 
+    *rsp_len = pos;
+    return 0u;
+}
+
+/* 0x14 ClearDiagnosticInformation: 14 FF FF FF → 54 (모든 DTC 그룹만 지원) */
+static uint8_t svc_clear_dtc(uds_t *u, const uint8_t *req, uint16_t len,
+                             uint8_t *rsp, uint16_t *rsp_len)
+{
+    uint32_t group;
+
+    (void)u;
+    if (len != 4u)
+        return UDS_NRC_IMLOIF;
+
+    group = ((uint32_t)req[1] << 16) | ((uint32_t)req[2] << 8) | req[3];
+    if (group != 0xFFFFFFu)
+        return UDS_NRC_ROOR;                          /* DTC 하나만 지우기는 지원 안 함 */
+
+    dtc_clear_all();
+    rsp[0] = 0x54u;
+    *rsp_len = 1u;
+    return 0u;
+}
+
+/* 0x19 ReadDTCInformation
+   19 01 <mask> → 59 01 <가용 마스크> <형식 식별자> <개수 2B>
+   19 02 <mask> → 59 02 <가용 마스크> (<DTC 3B> <상태>)... */
+static uint8_t svc_read_dtc_info(uds_t *u, const uint8_t *req, uint16_t len,
+                                 uint8_t *rsp, uint16_t *rsp_len)
+{
+    uint8_t  sf = (uint8_t)(req[1] & (uint8_t)~UDS_SPRMIB);
+    uint8_t  mask;
+    uint16_t n = 0u;
+    uint16_t pos;
+
+    (void)u;
+    if (len != 3u)
+        return UDS_NRC_IMLOIF;
+    mask = req[2];   /* 지원하지 않는 비트(bit 7)는 상태에 1이 될 일이 없어 저절로 무시됨 */
+
+    rsp[0] = 0x59u;
+    rsp[1] = sf;
+    rsp[2] = DTC_AVAIL_MASK;
+    pos    = 3u;
+
+    for (uint8_t i = 0u; i < dtc_count(); i++) {
+        const dtc_entry_t *e = dtc_get(i);
+        if ((e->status & mask) == 0u)
+            continue;
+        n++;
+        if (sf == 0x02u) {
+            if ((uint32_t)pos + 4u > UDS_RSP_MAX)
+                return UDS_NRC_RTL;
+            rsp[pos++] = (uint8_t)(e->code >> 16);
+            rsp[pos++] = (uint8_t)(e->code >> 8);
+            rsp[pos++] = (uint8_t)(e->code & 0xFFu);
+            rsp[pos++] = e->status;
+        }
+    }
+
+    if (sf == 0x01u) {
+        rsp[3] = DTC_FORMAT_ID;
+        rsp[4] = (uint8_t)(n >> 8);
+        rsp[5] = (uint8_t)(n & 0xFFu);
+        pos    = 6u;
+    }
     *rsp_len = pos;
     return 0u;
 }
