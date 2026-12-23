@@ -1,6 +1,7 @@
 #include "app/diag.h"
 #include "app/isotp.h"
 #include "app/uds.h"
+#include "app/dtc.h"
 #include <stddef.h>
 
 static isotp_t      s_tp;                    /* 물리 주소 채널 (0x7E0 → 0x7E8) */
@@ -28,6 +29,7 @@ void diag_init(void)
     };
     isotp_init(&s_tp, &cfg);
     uds_init(&s_uds);
+    dtc_init();
 }
 
 /* 요청 하나를 UDS로 처리하고, 보낼 응답이 있으면 ISO-TP로 보낸다 */

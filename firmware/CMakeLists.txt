@@ -51,6 +51,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/app/uds.c
     Core/Src/app/did.c
     Core/Src/app/diag.c
+    Core/Src/app/dtc.c
+    Core/Src/app/fault.c
 )
 
 # Add include paths
