@@ -81,8 +81,8 @@ static void test_cycle_and_off(void)                  /* y, 0 명령 */
     run(61, 200);                                     /* 회복 */
     fault_command('y', 201);
     CHECK(dtc_get(DTC_BCM_LOST)->status & DTC_ST_PDTC);   /* 고장 난 사이클: pending 유지 */
-    run(201, 220);
-    fault_command('y', 221);
+    run(201, 250);                                    /* 판정 5번(210~250): 카운터 0에서 검사 완료 */
+    fault_command('y', 251);
     CHECK((dtc_get(DTC_BCM_LOST)->status & DTC_ST_PDTC) == 0);
     CHECK(dtc_get(DTC_BCM_LOST)->status & DTC_ST_CDTC);
 }

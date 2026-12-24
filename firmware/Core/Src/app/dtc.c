@@ -77,6 +77,8 @@ void dtc_new_cycle(void)
         st &= (uint8_t)~DTC_ST_TFTOC;
         st |= DTC_ST_TNCTOC;
         s_dtc[i].status = st;
+        /* 새 사이클 시작: 디바운스 카운터 초기화 (SWS_Dem_00344) */
+        s_dtc[i].counter = 0;
     }
 }
 

@@ -80,11 +80,27 @@ static void test_operation_cycle(void)                /* H4 */
     CHECK((ST(DTC_POS_RANGE) & DTC_ST_TFTOC) == 0);
     CHECK(ST(DTC_POS_RANGE) & DTC_ST_TNCTOC);
 
-    report_n(DTC_POS_RANGE, 0, 1);                      /* 사이클 2: 고장 없이 검사 완료 */
+    report_n(DTC_POS_RANGE, 0, DTC_DEBOUNCE_THRESHOLD); /* 사이클 2: 카운터 0에서 통과 5번 → 검사 완료 */
     CHECK((ST(DTC_POS_RANGE) & DTC_ST_TNCTOC) == 0);
     dtc_new_cycle();                                    /* 사이클 2 끝 */
     CHECK((ST(DTC_POS_RANGE) & DTC_ST_PDTC) == 0);      /* pending 해제 */
     CHECK(ST(DTC_POS_RANGE) & DTC_ST_CDTC);             /* confirmed 유지 */
+}
+
+static void test_cycle_fault_persists(void)           /* 고장이 켜진 채 사이클 경계를 넘음 (SWS_Dem_00344) */
+{
+    dtc_init();
+    report_n(DTC_POS_RANGE, 1, DTC_DEBOUNCE_THRESHOLD);
+    CHECK(dtc_fdc(DTC_POS_RANGE) == 127);
+    dtc_new_cycle();
+    CHECK(dtc_fdc(DTC_POS_RANGE) == 0);                 /* 카운터 초기화 */
+    CHECK(ST(DTC_POS_RANGE) & DTC_ST_TF);               /* testFailed는 유지 */
+    CHECK((ST(DTC_POS_RANGE) & DTC_ST_TFTOC) == 0);
+    report_n(DTC_POS_RANGE, 1, DTC_DEBOUNCE_THRESHOLD - 1);
+    CHECK((ST(DTC_POS_RANGE) & DTC_ST_TFTOC) == 0);     /* 4번: 아직 이번 사이클 실패 아님 */
+    dtc_report(DTC_POS_RANGE, 1);
+    CHECK(ST(DTC_POS_RANGE) & DTC_ST_TFTOC);            /* 5번째 판정에서 다시 실패 확정 */
+    CHECK(dtc_fdc(DTC_POS_RANGE) == 127);
 }
 
 static void test_cycle_not_tested(void)               /* 검사 안 한 사이클은 pending을 건드리지 않음 */
@@ -137,6 +153,7 @@ int main(void)
     printf("test_jump_up\n");            test_jump_up();
     printf("test_heal_hysteresis\n");    test_heal_hysteresis();
     printf("test_operation_cycle\n");    test_operation_cycle();
+    printf("test_cycle_fault_persists\n"); test_cycle_fault_persists();
     printf("test_cycle_not_tested\n");   test_cycle_not_tested();
     printf("test_clear_and_reoccur\n");  test_clear_and_reoccur();
     printf("test_fdc\n");                test_fdc();

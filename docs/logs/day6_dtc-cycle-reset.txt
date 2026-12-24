@@ -1,0 +1,129 @@
+--- forcing DTR inactive
+--- forcing RTS inactive
+--- Miniterm on /dev/cu.usbserial-5AE20059131  115200,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 23 2026 23:00:07
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+--- RTS active ---
+--- RTS inactive ---
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 23 2026 23:00:07
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+ffdc t=6345 -128 -128 -128
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=16 ore=0
+Pfdc t=9065 25 -128 -128
+fdc t=9075 50 -128 -128
+fdc t=9085 76 -128 -128
+fdc t=9095 101 -128 -128
+evt reg dtc=96011C t=9105 lat=46 regs=1
+fdc t=9105 127 -128 -128
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+yevt cycle t=16163 st=2F->6D
+fdc t=16165 25 -25 -25
+fdc t=16175 50 -51 -51
+fdc t=16185 76 -76 -76
+fdc t=16195 101 -102 -102
+fdc t=16205 127 -128 -128
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2F/00/00 fdc=127/-128/-128 regs=1/0/0 gapmax=16 ore=0
+Pfdc t=22725 101 -128 -128
+fdc t=22735 76 -128 -128
+fdc t=22745 50 -128 -128
+fdc t=22755 25 -128 -128
+fdc t=22765 0 -128 -128
+fdc t=22775 -25 -128 -128
+fdc t=22785 -51 -128 -128
+fdc t=22795 -76 -128 -128
+fdc t=22805 -102 -128 -128
+fdc t=22815 -128 -128 -128
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+fdiag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=2E/00/00 fdc=-128/-128/-128 regs=1/0/0 gapmax=16 ore=0
+
+--- exit ---
