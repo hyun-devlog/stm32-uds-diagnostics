@@ -1,0 +1,25 @@
+Script started on 2026-12-24 21:56:55+09:00 [TERM="xterm-256color" TTY="/dev/pts/2" COLUMNS="170" LINES="14"]
+[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0210010000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0210010000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7m cansend can0 7E0#023E000000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C cansend can0 7E0#023E000000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0322F19000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0322F19000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0322010100000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0322010100000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0210030000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0210030000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0322010100000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0322010100000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0211010000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0211010000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0322010100000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0322010100000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#031901FF00000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#031901FF00000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0211030000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0211030000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0311010000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0311010000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0211810000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0211810000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7DF#023E800000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7DF#023E800000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7DF#023E000000000000        [27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7DF#023E000000000000        
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7DF#0223000000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7DF#0223000000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0223000000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0223000000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7DF#033E800000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7DF#033E800000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7DF#0211030000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7DF#0211030000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7DF#0211010000000000[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7DF#0211010000000000
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m [7mcansend can0 7E0#0414FFFFFF000000        [27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccansend can0 7E0#0414FFFFFF000000        
+[?2004l[?2004h]0;user@canpi: ~[01;32muser@canpi[00m:[01;34m~ $[00m exit
+[?2004lexit
+
+Script done on 2026-12-24 21:58:41+09:00 [COMMAND_EXIT_CODE="0"]
