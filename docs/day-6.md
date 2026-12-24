@@ -74,7 +74,7 @@
 | ECU 응답 시간 (candump 기준) | 단일 프레임 응답 0.49~0.51 ms |
 | Tester 측정 응답 시간 | 단일 프레임 응답 0.6~0.7 ms, VIN 다중 프레임 응답 1.5 ms, 최초 요청 응답 2.3 ms |
 | 리셋 이후 대기 시간 | 0.5 s 대기 후 후속 요청에 대한 정상 응답 확인 (최소 필요 대기 시간은 미측정) |
-| 로그 | `docs/logs/day6_tester_run.txt`, `docs/logs/day6_tester_pi.txt` |
+| 로그 | `docs/logs/day6_tester_run.txt` (Tester 출력), `docs/logs/day6_tester_pi.txt` (candump), `docs/logs/day6_tester.txt` (보드 USART: 리셋 3회, rst PIN SFT) |
 
 **질문:** 20개 시나리오를 자동으로 실행하면 전체 시험에 얼마나 소요되며, 어떤 시험에서 FAIL이 발생할 가능성이 있는가?
 
