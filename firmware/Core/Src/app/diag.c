@@ -4,11 +4,16 @@
 #include "app/dtc.h"
 #include <stddef.h>
 
+
+#define DIAG_RESET_WAIT_MS 100u     /* 응답 송신 완료를 기다리는 최대 시간 */
+
 static isotp_t      s_tp;                    /* 물리 주소 채널 (0x7E0 → 0x7E8) */
 static uds_t        s_uds;
 static uint8_t      s_req[ISOTP_BUF_SIZE];
 static uint8_t      s_rsp[UDS_RSP_MAX];
 static diag_stats_t s_st;
+static uint8_t  s_reset_wait;       /* 1: 0x11을 수락했고 송신 완료를 기다리는 중 */
+static uint32_t s_reset_t0;         /* 수락한 시각 */
 
 /* ISO-TP가 프레임 하나를 보낼 때 부르는 함수 → CAN 드라이버로 */
 static int tx_adapter(uint32_t id, const uint8_t *data, uint8_t len, void *user)
@@ -16,6 +21,10 @@ static int tx_adapter(uint32_t id, const uint8_t *data, uint8_t len, void *user)
     (void)user;
     return can_drv_send(id, data, len);
 }
+
+/* 0x11 리셋을 실제로 수행한다. HAL을 쓰므로 main.c가 구현한다.
+   type: 리셋 종류, tx_done: 1이면 응답 송신 완료를 확인한 뒤, waited_ms: 수락부터 걸린 시간 */
+void diag_reset_hook(uint8_t type, uint8_t tx_done, uint32_t waited_ms);
 
 void diag_init(void)
 {
@@ -30,6 +39,7 @@ void diag_init(void)
     isotp_init(&s_tp, &cfg);
     uds_init(&s_uds);
     dtc_init();
+    s_reset_wait = 0u;
 }
 
 /* 요청 하나를 UDS로 처리하고, 보낼 응답이 있으면 ISO-TP로 보낸다 */
@@ -38,13 +48,18 @@ static void handle_request(const uint8_t *req, uint16_t len, uint8_t functional,
     uint16_t rsp_len = 0u;
     isotp_result_t r;
 
-    if (!uds_handle(&s_uds, req, len, functional, now_ms, s_rsp, &rsp_len))
-        return;                                       /* 응답 억제 */
+    if (uds_handle(&s_uds, req, len, functional, now_ms, s_rsp, &rsp_len)) {
+        r = isotp_send(&s_tp, s_rsp, rsp_len, now_ms);
+        if (r == ISOTP_OK)            s_st.rsp_sent++;
+        else if (r == ISOTP_ERR_BUSY) s_st.rsp_busy++;
+        else                          s_st.rsp_err++;
+    }
 
-    r = isotp_send(&s_tp, s_rsp, rsp_len, now_ms);
-    if (r == ISOTP_OK)            s_st.rsp_sent++;
-    else if (r == ISOTP_ERR_BUSY) s_st.rsp_busy++;
-    else                          s_st.rsp_err++;
+    /* 0x11을 수락했으면(응답을 억제했어도) 송신 완료를 기다리기 시작 */
+    if (s_uds.reset_req != 0u && !s_reset_wait) {
+        s_reset_wait = 1u;
+        s_reset_t0   = now_ms;
+    }
 }
 
 void diag_on_frame(const can_frame_t *f, uint32_t now_ms)
@@ -76,6 +91,13 @@ void diag_poll(uint32_t now_ms)
         handle_request(s_req, len, 0u, now_ms);
     }
     uds_poll(&s_uds, now_ms);
+    /* 응답이 버스로 나갔거나(SWS_Dcm_00594) 시간이 다 되면 리셋 */
+    if (s_reset_wait) {
+        uint32_t waited = now_ms - s_reset_t0;
+        int done = (s_tp.tx_state == TX_IDLE) && can_drv_tx_idle();
+        if (done || waited >= DIAG_RESET_WAIT_MS)
+            diag_reset_hook(s_uds.reset_req, (uint8_t)done, waited);
+    }
 }
 
 const diag_stats_t *diag_stats(void) { return &s_st; }

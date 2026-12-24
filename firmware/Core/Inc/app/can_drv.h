@@ -37,5 +37,6 @@ void can_drv_reset_stats(uint8_t fifo);        /* dropped, hwm 초기화 */
 /* 표준 ID 데이터 프레임 하나를 송신 메일박스에 넣는다.
    성공 0, 길이 오류·빈 메일박스 없음·HAL 실패면 -1 (메인 루프에서 호출) */
 int can_drv_send(uint32_t id, const uint8_t* data, uint8_t len);
+int can_drv_tx_idle(void); /* 송신 메일박스 3개가 모두 비었으면 1 (0x11 리셋 전 확인) */
 
 #endif

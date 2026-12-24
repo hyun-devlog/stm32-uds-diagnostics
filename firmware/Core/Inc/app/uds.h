@@ -17,6 +17,7 @@
 
 #define UDS_NEG_RSP_SID 0x7Fu /* 부정 응답 첫 바이트 */
 #define UDS_SPRMIB 0x80u      /* 서브 기능 바이트의 suppressPosRspMsgIndicationBit */
+#define UDS_RESET_HARD 0x01u  /* ECUReset 서브 기능 hardReset */
 
 /* 시간 (py-uds 지식 베이스 기본값) */
 #define UDS_S3_MS 5000u     /* 요청이 없으면 기본 세션으로 돌아가는 시간 */
@@ -33,6 +34,7 @@ typedef struct
 {
   uint8_t session;      /* 현재 세션 */
   uint32_t s3_deadline; /* 기본 세션이 아닐 때만 의미 있음 */
+  uint8_t reset_req;    /* 0: 없음, 그 밖: 수락한 리셋 종류 (응답이 나간 뒤 diag가 실행) */
 
   /* 통계 (시험과 진단용) */
   uint32_t cnt_s3_timeout; /* S3 만료로 기본 세션에 돌아간 횟수 */

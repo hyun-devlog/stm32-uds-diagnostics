@@ -103,3 +103,8 @@ int can_drv_send(uint32_t id, const uint8_t *data, uint8_t len)
 
     return (HAL_CAN_AddTxMessage(s_hcan, &h, (uint8_t *)data, &mailbox) == HAL_OK) ? 0 : -1;
 }
+
+int can_drv_tx_idle(void)
+{
+    return (s_hcan != NULL) && (HAL_CAN_GetTxMailboxesFreeLevel(s_hcan) == 3u);
+}

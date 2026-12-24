@@ -37,6 +37,8 @@ typedef struct {
 
 static uint8_t svc_session_control(uds_t *u, const uint8_t *req, uint16_t len,
                                    uint8_t *rsp, uint16_t *rsp_len);
+static uint8_t svc_ecu_reset(uds_t *u, const uint8_t *req, uint16_t len,
+                             uint8_t *rsp, uint16_t *rsp_len);                                
 static uint8_t svc_tester_present(uds_t *u, const uint8_t *req, uint16_t len,
                                   uint8_t *rsp, uint16_t *rsp_len);
 static uint8_t svc_read_data_by_id(uds_t *u, const uint8_t *req, uint16_t len,
@@ -50,6 +52,9 @@ static const uds_subfn_t k_dsc_subfns[] = {
     { UDS_SESSION_DEFAULT,  SESS_ALL },
     { UDS_SESSION_EXTENDED, SESS_ALL },
 };
+static const uds_subfn_t k_er_subfns[] = {
+    { UDS_RESET_HARD, SESS_ALL },    /* hardReset만 지원 */
+};
 static const uds_subfn_t k_tp_subfns[] = {
     { 0x00u, SESS_ALL },             /* zeroSubFunction */
 };
@@ -62,6 +67,7 @@ static const uds_subfn_t k_rdtc_subfns[] = {
 /* 서비스 표 (SID 순서대로) */
 static const uds_service_t k_services[] = {
     { 0x10u, SESS_ALL, k_dsc_subfns,  2u, svc_session_control },  /* REQ-DIAG-002 */
+    { 0x11u, SESS_ALL, k_er_subfns,   1u, svc_ecu_reset       },  /* REQ-DIAG-018 */
     { 0x14u, SESS_ALL, NULL,          0u, svc_clear_dtc       },  /* REQ-DIAG-017 */
     { 0x19u, SESS_ALL, k_rdtc_subfns, 2u, svc_read_dtc_info   },  /* REQ-DIAG-015, 016 */
     { 0x22u, SESS_ALL, NULL,          0u, svc_read_data_by_id },  /* REQ-DIAG-008 */
@@ -105,6 +111,7 @@ void uds_init(uds_t *u)
     u->session        = UDS_SESSION_DEFAULT;
     u->s3_deadline    = 0u;
     u->cnt_s3_timeout = 0u;
+    u->reset_req      = 0u;
 }
 
 int uds_handle(uds_t *u, const uint8_t *req, uint16_t len, uint8_t functional,
@@ -115,6 +122,9 @@ int uds_handle(uds_t *u, const uint8_t *req, uint16_t len, uint8_t functional,
     uint8_t suppress = 0u;
     uint8_t nrc;
     int     send;
+
+    if (u->reset_req != 0u)
+        return 0;                                  /* 리셋 대기 중: 새 요청은 처리하지 않음 (SWS_Dcm_00834) */
 
     if (len == 0u)
         return 0;                                  /* SID조차 없으면 응답할 대상이 없음 */
@@ -196,6 +206,23 @@ static uint8_t svc_session_control(uds_t *u, const uint8_t *req, uint16_t len,
     rsp[4] = (uint8_t)(p2star >> 8);
     rsp[5] = (uint8_t)(p2star & 0xFFu);
     *rsp_len = 6u;
+    return 0u;
+}
+
+/* 0x11 ECUReset: 11 01 → 51 01. 여기서는 리셋을 "수락"만 표시하고,
+   실제 리셋은 응답이 버스로 나간 뒤 diag가 실행한다 (SWS_Dcm_00373, 00594) */
+static uint8_t svc_ecu_reset(uds_t *u, const uint8_t *req, uint16_t len,
+                             uint8_t *rsp, uint16_t *rsp_len)
+{
+    uint8_t type = (uint8_t)(req[1] & (uint8_t)~UDS_SPRMIB);
+
+    if (len != 2u)
+        return UDS_NRC_IMLOIF;
+
+    u->reset_req = type;
+    rsp[0] = 0x51u;
+    rsp[1] = type;
+    *rsp_len = 2u;
     return 0u;
 }
 

@@ -593,3 +593,34 @@
 - 스크립트로 USART 명령을 빠르게 연속 전송할 때 ORE가 발생하는지 확인하지 않았다. → Day 8 RTOS 전환 시 인터럽트와 링 버퍼 적용 검토.
 - 연속 k회 실패하는 순간 고장 주입. 문턱 5의 선정 근거를 보완하기 위한 실험이다. → 관련 명령 추가 후 측정.
 - 하트비트 출력과 고장 판정이 겹칠 때 등록 시간이 50 ms를 초과하는 경우가 있는지 확인하지 않았다. → 20회 이상 반복 측정.
+
+## Day 6: 0x11 ECUReset (uds.c svc_ecu_reset, diag.c 리셋 대기, main.c diag_reset_hook, can_drv.c can_drv_tx_idle)
+
+**기준 자료**
+- AUTOSAR SWS Diagnostic Communication Manager R20-11, §7.6.2.3 Service 0x11 (SWS_Dcm_00260, 00373, 00594, 00834, 00818, 00589): https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_SWS_DiagnosticCommunicationManager.pdf
+- NI Automotive Diagnostic Command Set, ndUDSECUReset (서브 기능 0x01~0x05, 응답 시점은 제조사 결정): https://www.ni.com/docs/en-US/bundle/automotive-diagnostic-command-set-toolkit-c-api-ref/page/ndudsecureset.html
+- RM0090 (RCC_CSR 리셋 원인 플래그, bxCAN 송신 메일박스, USART TC), STM32F4 HAL CAN 드라이버(`HAL_CAN_GetTxMailboxesFreeLevel()`), CMSIS `core_cm4.h`(`NVIC_SystemReset()`)
+
+**같은 점**
+- 응답 생성 단계에서는 리셋 수락 상태만 설정하고(SWS_Dcm_00373), 긍정 응답의 송신 완료 이후 리셋을 수행한다(SWS_Dcm_00594).
+- 리셋 대기 중 수신한 새로운 진단 요청은 처리하지 않는다(SWS_Dcm_00834).
+- 구현 대상인 hardReset(0x01)의 긍정 응답에는 `powerDownTime`을 포함하지 않는다. 해당 필드는 enableRapidPowerShutDown(0x04)의 긍정 응답에만 포함된다(SWS_Dcm_00589).
+
+**바꾼 점과 이유**
+- AUTOSAR에서는 리셋 모드를 BswM에 전달하고 BswM을 통해 리셋을 수행한다. 본 구현에서는 BswM과 같은 모드 관리 계층을 구성하지 않았으므로 `diag.c`에서 `main.c`의 리셋 콜백 함수를 직접 호출한다.
+- 송신 완료 확인(TxConfirmation)은 ISO-TP 송신 상태가 `IDLE`이고 CAN 송신 메일박스 3개가 모두 비어 있는 조건으로 대체했다. 해당 조건을 충족하지 못하면 최대 100 ms 대기 후 리셋을 수행한다. 대기 시간 상한은 프로젝트의 설계 판단에 따라 설정했다.
+- 지원 서브 기능을 hardReset(0x01)으로 제한했다. 단일 `NVIC_SystemReset()` 호출로 keyOffOnReset(0x02)과 softReset(0x03)의 동작 차이를 구현하기 어렵기 때문이다.
+- `11 81` 요청의 리셋 수행 시점에 관한 명시적인 요구사항을 Dcm의 0x11 서비스 절에서 확인하지 못했다(일반 응답 억제 규칙은 §7.5.4.2 참조). 따라서 전송할 긍정 응답이 없는 경우 즉시 리셋을 수행하도록 결정했다.
+
+**직접 확인한 것**
+- 호스트 단위시험 `test_uds`의 총 97개 검증 항목이 통과했다(0x11 관련 17개 추가). 변이 시험에서는 4가지 결함(리셋 대기 중 요청 무시 로직 제거, 요청 길이 검사 전 리셋 수락, 0x03 지원, 리셋 수락 상태 설정 제거)을 모두 신규 시험에서 검출했다.
+- 보드 실험에서 candump의 긍정 응답(`51 01`) 프레임과 USART 부트 메시지를 통해 응답 전송 및 ECU 재시작을 확인했다. 송신 완료 확인 소요 시간은 총 6회 중 0 ms 5회, 1 ms 1회로 기록되었다(1 ms 틱 기준).
+- 리셋 원인 플래그는 NRST를 통한 외부 리셋에서 `PIN`, 0x11 요청을 통한 소프트웨어 리셋에서 `PIN SFT`로 확인되었다.
+- 리셋 이후 기본 세션으로의 초기화와 DTC 조회 결과 0건을 확인했다. 대조 실험을 통해 세션 초기화가 S3 타임아웃이 아닌 ECU 리셋에 의한 것임을 확인했다.
+
+**아직 확인하지 않은 것**
+- RM0090, STM32F4 HAL 및 CMSIS 원문의 관련 내용을 구현 코드와 직접 대조하지 않았다. 실제 동작은 보드 실험을 통해 확인했다.
+- ACK 미수신 시 최대 대기 시간(100 ms)에 도달하여 리셋을 수행하는 경로(`tx_done=0`)는 보드에서 검증하지 않았다.
+- 리셋 수행 이후 진단 요청을 다시 처리할 수 있는 상태에 도달하기까지의 소요 시간.
+- 전원 재인가 시 설정되는 리셋 원인 플래그(POR, BOR).
+- §7.5.4.2의 일반 응답 억제 규칙이 0x11 서비스의 리셋 수행 시점에 적용되는 방식.

@@ -165,6 +165,17 @@ static void print_fdc(uint32_t now)
     int k = snprintf(s, sizeof s, "fdc t=%lu %d %d %d\r\n", (unsigned long)now, last[0], last[1], last[2]);
     uart_print(s, k);
 }
+
+/* diag.c가 0x11 응답 송신을 마친 뒤(또는 시간 초과 때) 부른다 (D-65) */
+void diag_reset_hook(uint8_t type, uint8_t tx_done, uint32_t waited_ms)
+{
+    char s[80];
+    int k = snprintf(s, sizeof s, "evt reset type=%02X tx_done=%u waited=%lu t=%lu\r\n",
+                     type, tx_done, (unsigned long)waited_ms, (unsigned long)HAL_GetTick());
+    uart_print(s, k);
+    while ((huart1.Instance->SR & USART_SR_TC) == 0u) { }   /* 마지막 글자까지 다 나간 뒤 */
+    NVIC_SystemReset();
+}
 #endif
 /* USER CODE END 0 */
 
@@ -213,6 +224,20 @@ int main(void)
                      (unsigned long)ISR_DELAY_US);
 #endif
   HAL_UART_Transmit(&huart1, (uint8_t *)boot, (uint16_t)len, 100);
+
+    {
+    uint32_t csr = RCC->CSR;                 /* 리셋 원인 플래그 */
+    __HAL_RCC_CLEAR_RESET_FLAGS();           /* 지우지 않으면 다음 리셋 때 쌓여 보임 */
+    char r[96];
+    int k = snprintf(r, sizeof r, "rst csr=%08lX%s%s%s%s%s%s\r\n", (unsigned long)csr,
+                     (csr & RCC_CSR_PORRSTF)  ? " POR"  : "",
+                     (csr & RCC_CSR_BORRSTF)  ? " BOR"  : "",
+                     (csr & RCC_CSR_PINRSTF)  ? " PIN"  : "",
+                     (csr & RCC_CSR_SFTRSTF)  ? " SFT"  : "",
+                     (csr & RCC_CSR_IWDGRSTF) ? " IWDG" : "",
+                     (csr & RCC_CSR_WWDGRSTF) ? " WWDG" : "");
+    HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+  }
 
   HAL_StatusTypeDef st = can_drv_init(&hcan1);
 #if APP_MODE == APP_MODE_DIAG

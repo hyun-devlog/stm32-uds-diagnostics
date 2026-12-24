@@ -412,6 +412,63 @@ static void test_clear_dtc_errors(void)               /* REQ-DIAG-017, REQ-DIAG-
     CHECK(rsp_is((const uint8_t[]){ 0x54 }, 1));
 }
 
+/* ---- 0x11 ECUReset (REQ-DIAG-018) ---- */
+static void test_ecu_reset(void)
+{
+    uds_t u; uds_init(&u);
+    const uint8_t exp[2] = { 0x51, 0x01 };
+
+    CHECK(u.reset_req == 0);
+    req(&u, (const uint8_t[]){ 0x11, 0x01 }, 2, 0, 0);
+    CHECK(rsp_is(exp, 2));
+    CHECK(u.reset_req == UDS_RESET_HARD);          /* 수락만 표시, 리셋은 diag가 */
+
+    /* 리셋 대기 중: 어떤 요청에도 응답하지 않고 상태도 바꾸지 않음 (SWS_Dcm_00834) */
+    req(&u, (const uint8_t[]){ 0x3E, 0x00 }, 2, 0, 10);
+    CHECK(g_sent == 0);
+    req(&u, (const uint8_t[]){ 0x10, 0x03 }, 2, 0, 20);
+    CHECK(g_sent == 0);
+    CHECK(u.session == UDS_SESSION_DEFAULT);
+}
+
+static void test_ecu_reset_suppressed(void)
+{
+    /* 11 81: 긍정 응답만 억제, 리셋 수락은 그대로 */
+    uds_t u; uds_init(&u);
+    req(&u, (const uint8_t[]){ 0x11, 0x81 }, 2, 0, 0);
+    CHECK(g_sent == 0);
+    CHECK(u.reset_req == UDS_RESET_HARD);
+}
+
+static void test_ecu_reset_errors(void)
+{
+    uds_t u; uds_init(&u);
+
+    req(&u, (const uint8_t[]){ 0x11, 0x03 }, 2, 0, 0);
+    CHECK(nrc_is(0x11, UDS_NRC_SFNS));             /* softReset 미지원 */
+    req(&u, (const uint8_t[]){ 0x11, 0x02 }, 2, 0, 0);
+    CHECK(nrc_is(0x11, UDS_NRC_SFNS));             /* keyOffOnReset 미지원 */
+    req(&u, (const uint8_t[]){ 0x11 }, 1, 0, 0);
+    CHECK(nrc_is(0x11, UDS_NRC_IMLOIF));           /* 서브 기능 없음 */
+    req(&u, (const uint8_t[]){ 0x11, 0x01, 0x00 }, 3, 0, 0);
+    CHECK(nrc_is(0x11, UDS_NRC_IMLOIF));           /* 길이 초과 */
+    CHECK(u.reset_req == 0);                       /* 부정 응답이면 리셋하지 않음 */
+
+    req(&u, (const uint8_t[]){ 0x11, 0x03 }, 2, 1, 0);
+    CHECK(g_sent == 0);                            /* 기능 주소: 0x12 억제 */
+    CHECK(u.reset_req == 0);
+}
+
+static void test_ecu_reset_functional(void)
+{
+    /* 0x7DF로 온 11 01도 수락하고 응답 (응답 억제 대상 NRC가 아님) */
+    uds_t u; uds_init(&u);
+    const uint8_t exp[2] = { 0x51, 0x01 };
+    req(&u, (const uint8_t[]){ 0x11, 0x01 }, 2, 1, 0);
+    CHECK(rsp_is(exp, 2));
+    CHECK(u.reset_req == UDS_RESET_HARD);
+}
+
 int main(void)
 {
     printf("test_dsc_extended\n");                         test_dsc_extended();
@@ -439,6 +496,10 @@ int main(void)
     printf("test_rdtc_format\n");                          test_rdtc_format();
     printf("test_clear_dtc\n");                            test_clear_dtc();
     printf("test_clear_dtc_errors\n");                     test_clear_dtc_errors();
+    printf("test_ecu_reset\n");                            test_ecu_reset();
+    printf("test_ecu_reset_suppressed\n");                 test_ecu_reset_suppressed();
+    printf("test_ecu_reset_errors\n");                     test_ecu_reset_errors();
+    printf("test_ecu_reset_functional\n");                 test_ecu_reset_functional();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;
