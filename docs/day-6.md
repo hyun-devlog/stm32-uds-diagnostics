@@ -51,6 +51,20 @@
 - **리셋 원인 플래그:** RTS(NRST)를 통한 외부 리셋에서는 `PIN`(csr=04000000), 0x11 요청을 통한 소프트웨어 리셋에서는 `PIN SFT`(csr=14000000)가 확인되었다.
 - **로그:** `docs/logs/day6_ecu-reset.txt`, `docs/logs/day6_ecu-reset_pi.txt`
 
+### 실험 3: 기능 주소(0x7DF) 응답 억제
+
+| # | 요청 | 응답 (candump) | 하트비트 | 판정 |
+|---|---|---|---|---|
+| a | 7DF 3E 80 | 없음 | func=1 sent=0 | 긍정 응답 억제 |
+| b | 7DF 3E 00 | 7E 00 (0.53 ms) | func=2 sent=1 | 기능 주소 요청 수신 및 응답 경로 정상 |
+| c | 7DF 23 00 | 없음 | func=3 sent=1 | NRC 0x11 응답 억제 (REQ-DIAG-007) |
+| d | 7E0 23 00 | 7F 23 11 (0.51 ms) | phys=1 sent=2 | 물리 주소 요청에 대한 NRC 정상 반환 |
+| e | 7DF 3E 80 00 | 7F 3E 13 (11.5 ms) | func=4 sent=3 | NRC 0x13은 응답 억제 대상이 아님 |
+| f | 7DF 10 08 … (FF) | 없음 | fbad=1 | 기능 주소 요청은 단일 프레임(SF)만 처리 |
+
+- **로그:** `docs/logs/day6_func-addr.txt`, `docs/logs/day6_func-addr_pi.txt`
+
+
 ### 가설 판정
 
 | 가설 | 결과 | 판정 |
