@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""UDS 테스터 v0.1
+"""UDS 테스터 v0.2
 
-요청 하나를 ISO-TP로 보내고, 응답을 기대값(diag-spec)과 비교해 PASS/FAIL을 낸다.
+시나리오(요청 → 기대 응답) 목록을 차례로 보내고, 응답을 기대값(diag-spec)과 비교해 PASS/FAIL을 낸다.
 리눅스 커널 ISO-TP 소켓을 쓰므로 Raspberry Pi(리눅스)에서 실행한다.
 """
 import socket
@@ -11,18 +11,60 @@ import time
 
 # ---- 버스 설정 (diag-spec 1절) ----
 IFACE = "can0"
-TX_ID = 0x7E0          # 물리 주소 요청
+PHYS_ID = 0x7E0        # 물리 주소 요청
+FUNC_ID = 0x7DF        # 기능 주소 요청
 RX_ID = 0x7E8          # 응답
 PAD = 0xCC             # 패딩 값 (보드 ISOTP_PAD_BYTE와 같게)
-TIMEOUT_S = 1.0        # 응답을 기다리는 최대 시간 (v0.1: P2보다 넉넉히)
+TIMEOUT_S = 1.0        # 응답이 와야 하는 요청: 기다리는 최대 시간 (P2보다 넉넉히)
+NO_RSP_WAIT_S = 0.2    # 응답이 없어야 하는 요청: 이만큼 기다려도 안 오면 "없음" (P2 50 ms의 4배)
+RESET_WAIT_S = 0.5     # 0x11 리셋 뒤 다음 요청까지 (보드가 다시 받을 수 있을 때까지, 측정 전 가정값)
 
 # ---- 커널 ISO-TP 소켓 옵션 (include/uapi/linux/can/isotp.h) ----
 SOL_CAN_ISOTP = getattr(socket, "SOL_CAN_BASE", 100) + socket.CAN_ISOTP
 CAN_ISOTP_OPTS = 1
 CAN_ISOTP_TX_PADDING = 0x004
 
+VIN = b"LRNUDS12345678901"
+DSC_TIMING = bytes.fromhex("00 32 01 F4")   # P2 50 ms, P2* 500 x 10 ms (REQ-DIAG-002)
+NONE = None                                  # 기대값: 응답 없음
 
-def open_isotp(iface, tx_id, rx_id, pad):
+
+def h(s):
+    return bytes.fromhex(s)
+
+
+# ---- 시나리오 (기대값은 코드가 아니라 diag-spec 4절에서) ----
+# (이름, 요구사항, 주소, 요청, 기대, 일치 방식, 다음 요청 전 대기 s)
+#   일치 방식: "eq" 정확히 같음, "prefix" 앞부분만 비교 (값이 바뀌는 데이터)
+SCENARIO = [
+    # 세션과 기본 서비스
+    ("dsc_default",          "REQ-DIAG-002", PHYS_ID, h("10 01"), h("50 01") + DSC_TIMING, "eq", 0),
+    ("tester_present",       "REQ-DIAG-004", PHYS_ID, h("3E 00"), h("7E 00"), "eq", 0),
+    ("rdbi_vin",             "REQ-DIAG-009", PHYS_ID, h("22 F1 90"), h("62 F1 90") + VIN, "eq", 0),
+    ("rdbi_pos_default",     "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
+    ("dsc_extended",         "REQ-DIAG-002", PHYS_ID, h("10 03"), h("50 03") + DSC_TIMING, "eq", 0),
+    ("rdbi_pos_extended",    "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("62 01 01"), "prefix", 0),
+    # 0x11 ECUReset
+    ("ecu_reset",            "REQ-DIAG-018", PHYS_ID, h("11 01"), h("51 01"), "eq", RESET_WAIT_S),
+    ("session_after_reset",  "REQ-DIAG-018", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
+    ("dtc_after_reset",      "REQ-DIAG-015", PHYS_ID, h("19 01 FF"), h("59 01 7F 04 00 00"), "eq", 0),
+    ("ecu_reset_soft",       "REQ-DIAG-018", PHYS_ID, h("11 03"), h("7F 11 12"), "eq", 0),
+    ("ecu_reset_length",     "REQ-DIAG-018", PHYS_ID, h("11 01 00"), h("7F 11 13"), "eq", 0),
+    ("ecu_reset_suppressed", "REQ-DIAG-018", PHYS_ID, h("11 81"), NONE, "eq", RESET_WAIT_S),
+    # 기능 주소 (0x7DF)
+    ("func_tp_suppressed",   "REQ-DIAG-005", FUNC_ID, h("3E 80"), NONE, "eq", 0),
+    ("func_tp",              "REQ-DIAG-004", FUNC_ID, h("3E 00"), h("7E 00"), "eq", 0),
+    ("func_sid_unsupported", "REQ-DIAG-007", FUNC_ID, h("23 00"), NONE, "eq", 0),
+    ("phys_sid_unsupported", "REQ-DIAG-006", PHYS_ID, h("23 00"), h("7F 23 11"), "eq", 0),
+    ("func_length_error",    "REQ-DIAG-007", FUNC_ID, h("3E 80 00"), h("7F 3E 13"), "eq", 0),
+    ("func_reset_soft",      "REQ-DIAG-007", FUNC_ID, h("11 03"), NONE, "eq", 0),
+    ("func_reset",           "REQ-DIAG-018", FUNC_ID, h("11 01"), h("51 01"), "eq", RESET_WAIT_S),
+    # DTC 삭제
+    ("clear_dtc",            "REQ-DIAG-017", PHYS_ID, h("14 FF FF FF"), h("54"), "eq", 0),
+]
+
+
+def open_isotp(iface, tx_id, rx_id, pad, timeout):
     """tx_id로 보내고 rx_id로 받는 ISO-TP 소켓을 연다."""
     s = socket.socket(socket.AF_CAN, socket.SOCK_DGRAM, socket.CAN_ISOTP)
     # struct can_isotp_options: flags, frame_txtime, ext_address,
@@ -30,28 +72,29 @@ def open_isotp(iface, tx_id, rx_id, pad):
     opts = struct.pack("=IIBBBB", CAN_ISOTP_TX_PADDING, 0, 0, pad, 0, 0)
     s.setsockopt(SOL_CAN_ISOTP, CAN_ISOTP_OPTS, opts)
     s.bind((iface, rx_id, tx_id))      # 주소 순서: (인터페이스, 받는 ID, 보내는 ID)
-    s.settimeout(TIMEOUT_S)
+    s.settimeout(timeout)
     return s
 
 
-def request(sock, req):
-    """요청을 보내고 응답을 기다린다. (응답 또는 None, 걸린 시간 ms)"""
-    t0 = time.monotonic()
-    sock.send(req)
-    try:
-        rsp = sock.recv(4095)
-    except socket.timeout:
-        rsp = None
-    return rsp, (time.monotonic() - t0) * 1000.0
+def request(tx_id, req, expect_none):
+    """요청 하나마다 소켓을 새로 열고 닫는다. (응답 또는 None, 걸린 시간 ms)"""
+    timeout = NO_RSP_WAIT_S if expect_none else TIMEOUT_S
+    with open_isotp(IFACE, tx_id, RX_ID, PAD, timeout) as s:
+        t0 = time.monotonic()
+        s.send(req)
+        try:
+            rsp = s.recv(4095)
+        except socket.timeout:
+            rsp = None
+        return rsp, (time.monotonic() - t0) * 1000.0
 
 
-# ---- 시험 하나 (기대값은 diag-spec 6절에서) ----
-TEST = {
-    "name": "test_hw_rdbi_vin",
-    "req_id": "REQ-DIAG-009",
-    "request": bytes.fromhex("22 F1 90"),
-    "expect": bytes.fromhex("62 F1 90") + b"LRNUDS12345678901",
-}
+def matches(rsp, expect, mode):
+    if expect is None:
+        return rsp is None
+    if rsp is None:
+        return False
+    return rsp == expect if mode == "eq" else rsp.startswith(expect)
 
 
 def hexs(b):
@@ -59,16 +102,22 @@ def hexs(b):
 
 
 def main():
-    with open_isotp(IFACE, TX_ID, RX_ID, PAD) as s:
-        rsp, ms = request(s, TEST["request"])
-
-    ok = rsp == TEST["expect"]
-    print(f"{'PASS' if ok else 'FAIL'}  {TEST['name']}  ({TEST['req_id']})  {ms:.1f} ms")
-    if not ok:
-        print(f"  요청: {hexs(TEST['request'])}")
-        print(f"  기대: {hexs(TEST['expect'])}")
-        print(f"  실제: {hexs(rsp)}")
-    return 0 if ok else 1
+    n_pass = 0
+    t_start = time.monotonic()
+    for name, req_id, tx_id, req, expect, mode, wait_s in SCENARIO:
+        rsp, ms = request(tx_id, req, expect is None)
+        ok = matches(rsp, expect, mode)
+        n_pass += ok
+        addr = "func" if tx_id == FUNC_ID else "phys"
+        shown = "-" if rsp is None else f"{ms:.1f} ms"
+        print(f"{'PASS' if ok else 'FAIL'}  {name:<22} {req_id}  {addr}  {shown}")
+        if not ok:
+            print(f"      요청: {hexs(req)}  기대: {hexs(expect)}  실제: {hexs(rsp)}")
+        if wait_s:
+            time.sleep(wait_s)
+    total_s = time.monotonic() - t_start
+    print(f"\n{n_pass}/{len(SCENARIO)} PASS, 전체 {total_s:.1f} s")
+    return 0 if n_pass == len(SCENARIO) else 1
 
 
 if __name__ == "__main__":
