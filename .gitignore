@@ -18,4 +18,5 @@ __pycache__/
 !.vscode/launch.json
 
 docs/project-story.md
-build_test/.vscode/
+build_test/
+.vscode/
