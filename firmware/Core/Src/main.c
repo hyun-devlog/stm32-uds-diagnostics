@@ -68,6 +68,7 @@ static uint32_t processed, lost, last_seq;
 static int      have_seq;
 #endif
 #if APP_MODE == APP_MODE_DIAG
+#define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (응답 지연 대조 시험용, Day 7) */
 static uint32_t s_uart_ore;   /* USART1 수신 오버런 횟수 */
 #endif
 /* USER CODE END PV */
@@ -287,8 +288,10 @@ int main(void)
             (unsigned long)ds->rsp_sent, (unsigned long)ds->rsp_busy,
             (unsigned long)ds->rsp_err,  (unsigned long)ds->func_bad,
             (unsigned long)can_drv_dropped(0), (unsigned long)can_drv_dropped(1));
+    #if DIAG_HEARTBEAT
         HAL_UART_Transmit(&huart1, (uint8_t *)s, (uint16_t)k, 100);
-        
+    #endif
+
         const dtc_entry_t *d0 = dtc_get(0), *d1 = dtc_get(1), *d2 = dtc_get(2);
         k = snprintf(s, sizeof s,
             "dtc st=%02X/%02X/%02X fdc=%d/%d/%d regs=%lu/%lu/%lu gapmax=%lu ore=%lu\r\n",
@@ -298,7 +301,9 @@ int main(void)
             (unsigned long)fault_info(DTC_MOTOR_OVERCURRENT)->regs,
             (unsigned long)fault_info(DTC_BCM_LOST)->regs,
             (unsigned long)fault_max_gap_ms(), (unsigned long)s_uart_ore);
+    #if DIAG_HEARTBEAT
         HAL_UART_Transmit(&huart1, (uint8_t *)s, (uint16_t)k, 100);
+    #endif
         HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
     }
 #else

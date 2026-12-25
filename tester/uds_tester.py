@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""UDS 테스터 v0.2
+"""UDS 테스터 v0.3
 
 시나리오(요청 → 기대 응답) 목록을 차례로 보내고, 응답을 기대값(diag-spec)과 비교해 PASS/FAIL을 낸다.
 리눅스 커널 ISO-TP 소켓을 쓰므로 Raspberry Pi(리눅스)에서 실행한다.
+
+    python3 uds_tester.py                          # 1회, 시나리오별 출력
+    python3 uds_tester.py --repeat 30 --csv r.csv  # 30회 반복, 요청마다 한 줄씩 CSV 저장
 """
+import argparse
+import csv
 import socket
 import struct
 import sys
@@ -25,6 +30,7 @@ CAN_ISOTP_OPTS = 1
 CAN_ISOTP_TX_PADDING = 0x004
 
 VIN = b"LRNUDS12345678901"
+SW_VER = b"SW 0.4.0"
 DSC_TIMING = bytes.fromhex("00 32 01 F4")   # P2 50 ms, P2* 500 x 10 ms (REQ-DIAG-002)
 NONE = None                                  # 기대값: 응답 없음
 
@@ -44,6 +50,9 @@ SCENARIO = [
     ("rdbi_pos_default",     "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
     ("dsc_extended",         "REQ-DIAG-002", PHYS_ID, h("10 03"), h("50 03") + DSC_TIMING, "eq", 0),
     ("rdbi_pos_extended",    "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("62 01 01"), "prefix", 0),
+    # 여러 DID: 응답 49 B = FF 1 + CF 7. 커널 FC의 STmin 0에서 CF 순서(TXFP) 회귀 시험
+    ("rdbi_multi_cf",        "REQ-DIAG-008", PHYS_ID, h("22 F1 90 F1 95 F1 90"),
+     h("62 F1 90") + VIN + h("F1 95") + SW_VER + h("F1 90") + VIN, "eq", 0),
     # 0x11 ECUReset
     ("ecu_reset",            "REQ-DIAG-018", PHYS_ID, h("11 01"), h("51 01"), "eq", RESET_WAIT_S),
     ("session_after_reset",  "REQ-DIAG-018", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
@@ -101,7 +110,8 @@ def hexs(b):
     return "없음" if b is None else b.hex(" ").upper()
 
 
-def main():
+def run_once(run_no, verbose, rows):
+    """시나리오 전체를 한 번 실행한다. (PASS 수, 걸린 시간 s)"""
     n_pass = 0
     t_start = time.monotonic()
     for name, req_id, tx_id, req, expect, mode, wait_s in SCENARIO:
@@ -109,15 +119,52 @@ def main():
         ok = matches(rsp, expect, mode)
         n_pass += ok
         addr = "func" if tx_id == FUNC_ID else "phys"
-        shown = "-" if rsp is None else f"{ms:.1f} ms"
-        print(f"{'PASS' if ok else 'FAIL'}  {name:<22} {req_id}  {addr}  {shown}")
-        if not ok:
-            print(f"      요청: {hexs(req)}  기대: {hexs(expect)}  실제: {hexs(rsp)}")
+        rows.append({
+            "run": run_no, "name": name, "req_id": req_id, "addr": addr,
+            "sid": f"{req[0]:02X}", "expect_none": int(expect is None), "ok": int(ok),
+            "rsp_ms": "" if rsp is None else f"{ms:.3f}",
+            "rsp_len": 0 if rsp is None else len(rsp),
+            "rsp": "" if rsp is None else rsp.hex(" ").upper(),
+        })
+        if verbose or not ok:
+            shown = "-" if rsp is None else f"{ms:.1f} ms"
+            print(f"{'PASS' if ok else 'FAIL'}  {name:<22} {req_id}  {addr}  {shown}")
+            if not ok:
+                print(f"      요청: {hexs(req)}  기대: {hexs(expect)}  실제: {hexs(rsp)}")
         if wait_s:
             time.sleep(wait_s)
-    total_s = time.monotonic() - t_start
-    print(f"\n{n_pass}/{len(SCENARIO)} PASS, 전체 {total_s:.1f} s")
-    return 0 if n_pass == len(SCENARIO) else 1
+    return n_pass, time.monotonic() - t_start
+
+
+def main():
+    ap = argparse.ArgumentParser(description="UDS 시나리오 테스터")
+    ap.add_argument("--repeat", type=int, default=1, help="전체 시나리오 반복 횟수 (기본 1)")
+    ap.add_argument("--csv", help="요청마다 한 줄씩 결과를 저장할 CSV 파일")
+    ap.add_argument("--gap", type=float, default=1.0, help="반복 사이 대기 s (기본 1.0)")
+    args = ap.parse_args()
+
+    rows, totals, all_ok = [], [], True
+    n = len(SCENARIO)
+    for run_no in range(1, args.repeat + 1):
+        n_pass, total_s = run_once(run_no, args.repeat == 1, rows)
+        totals.append(total_s)
+        all_ok &= (n_pass == n)
+        print(f"run {run_no}/{args.repeat}: {n_pass}/{n} PASS, {total_s:.2f} s")
+        if run_no < args.repeat:
+            time.sleep(args.gap)
+
+    if args.csv:
+        with open(args.csv, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+        print(f"저장: {args.csv} ({len(rows)}줄)")
+
+    if args.repeat > 1:
+        print(f"\n{args.repeat}회: 전체 시간 평균 {sum(totals) / len(totals):.2f} s, "
+              f"최소 {min(totals):.2f} s, 최대 {max(totals):.2f} s, "
+              f"모두 PASS {'예' if all_ok else '아니요'}")
+    return 0 if all_ok else 1
 
 
 if __name__ == "__main__":
