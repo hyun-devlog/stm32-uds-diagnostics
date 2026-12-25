@@ -135,7 +135,7 @@
 | `REQ-DIAG-005` 긍정 응답 억제 | D8 | `uds.c` 공통 처리 | `test_dsc_suppressed_still_changes_session`, `test_mixed_errors` | 자동: `func_tp_suppressed` | 단위시험 통과, 보드 시험 31/31 PASS |
 | `REQ-DIAG-006` NRC 판정 순서 | D8 | `uds.c` 서비스 테이블 기반 검사 | `test_single_errors`, `test_mixed_errors` | 자동: `phys_sid_unsupported` (단일 오류 조건) | 단위시험 통과, 보드에서는 단일 오류 조건만 확인. **복수 오류 조건 보드 미검증** |
 | `REQ-DIAG-007` 기능 주소 NRC 억제 | D3, D8 | `uds.c` `nrc_suppressed_on_functional()` | `test_functional_suppression`, `test_rdbi_unknown_did`, `test_clear_dtc_errors` | 자동: `func_sid_unsupported`, `func_reset_soft`, `func_length_error` (억제 대상이 아닌 NRC의 반환 확인). 수동: `day6_func-addr*.txt` | 단위시험 통과, 보드 시험 31/31 PASS (시험에 포함된 NRC 조건 기준) |
-| `REQ-DIAG-008` 다중 DID 조회 | D2 | `uds.c` 0x22 처리 | `test_rdbi_length`, `test_rdbi_unknown_did`, `test_rdbi_multi`, `test_rdbi_partial` | 자동: `rdbi_multi_cf` (49 B, CF 7개) | 단위시험 통과, 보드 시험 31/31 PASS. NRC `0x14` 반환 조건 **미검증** (6절 참고) |
+| `REQ-DIAG-008` 다중 DID 조회 | D2 | `uds.c` 0x22 처리 | `test_rdbi_length`, `test_rdbi_unknown_did`, `test_rdbi_multi`, `test_rdbi_partial` | 자동: `rdbi_multi_cf` (49 B, CF 7개) | 단위시험 통과, 보드 시험 31/31 PASS. TXFP=0 결함 재현 빌드에서 5/5 FAIL을 기록하여 회귀 시험의 결함 검출 능력을 확인함. NRC `0x14` 반환 조건은 **미검증** (6절 참고). |
 | `REQ-DIAG-009` VIN | — | `did.c` DID 테이블, `uds.c` 0x22 처리 | `test_rdbi_vin` | 자동: `rdbi_vin`, `rdbi_multi_cf` | 단위시험 통과, 보드 시험 31/31 PASS |
 | `REQ-DIAG-010` SW 버전 | — | `did.c` DID 테이블, `uds.c` 0x22 처리 | `test_rdbi_sw_version` | 자동: `rdbi_multi_cf` (DID F195 포함) | 단위시험 통과, 보드 시험 31/31 PASS (다중 DID 조회를 통해 검증, 단독 조회 시나리오 없음) |
 | `REQ-DIAG-011` 창문 위치 조회 세션 조건 | D8 | `did.c` DID 테이블, `uds.c` 0x22 처리 | `test_rdbi_window_pos_session` | 자동: `rdbi_pos_default`, `rdbi_pos_extended`, `session_after_reset` | 단위시험 통과, 보드 시험 31/31 PASS |

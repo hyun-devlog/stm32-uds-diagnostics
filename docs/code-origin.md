@@ -752,3 +752,28 @@
 - Raspberry Pi와 ECU 간 클럭 주기 차이로 인한 시간 드리프트(Clock Drift)를 정량적으로 측정하지 않았다. 지연 요청의 도착 위상이 599~608 ms 범위에 집중된 것을 확인하였으나, 장시간 시험에서 위상이 이동하는지는 확인하지 않았다.
 - `candump` 타임스탬프의 생성 시점 및 CAN 어댑터의 수신 처리 지연이 측정 결과에 미치는 영향을 별도로 분석하지 않았다.
 - 다중 프레임 응답이 포함된 로그에서는 현재 매칭 규칙으로 인해 FC 또는 CF를 잘못 매칭할 가능성이 있다. 해당 규칙은 단일 프레임 요청·응답 시험에 한정하여 사용하며, 다중 프레임 환경에서의 유효성은 검증하지 않았다.
+
+## Day 7: Tester 수신 오류 처리 (tester/uds_tester.py request(), D-73)
+
+**기준 자료**
+- Python errno 문서: https://docs.python.org/3/library/errno.html
+- Python socket 문서(`socket.timeout`은 `OSError`의 하위 클래스): https://docs.python.org/3/library/socket.html#socket.timeout
+- Linux kernel ISO-TP 문서: https://docs.kernel.org/networking/iso15765-2.html
+- Linux kernel ISO-TP 소스 코드(`net/can/isotp.c`): https://github.com/torvalds/linux/blob/master/net/can/isotp.c
+
+**같은 점**
+- 요청마다 새로운 소켓을 생성하는 방식과 시간 초과를 "응답 없음"으로 처리하는 방식은 기존 v0.3 구현과 동일하다.
+
+**바꾼 점과 이유**
+- `recv()`에서 발생하는 `socket.timeout` 이외의 `OSError` 예외를 처리하고, 해당 오류 이름(`EILSEQ` 등)을 반환하도록 변경하였다. 예외를 처리하지 않으면 단일 시나리오의 수신 실패로 인해 Tester가 종료되어 후속 시나리오 실행 및 CSV 결과 저장이 중단되기 때문이다.
+- `OSError` 예외 처리 구문을 `socket.timeout` 예외 처리 구문 이후에 배치하였다. `socket.timeout`은 `OSError`의 하위 클래스이므로, 처리 순서가 바뀌면 시간 초과도 일반 소켓 오류로 처리된다.
+- 수신 오류가 발생한 경우 기대 응답과 관계없이 FAIL로 판정하도록 변경하였다(`ok = err is None and ...`). 무응답을 기대하는 시나리오에서 수신 오류로 반환된 `None`이 정상적인 무응답으로 해석되어 PASS로 판정되는 것을 방지하기 위함이다.
+- CSV에 `err` 열을 추가하고 FAIL 출력에 오류 이름을 표시하도록 변경하였다. 정상적인 응답 대기 시간 초과와 수신 과정에서 발생한 오류를 구분하여 실패 원인을 추적하기 위함이다.
+
+**직접 확인한 것**
+- TXFP=0 빌드에서 `rdbi_multi_cf` 시나리오가 5회 모두 `수신 오류 EILSEQ`로 FAIL 판정되었으며, 나머지 20개 시나리오의 반복 실행 및 CSV 결과 저장(105개 시험 결과)이 정상적으로 완료됨을 확인하였다.
+
+**아직 확인하지 않은 것**
+- `EILSEQ` 이외의 커널 ISO-TP 오류(예: FC 대기 시간 초과 시 반환되는 오류)에 대한 예외 처리 동작은 검증하지 않았다.
+- 커널의 `EILSEQ` 반환 동작은 실제 시험을 통해 확인하였으나, 구체적인 반환 조건은 `isotp.c` 소스 코드와 직접 대조하지 않았다.
+- `latency_probe.py`도 기존 Tester와 동일한 예외 처리 구조를 사용하므로 수신 오류 발생 시 프로그램이 종료될 수 있다. 현재 단일 프레임 응답만을 대상으로 측정하므로 CF 순번 오류의 영향은 없으나, 기타 소켓 오류에 대한 처리 동작은 검증하지 않았다.

@@ -13,6 +13,7 @@ import socket
 import struct
 import sys
 import time
+import errno
 
 # ---- 버스 설정 (diag-spec 1절) ----
 IFACE = "can0"
@@ -86,16 +87,19 @@ def open_isotp(iface, tx_id, rx_id, pad, timeout):
 
 
 def request(tx_id, req, expect_none):
-    """요청 하나마다 소켓을 새로 열고 닫는다. (응답 또는 None, 걸린 시간 ms)"""
+    """요청 하나마다 소켓을 새로 열고 닫는다. (응답 또는 None, 걸린 시간 ms, 오류 또는 None)"""
     timeout = NO_RSP_WAIT_S if expect_none else TIMEOUT_S
     with open_isotp(IFACE, tx_id, RX_ID, PAD, timeout) as s:
         t0 = time.monotonic()
         s.send(req)
+        err = None
         try:
             rsp = s.recv(4095)
         except socket.timeout:
             rsp = None
-        return rsp, (time.monotonic() - t0) * 1000.0
+        except OSError as e:           # 커널 ISO-TP가 수신 실패를 알림 (예: EILSEQ = CF 순번 오류)
+            rsp, err = None, errno.errorcode.get(e.errno, str(e.errno))
+        return rsp, (time.monotonic() - t0) * 1000.0, err
 
 
 def matches(rsp, expect, mode):
@@ -115,8 +119,8 @@ def run_once(run_no, verbose, rows):
     n_pass = 0
     t_start = time.monotonic()
     for name, req_id, tx_id, req, expect, mode, wait_s in SCENARIO:
-        rsp, ms = request(tx_id, req, expect is None)
-        ok = matches(rsp, expect, mode)
+        rsp, ms, err = request(tx_id, req, expect is None)
+        ok = err is None and matches(rsp, expect, mode)
         n_pass += ok
         addr = "func" if tx_id == FUNC_ID else "phys"
         rows.append({
@@ -125,12 +129,14 @@ def run_once(run_no, verbose, rows):
             "rsp_ms": "" if rsp is None else f"{ms:.3f}",
             "rsp_len": 0 if rsp is None else len(rsp),
             "rsp": "" if rsp is None else rsp.hex(" ").upper(),
+            "err": err or "",
         })
         if verbose or not ok:
             shown = "-" if rsp is None else f"{ms:.1f} ms"
             print(f"{'PASS' if ok else 'FAIL'}  {name:<22} {req_id}  {addr}  {shown}")
             if not ok:
-                print(f"      요청: {hexs(req)}  기대: {hexs(expect)}  실제: {hexs(rsp)}")
+                actual = f"수신 오류 {err}" if err else hexs(rsp)
+                print(f"      요청: {hexs(req)}  기대: {hexs(expect)}  실제: {actual}")
         if wait_s:
             time.sleep(wait_s)
     return n_pass, time.monotonic() - t_start
