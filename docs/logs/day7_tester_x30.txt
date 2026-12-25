@@ -1,0 +1,33 @@
+run 1/30: 21/21 PASS, 2.62 s
+run 2/30: 21/21 PASS, 2.61 s
+run 3/30: 21/21 PASS, 2.64 s
+run 4/30: 21/21 PASS, 2.60 s
+run 5/30: 21/21 PASS, 2.60 s
+run 6/30: 21/21 PASS, 2.64 s
+run 7/30: 21/21 PASS, 2.60 s
+run 8/30: 21/21 PASS, 2.58 s
+run 9/30: 21/21 PASS, 2.65 s
+run 10/30: 21/21 PASS, 2.59 s
+run 11/30: 21/21 PASS, 2.58 s
+run 12/30: 21/21 PASS, 2.58 s
+run 13/30: 21/21 PASS, 2.58 s
+run 14/30: 21/21 PASS, 2.64 s
+run 15/30: 21/21 PASS, 2.60 s
+run 16/30: 21/21 PASS, 2.58 s
+run 17/30: 21/21 PASS, 2.61 s
+run 18/30: 21/21 PASS, 2.62 s
+run 19/30: 21/21 PASS, 2.61 s
+run 20/30: 21/21 PASS, 2.56 s
+run 21/30: 21/21 PASS, 2.57 s
+run 22/30: 21/21 PASS, 2.58 s
+run 23/30: 21/21 PASS, 2.60 s
+run 24/30: 21/21 PASS, 2.58 s
+run 25/30: 21/21 PASS, 2.59 s
+run 26/30: 21/21 PASS, 2.60 s
+run 27/30: 21/21 PASS, 2.60 s
+run 28/30: 21/21 PASS, 2.60 s
+run 29/30: 21/21 PASS, 2.60 s
+run 30/30: 21/21 PASS, 2.61 s
+저장: day7_tester_x30.csv (630줄)
+
+30회: 전체 시간 평균 2.60 s, 최소 2.56 s, 최대 2.65 s, 모두 PASS 예

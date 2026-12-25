@@ -124,8 +124,36 @@
 
 ## 8. 요구사항 추적표 (Day 7 초안 → Day 20 완성)
 
+- 단위시험은 PC 호스트 환경에서 수행하는 시험(`tests/`)을 의미하며, 통합시험은 실제 CAN 버스 환경에서 수행하는 보드 시험을 의미한다. 자동 통합시험은 Tester v0.3의 시나리오 이름으로, 수동 통합시험은 해당 보드 실험의 로그 파일 이름으로 표기한다.
+- 검증 결과는 Day 7을 기준으로 작성한다. 대응 검증 시험이 연결되지 않았거나 요구사항의 일부 조건에 대한 검증이 수행되지 않은 경우 **미검증**으로 표시한다.
+
 | 요구사항 ID | 관련 설계 결정 | 구현 위치 | 단위시험 ID | 통합시험 ID | 검증 결과 |
 |---|---|---|---|---|---|
-| | | | | | |
+| `REQ-DIAG-002` 세션 전환 | D8 | `uds.c` 0x10 처리 | `test_dsc_extended`, `test_dsc_back_to_default` | 자동: `dsc_default`, `dsc_extended` | 단위시험 통과, 보드 시험 31/31 PASS (Day 7) |
+| `REQ-DIAG-003` S3 타임아웃 | D8 | `uds.c` S3 타이머 | `test_s3_timeout`, `test_s3_wrap`, `test_s3_not_counted_in_default` | 없음 | 단위시험 통과, **보드 미검증** (S3 만료 시점 실측 미수행) |
+| `REQ-DIAG-004` TesterPresent | D8 | `uds.c` 0x3E 처리 | `test_tester_present`, `test_s3_restarted_by_tester_present` | 자동: `tester_present`, `func_tp`. 무작위 간격 요청 500회 × 2 (`day7_latency_hb_{on,off}`) | 단위시험 통과, 보드 시험 31/31 PASS, 무작위 간격 시험 1,000/1,000 정상 응답 |
+| `REQ-DIAG-005` 긍정 응답 억제 | D8 | `uds.c` 공통 처리 | `test_dsc_suppressed_still_changes_session`, `test_mixed_errors` | 자동: `func_tp_suppressed` | 단위시험 통과, 보드 시험 31/31 PASS |
+| `REQ-DIAG-006` NRC 판정 순서 | D8 | `uds.c` 서비스 테이블 기반 검사 | `test_single_errors`, `test_mixed_errors` | 자동: `phys_sid_unsupported` (단일 오류 조건) | 단위시험 통과, 보드에서는 단일 오류 조건만 확인. **복수 오류 조건 보드 미검증** |
+| `REQ-DIAG-007` 기능 주소 NRC 억제 | D3, D8 | `uds.c` `nrc_suppressed_on_functional()` | `test_functional_suppression`, `test_rdbi_unknown_did`, `test_clear_dtc_errors` | 자동: `func_sid_unsupported`, `func_reset_soft`, `func_length_error` (억제 대상이 아닌 NRC의 반환 확인). 수동: `day6_func-addr*.txt` | 단위시험 통과, 보드 시험 31/31 PASS (시험에 포함된 NRC 조건 기준) |
+| `REQ-DIAG-008` 다중 DID 조회 | D2 | `uds.c` 0x22 처리 | `test_rdbi_length`, `test_rdbi_unknown_did`, `test_rdbi_multi`, `test_rdbi_partial` | 자동: `rdbi_multi_cf` (49 B, CF 7개) | 단위시험 통과, 보드 시험 31/31 PASS. NRC `0x14` 반환 조건 **미검증** (6절 참고) |
+| `REQ-DIAG-009` VIN | — | `did.c` DID 테이블, `uds.c` 0x22 처리 | `test_rdbi_vin` | 자동: `rdbi_vin`, `rdbi_multi_cf` | 단위시험 통과, 보드 시험 31/31 PASS |
+| `REQ-DIAG-010` SW 버전 | — | `did.c` DID 테이블, `uds.c` 0x22 처리 | `test_rdbi_sw_version` | 자동: `rdbi_multi_cf` (DID F195 포함) | 단위시험 통과, 보드 시험 31/31 PASS (다중 DID 조회를 통해 검증, 단독 조회 시나리오 없음) |
+| `REQ-DIAG-011` 창문 위치 조회 세션 조건 | D8 | `did.c` DID 테이블, `uds.c` 0x22 처리 | `test_rdbi_window_pos_session` | 자동: `rdbi_pos_default`, `rdbi_pos_extended`, `session_after_reset` | 단위시험 통과, 보드 시험 31/31 PASS |
+| `REQ-DIAG-012` B1601-1C | D6, D7, D9 | `dtc.c`, `fault.c` | `test_persistent_fault`, `test_transient_filtered`, `test_jump_up`, `test_heal_hysteresis`, `test_operation_cycle`, `test_cycle_fault_persists`, `test_fdc`, `test_period`, `test_persistent_latency`, `test_transient_20` | 수동: `day5_dtc-transient_deb5.txt`, `day5_dtc-latency_deb5.txt`, `day5_dtc-nodebounce.txt`, `day5_dtc-cycle.txt`, `day6_dtc-cycle-reset.txt` | 단위시험 통과, 수동 보드 시험 수행. **4절에 대응 요구사항 미정의** |
+| `REQ-DIAG-013` B1602-19 | D6, D7, D9 | `dtc.c`, `fault.c` | 공통 DTC 단위시험 (해당 DTC에 대한 개별 시험 적용 여부 확인 필요) | 없음 (기존 실험 로그 확인 필요) | 공통 DTC 처리 로직 단위시험 통과, **개별 DTC 보드 미검증**. **4절에 대응 요구사항 미정의** |
+| `REQ-DIAG-014` U0140-87 | D6, D7, D9 | `dtc.c`, `fault.c` (실제 통신 상태 감시는 Day 10 구현 예정) | 공통 DTC 단위시험 (해당 DTC에 대한 개별 시험 적용 여부 확인 필요) | 없음 | 모의 고장 주입 기능 구현, **개별 DTC 보드 미검증**. **4절에 대응 요구사항 미정의** |
+| `REQ-DIAG-015` DTC 개수 조회 | D6 | `uds.c` 0x19 처리 | `test_rdtc_count`, `test_rdtc_format` | 자동: `dtc_after_reset` (0x19 0x01 사용 여부 확인 필요) | 단위시험 통과, 보드 시험과의 요구사항 연결 여부 확인 필요 |
+| `REQ-DIAG-016` DTC 목록 조회 | D6 | `uds.c` 0x19 처리 | `test_rdtc_list`, `test_rdtc_format` | 수동: Day 5 보드 실험 (대응 로그 파일 확인 필요) | 단위시험 통과, 수동 보드 시험 근거 연결 필요. 자동 보드 시나리오 없음 |
+| `REQ-DIAG-017` DTC 삭제 | D6, D7 | `uds.c` 0x14 처리, `dtc.c` | `test_clear_dtc`, `test_clear_dtc_errors`, `test_clear_and_reoccur`, `test_reoccur_after_clear` | 자동: `clear_dtc`. 수동: `day5_dtc-clear-reoccur.txt` | 단위시험 통과, 보드 시험 31/31 PASS. 오류 NRC(`0x13` / `0x31`) **보드 미검증** |
+| `REQ-DIAG-018` ECUReset | D6 | `uds.c` `svc_ecu_reset`, `diag.c`, `main.c` `diag_reset_hook`, `can_drv.c` | `test_ecu_reset`, `test_ecu_reset_suppressed`, `test_ecu_reset_errors`, `test_ecu_reset_functional` | 자동: `ecu_reset`, `ecu_reset_soft`, `ecu_reset_length`, `ecu_reset_suppressed`, `func_reset`, `session_after_reset`. 수동: `day6_ecu-reset*.txt` | 단위시험 통과, 보드 시험 31/31 PASS, ECU 리셋 93/93회 `tx_done=1` 확인. 100 ms 송신 완료 대기 타임아웃 경로(`tx_done=0`) **미검증** |
 
-대응 검증 시험이 연결되지 않은 요구사항은 검증 결과 항목에 **미검증**으로 표시한다.
+### 추적표를 통해 확인한 요구사항 및 검증 공백 (Day 7)
+
+| 구분 | 내용 | 조치 계획 |
+|---|---|---|
+| ISO-TP 요구사항 정의 누락 | `isotp.c` 구현, `test_isotp.c`의 25개 시험 및 Day 6 STmin·TXFP 보드 실험에 대응하는 요구사항 ID가 정의되지 않음 | 기존 요구사항 ID와의 중복 여부를 확인한 후 ISO-TP 송수신, STmin, FC 및 SN 오류 처리에 대한 요구사항을 4절에 정의 |
+| DTC 요구사항 정의 누락 | `REQ-DIAG-012~014`는 7절 DTC 테이블에만 정의되어 있으며, 4절에 대응하는 요구사항 문장이 존재하지 않음 | 4절에 고장 판정 조건, 디바운스 및 DTC 상태 비트 처리에 대한 요구사항을 정의 |
+| 보드 시험 미수행 | `REQ-DIAG-003`(S3 만료), `REQ-DIAG-013`, `REQ-DIAG-014` | Tester에 S3 만료 검증 시나리오 추가(대기 시간 약 5.1 s), B1602-19 및 U0140-87 고장 주입 명령에 대한 개별 보드 시험 수행 |
+| 부분 검증 | `REQ-DIAG-006`(복수 오류 조건), `REQ-DIAG-008`(NRC `0x14`), `REQ-DIAG-017`(오류 NRC), `REQ-DIAG-018`(`tx_done=0` 경로) | Day 20 이전까지 대응 시험 시나리오를 추가하거나 미검증 사유 및 검증 제약 사항을 기록 |
+| 검증 근거 연결 미확인 | `REQ-DIAG-015`의 자동 시험에서 사용하는 0x19 하위 기능 및 `REQ-DIAG-016`의 수동 보드 시험 로그 연결 여부 미확인 | Tester 시나리오의 요청·응답 데이터와 기존 보드 실험 로그를 대조하여 요구사항별 검증 근거를 명확히 연결 |
+| 자동 시험 미구현 | `REQ-DIAG-012`, `REQ-DIAG-016`은 수동 보드 시험에 의존함 | USART 고장 주입 기능을 Tester와 연계(D9)하고, 고장 주입부터 DTC 등록·조회까지의 검증 절차를 자동화 |

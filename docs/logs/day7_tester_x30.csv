@@ -1,0 +1,631 @@
+run,name,req_id,addr,sid,expect_none,ok,rsp_ms,rsp_len,rsp
+1,dsc_default,REQ-DIAG-002,phys,10,0,1,0.713,6,50 01 00 32 01 F4
+1,tester_present,REQ-DIAG-004,phys,3E,0,1,0.679,2,7E 00
+1,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.525,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+1,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.669,3,7F 22 31
+1,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.673,6,50 03 00 32 01 F4
+1,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.649,4,62 01 01 00
+1,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.692,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+1,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.655,2,51 01
+1,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.671,3,7F 22 31
+1,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.677,6,59 01 7F 04 00 00
+1,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.658,3,7F 11 12
+1,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.654,3,7F 11 13
+1,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+1,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+1,func_tp,REQ-DIAG-004,func,3E,0,1,0.660,2,7E 00
+1,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+1,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.662,3,7F 23 11
+1,func_length_error,REQ-DIAG-007,func,3E,0,1,0.654,3,7F 3E 13
+1,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+1,func_reset,REQ-DIAG-018,func,11,0,1,0.654,2,51 01
+1,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.667,1,54
+2,dsc_default,REQ-DIAG-002,phys,10,0,1,0.696,6,50 01 00 32 01 F4
+2,tester_present,REQ-DIAG-004,phys,3E,0,1,0.661,2,7E 00
+2,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.517,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+2,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.646,3,7F 22 31
+2,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.671,6,50 03 00 32 01 F4
+2,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.644,4,62 01 01 00
+2,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.685,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+2,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.646,2,51 01
+2,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.660,3,7F 22 31
+2,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.680,6,59 01 7F 04 00 00
+2,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.655,3,7F 11 12
+2,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.653,3,7F 11 13
+2,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+2,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+2,func_tp,REQ-DIAG-004,func,3E,0,1,0.662,2,7E 00
+2,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+2,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.659,3,7F 23 11
+2,func_length_error,REQ-DIAG-007,func,3E,0,1,0.658,3,7F 3E 13
+2,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+2,func_reset,REQ-DIAG-018,func,11,0,1,0.666,2,51 01
+2,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.675,1,54
+3,dsc_default,REQ-DIAG-002,phys,10,0,1,0.691,6,50 01 00 32 01 F4
+3,tester_present,REQ-DIAG-004,phys,3E,0,1,0.665,2,7E 00
+3,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.517,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+3,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.658,3,7F 22 31
+3,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.666,6,50 03 00 32 01 F4
+3,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.649,4,62 01 01 00
+3,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.695,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+3,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.653,2,51 01
+3,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.657,3,7F 22 31
+3,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.668,6,59 01 7F 04 00 00
+3,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.653,3,7F 11 12
+3,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.665,3,7F 11 13
+3,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+3,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+3,func_tp,REQ-DIAG-004,func,3E,0,1,0.656,2,7E 00
+3,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+3,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.661,3,7F 23 11
+3,func_length_error,REQ-DIAG-007,func,3E,0,1,0.665,3,7F 3E 13
+3,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+3,func_reset,REQ-DIAG-018,func,11,0,1,0.669,2,51 01
+3,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.683,1,54
+4,dsc_default,REQ-DIAG-002,phys,10,0,1,0.679,6,50 01 00 32 01 F4
+4,tester_present,REQ-DIAG-004,phys,3E,0,1,0.663,2,7E 00
+4,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.542,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+4,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.666,3,7F 22 31
+4,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.672,6,50 03 00 32 01 F4
+4,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.654,4,62 01 01 00
+4,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.713,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+4,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.654,2,51 01
+4,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.667,3,7F 22 31
+4,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.664,6,59 01 7F 04 00 00
+4,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.650,3,7F 11 12
+4,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.661,3,7F 11 13
+4,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+4,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+4,func_tp,REQ-DIAG-004,func,3E,0,1,0.672,2,7E 00
+4,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+4,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.668,3,7F 23 11
+4,func_length_error,REQ-DIAG-007,func,3E,0,1,0.660,3,7F 3E 13
+4,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+4,func_reset,REQ-DIAG-018,func,11,0,1,0.660,2,51 01
+4,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.664,1,54
+5,dsc_default,REQ-DIAG-002,phys,10,0,1,0.683,6,50 01 00 32 01 F4
+5,tester_present,REQ-DIAG-004,phys,3E,0,1,0.665,2,7E 00
+5,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.545,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+5,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.662,3,7F 22 31
+5,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.673,6,50 03 00 32 01 F4
+5,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.658,4,62 01 01 00
+5,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.722,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+5,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.647,2,51 01
+5,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.681,3,7F 22 31
+5,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.678,6,59 01 7F 04 00 00
+5,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.669,3,7F 11 12
+5,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.661,3,7F 11 13
+5,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+5,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+5,func_tp,REQ-DIAG-004,func,3E,0,1,0.684,2,7E 00
+5,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+5,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.688,3,7F 23 11
+5,func_length_error,REQ-DIAG-007,func,3E,0,1,0.680,3,7F 3E 13
+5,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+5,func_reset,REQ-DIAG-018,func,11,0,1,0.697,2,51 01
+5,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.671,1,54
+6,dsc_default,REQ-DIAG-002,phys,10,0,1,0.682,6,50 01 00 32 01 F4
+6,tester_present,REQ-DIAG-004,phys,3E,0,1,0.726,2,7E 00
+6,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.560,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+6,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.660,3,7F 22 31
+6,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.657,6,50 03 00 32 01 F4
+6,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.667,4,62 01 01 00
+6,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.750,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+6,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.655,2,51 01
+6,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.689,3,7F 22 31
+6,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.673,6,59 01 7F 04 00 00
+6,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.653,3,7F 11 12
+6,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.638,3,7F 11 13
+6,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+6,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+6,func_tp,REQ-DIAG-004,func,3E,0,1,0.668,2,7E 00
+6,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+6,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.668,3,7F 23 11
+6,func_length_error,REQ-DIAG-007,func,3E,0,1,0.653,3,7F 3E 13
+6,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+6,func_reset,REQ-DIAG-018,func,11,0,1,0.664,2,51 01
+6,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.683,1,54
+7,dsc_default,REQ-DIAG-002,phys,10,0,1,0.738,6,50 01 00 32 01 F4
+7,tester_present,REQ-DIAG-004,phys,3E,0,1,0.655,2,7E 00
+7,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.520,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+7,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.652,3,7F 22 31
+7,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.662,6,50 03 00 32 01 F4
+7,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.647,4,62 01 01 00
+7,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.703,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+7,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.667,2,51 01
+7,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.658,3,7F 22 31
+7,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.682,6,59 01 7F 04 00 00
+7,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.650,3,7F 11 12
+7,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.654,3,7F 11 13
+7,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+7,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+7,func_tp,REQ-DIAG-004,func,3E,0,1,0.664,2,7E 00
+7,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+7,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.662,3,7F 23 11
+7,func_length_error,REQ-DIAG-007,func,3E,0,1,0.679,3,7F 3E 13
+7,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+7,func_reset,REQ-DIAG-018,func,11,0,1,0.655,2,51 01
+7,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.679,1,54
+8,dsc_default,REQ-DIAG-002,phys,10,0,1,0.691,6,50 01 00 32 01 F4
+8,tester_present,REQ-DIAG-004,phys,3E,0,1,0.660,2,7E 00
+8,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.529,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+8,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.637,3,7F 22 31
+8,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.660,6,50 03 00 32 01 F4
+8,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.665,4,62 01 01 00
+8,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.702,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+8,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.644,2,51 01
+8,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.660,3,7F 22 31
+8,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.680,6,59 01 7F 04 00 00
+8,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.652,3,7F 11 12
+8,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.656,3,7F 11 13
+8,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+8,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+8,func_tp,REQ-DIAG-004,func,3E,0,1,0.650,2,7E 00
+8,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+8,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.657,3,7F 23 11
+8,func_length_error,REQ-DIAG-007,func,3E,0,1,0.654,3,7F 3E 13
+8,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+8,func_reset,REQ-DIAG-018,func,11,0,1,0.647,2,51 01
+8,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.678,1,54
+9,dsc_default,REQ-DIAG-002,phys,10,0,1,0.679,6,50 01 00 32 01 F4
+9,tester_present,REQ-DIAG-004,phys,3E,0,1,0.669,2,7E 00
+9,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.553,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+9,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.662,3,7F 22 31
+9,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.662,6,50 03 00 32 01 F4
+9,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.657,4,62 01 01 00
+9,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.721,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+9,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.638,2,51 01
+9,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.665,3,7F 22 31
+9,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.675,6,59 01 7F 04 00 00
+9,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.669,3,7F 11 12
+9,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.674,3,7F 11 13
+9,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+9,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+9,func_tp,REQ-DIAG-004,func,3E,0,1,0.706,2,7E 00
+9,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+9,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.711,3,7F 23 11
+9,func_length_error,REQ-DIAG-007,func,3E,0,1,0.700,3,7F 3E 13
+9,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+9,func_reset,REQ-DIAG-018,func,11,0,1,0.714,2,51 01
+9,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.681,1,54
+10,dsc_default,REQ-DIAG-002,phys,10,0,1,0.697,6,50 01 00 32 01 F4
+10,tester_present,REQ-DIAG-004,phys,3E,0,1,0.660,2,7E 00
+10,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.515,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+10,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.643,3,7F 22 31
+10,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.664,6,50 03 00 32 01 F4
+10,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.656,4,62 01 01 00
+10,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.699,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+10,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.650,2,51 01
+10,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.714,3,7F 22 31
+10,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.680,6,59 01 7F 04 00 00
+10,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.642,3,7F 11 12
+10,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.661,3,7F 11 13
+10,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+10,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+10,func_tp,REQ-DIAG-004,func,3E,0,1,0.668,2,7E 00
+10,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+10,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.663,3,7F 23 11
+10,func_length_error,REQ-DIAG-007,func,3E,0,1,0.663,3,7F 3E 13
+10,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+10,func_reset,REQ-DIAG-018,func,11,0,1,0.670,2,51 01
+10,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.676,1,54
+11,dsc_default,REQ-DIAG-002,phys,10,0,1,0.680,6,50 01 00 32 01 F4
+11,tester_present,REQ-DIAG-004,phys,3E,0,1,0.660,2,7E 00
+11,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.531,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+11,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.657,3,7F 22 31
+11,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.669,6,50 03 00 32 01 F4
+11,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.658,4,62 01 01 00
+11,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.682,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+11,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.661,2,51 01
+11,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.663,3,7F 22 31
+11,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.673,6,59 01 7F 04 00 00
+11,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.670,3,7F 11 12
+11,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.661,3,7F 11 13
+11,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+11,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+11,func_tp,REQ-DIAG-004,func,3E,0,1,0.664,2,7E 00
+11,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+11,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.676,3,7F 23 11
+11,func_length_error,REQ-DIAG-007,func,3E,0,1,0.659,3,7F 3E 13
+11,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+11,func_reset,REQ-DIAG-018,func,11,0,1,0.651,2,51 01
+11,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.666,1,54
+12,dsc_default,REQ-DIAG-002,phys,10,0,1,0.697,6,50 01 00 32 01 F4
+12,tester_present,REQ-DIAG-004,phys,3E,0,1,0.653,2,7E 00
+12,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.523,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+12,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.659,3,7F 22 31
+12,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.678,6,50 03 00 32 01 F4
+12,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.657,4,62 01 01 00
+12,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.688,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+12,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.663,2,51 01
+12,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.672,3,7F 22 31
+12,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.684,6,59 01 7F 04 00 00
+12,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.659,3,7F 11 12
+12,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.647,3,7F 11 13
+12,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+12,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+12,func_tp,REQ-DIAG-004,func,3E,0,1,0.659,2,7E 00
+12,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+12,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.668,3,7F 23 11
+12,func_length_error,REQ-DIAG-007,func,3E,0,1,0.648,3,7F 3E 13
+12,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+12,func_reset,REQ-DIAG-018,func,11,0,1,0.668,2,51 01
+12,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.669,1,54
+13,dsc_default,REQ-DIAG-002,phys,10,0,1,0.680,6,50 01 00 32 01 F4
+13,tester_present,REQ-DIAG-004,phys,3E,0,1,0.666,2,7E 00
+13,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.564,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+13,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.653,3,7F 22 31
+13,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.677,6,50 03 00 32 01 F4
+13,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.657,4,62 01 01 00
+13,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.686,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+13,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.663,2,51 01
+13,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.660,3,7F 22 31
+13,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.681,6,59 01 7F 04 00 00
+13,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.656,3,7F 11 12
+13,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.665,3,7F 11 13
+13,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+13,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+13,func_tp,REQ-DIAG-004,func,3E,0,1,0.653,2,7E 00
+13,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+13,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.673,3,7F 23 11
+13,func_length_error,REQ-DIAG-007,func,3E,0,1,0.653,3,7F 3E 13
+13,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+13,func_reset,REQ-DIAG-018,func,11,0,1,0.665,2,51 01
+13,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.672,1,54
+14,dsc_default,REQ-DIAG-002,phys,10,0,1,0.686,6,50 01 00 32 01 F4
+14,tester_present,REQ-DIAG-004,phys,3E,0,1,0.692,2,7E 00
+14,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.578,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+14,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.642,3,7F 22 31
+14,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.715,6,50 03 00 32 01 F4
+14,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.711,4,62 01 01 00
+14,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.747,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+14,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.701,2,51 01
+14,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.660,3,7F 22 31
+14,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.718,6,59 01 7F 04 00 00
+14,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.642,3,7F 11 12
+14,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.648,3,7F 11 13
+14,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+14,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+14,func_tp,REQ-DIAG-004,func,3E,0,1,0.656,2,7E 00
+14,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+14,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.663,3,7F 23 11
+14,func_length_error,REQ-DIAG-007,func,3E,0,1,0.641,3,7F 3E 13
+14,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+14,func_reset,REQ-DIAG-018,func,11,0,1,0.667,2,51 01
+14,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.736,1,54
+15,dsc_default,REQ-DIAG-002,phys,10,0,1,0.678,6,50 01 00 32 01 F4
+15,tester_present,REQ-DIAG-004,phys,3E,0,1,0.659,2,7E 00
+15,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.513,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+15,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.651,3,7F 22 31
+15,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.672,6,50 03 00 32 01 F4
+15,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.668,4,62 01 01 00
+15,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.695,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+15,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.649,2,51 01
+15,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.664,3,7F 22 31
+15,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.682,6,59 01 7F 04 00 00
+15,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.650,3,7F 11 12
+15,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.660,3,7F 11 13
+15,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+15,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+15,func_tp,REQ-DIAG-004,func,3E,0,1,0.649,2,7E 00
+15,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+15,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.662,3,7F 23 11
+15,func_length_error,REQ-DIAG-007,func,3E,0,1,0.671,3,7F 3E 13
+15,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+15,func_reset,REQ-DIAG-018,func,11,0,1,0.648,2,51 01
+15,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.670,1,54
+16,dsc_default,REQ-DIAG-002,phys,10,0,1,0.676,6,50 01 00 32 01 F4
+16,tester_present,REQ-DIAG-004,phys,3E,0,1,0.655,2,7E 00
+16,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.507,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+16,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.642,3,7F 22 31
+16,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.661,6,50 03 00 32 01 F4
+16,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.654,4,62 01 01 00
+16,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.658,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+16,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.640,2,51 01
+16,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.657,3,7F 22 31
+16,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.670,6,59 01 7F 04 00 00
+16,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.642,3,7F 11 12
+16,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.648,3,7F 11 13
+16,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+16,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+16,func_tp,REQ-DIAG-004,func,3E,0,1,0.680,2,7E 00
+16,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+16,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.656,3,7F 23 11
+16,func_length_error,REQ-DIAG-007,func,3E,0,1,0.651,3,7F 3E 13
+16,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+16,func_reset,REQ-DIAG-018,func,11,0,1,0.656,2,51 01
+16,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.668,1,54
+17,dsc_default,REQ-DIAG-002,phys,10,0,1,0.693,6,50 01 00 32 01 F4
+17,tester_present,REQ-DIAG-004,phys,3E,0,1,0.684,2,7E 00
+17,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.586,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+17,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.700,3,7F 22 31
+17,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.670,6,50 03 00 32 01 F4
+17,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.735,4,62 01 01 00
+17,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.756,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+17,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.703,2,51 01
+17,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.673,3,7F 22 31
+17,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.689,6,59 01 7F 04 00 00
+17,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.661,3,7F 11 12
+17,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.647,3,7F 11 13
+17,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+17,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+17,func_tp,REQ-DIAG-004,func,3E,0,1,0.658,2,7E 00
+17,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+17,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.653,3,7F 23 11
+17,func_length_error,REQ-DIAG-007,func,3E,0,1,0.653,3,7F 3E 13
+17,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+17,func_reset,REQ-DIAG-018,func,11,0,1,0.654,2,51 01
+17,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.684,1,54
+18,dsc_default,REQ-DIAG-002,phys,10,0,1,0.681,6,50 01 00 32 01 F4
+18,tester_present,REQ-DIAG-004,phys,3E,0,1,0.655,2,7E 00
+18,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.547,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+18,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.650,3,7F 22 31
+18,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.664,6,50 03 00 32 01 F4
+18,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.657,4,62 01 01 00
+18,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.720,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+18,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.659,2,51 01
+18,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.660,3,7F 22 31
+18,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.681,6,59 01 7F 04 00 00
+18,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.652,3,7F 11 12
+18,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.657,3,7F 11 13
+18,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+18,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+18,func_tp,REQ-DIAG-004,func,3E,0,1,0.659,2,7E 00
+18,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+18,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.672,3,7F 23 11
+18,func_length_error,REQ-DIAG-007,func,3E,0,1,0.675,3,7F 3E 13
+18,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+18,func_reset,REQ-DIAG-018,func,11,0,1,0.668,2,51 01
+18,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.662,1,54
+19,dsc_default,REQ-DIAG-002,phys,10,0,1,0.673,6,50 01 00 32 01 F4
+19,tester_present,REQ-DIAG-004,phys,3E,0,1,0.658,2,7E 00
+19,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.512,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+19,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.654,3,7F 22 31
+19,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.663,6,50 03 00 32 01 F4
+19,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.647,4,62 01 01 00
+19,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.729,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+19,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.657,2,51 01
+19,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.667,3,7F 22 31
+19,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.677,6,59 01 7F 04 00 00
+19,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.656,3,7F 11 12
+19,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.660,3,7F 11 13
+19,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+19,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+19,func_tp,REQ-DIAG-004,func,3E,0,1,0.658,2,7E 00
+19,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+19,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.675,3,7F 23 11
+19,func_length_error,REQ-DIAG-007,func,3E,0,1,0.659,3,7F 3E 13
+19,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+19,func_reset,REQ-DIAG-018,func,11,0,1,0.647,2,51 01
+19,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.660,1,54
+20,dsc_default,REQ-DIAG-002,phys,10,0,1,0.691,6,50 01 00 32 01 F4
+20,tester_present,REQ-DIAG-004,phys,3E,0,1,0.667,2,7E 00
+20,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.583,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+20,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.656,3,7F 22 31
+20,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.666,6,50 03 00 32 01 F4
+20,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.654,4,62 01 01 00
+20,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.696,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+20,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.648,2,51 01
+20,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.674,3,7F 22 31
+20,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.687,6,59 01 7F 04 00 00
+20,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.643,3,7F 11 12
+20,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.656,3,7F 11 13
+20,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+20,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+20,func_tp,REQ-DIAG-004,func,3E,0,1,0.657,2,7E 00
+20,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+20,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.675,3,7F 23 11
+20,func_length_error,REQ-DIAG-007,func,3E,0,1,0.656,3,7F 3E 13
+20,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+20,func_reset,REQ-DIAG-018,func,11,0,1,0.677,2,51 01
+20,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.671,1,54
+21,dsc_default,REQ-DIAG-002,phys,10,0,1,0.685,6,50 01 00 32 01 F4
+21,tester_present,REQ-DIAG-004,phys,3E,0,1,0.662,2,7E 00
+21,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.566,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+21,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.639,3,7F 22 31
+21,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.665,6,50 03 00 32 01 F4
+21,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.667,4,62 01 01 00
+21,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.749,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+21,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.644,2,51 01
+21,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.699,3,7F 22 31
+21,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.681,6,59 01 7F 04 00 00
+21,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.659,3,7F 11 12
+21,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.647,3,7F 11 13
+21,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+21,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+21,func_tp,REQ-DIAG-004,func,3E,0,1,0.664,2,7E 00
+21,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+21,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.669,3,7F 23 11
+21,func_length_error,REQ-DIAG-007,func,3E,0,1,0.657,3,7F 3E 13
+21,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+21,func_reset,REQ-DIAG-018,func,11,0,1,0.661,2,51 01
+21,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.676,1,54
+22,dsc_default,REQ-DIAG-002,phys,10,0,1,0.684,6,50 01 00 32 01 F4
+22,tester_present,REQ-DIAG-004,phys,3E,0,1,0.670,2,7E 00
+22,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.517,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+22,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.639,3,7F 22 31
+22,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.672,6,50 03 00 32 01 F4
+22,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.669,4,62 01 01 00
+22,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.713,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+22,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.646,2,51 01
+22,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.668,3,7F 22 31
+22,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.674,6,59 01 7F 04 00 00
+22,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.658,3,7F 11 12
+22,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.642,3,7F 11 13
+22,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+22,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+22,func_tp,REQ-DIAG-004,func,3E,0,1,0.655,2,7E 00
+22,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+22,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.657,3,7F 23 11
+22,func_length_error,REQ-DIAG-007,func,3E,0,1,0.675,3,7F 3E 13
+22,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+22,func_reset,REQ-DIAG-018,func,11,0,1,0.648,2,51 01
+22,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.671,1,54
+23,dsc_default,REQ-DIAG-002,phys,10,0,1,0.683,6,50 01 00 32 01 F4
+23,tester_present,REQ-DIAG-004,phys,3E,0,1,0.653,2,7E 00
+23,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.502,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+23,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.659,3,7F 22 31
+23,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.663,6,50 03 00 32 01 F4
+23,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.651,4,62 01 01 00
+23,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.715,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+23,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.652,2,51 01
+23,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.671,3,7F 22 31
+23,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.663,6,59 01 7F 04 00 00
+23,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.657,3,7F 11 12
+23,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.662,3,7F 11 13
+23,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+23,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+23,func_tp,REQ-DIAG-004,func,3E,0,1,0.710,2,7E 00
+23,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+23,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.692,3,7F 23 11
+23,func_length_error,REQ-DIAG-007,func,3E,0,1,0.696,3,7F 3E 13
+23,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+23,func_reset,REQ-DIAG-018,func,11,0,1,0.720,2,51 01
+23,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.695,1,54
+24,dsc_default,REQ-DIAG-002,phys,10,0,1,0.718,6,50 01 00 32 01 F4
+24,tester_present,REQ-DIAG-004,phys,3E,0,1,0.661,2,7E 00
+24,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.529,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+24,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.653,3,7F 22 31
+24,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.677,6,50 03 00 32 01 F4
+24,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.673,4,62 01 01 00
+24,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.699,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+24,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.652,2,51 01
+24,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.654,3,7F 22 31
+24,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.689,6,59 01 7F 04 00 00
+24,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.640,3,7F 11 12
+24,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.654,3,7F 11 13
+24,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+24,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+24,func_tp,REQ-DIAG-004,func,3E,0,1,0.657,2,7E 00
+24,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+24,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.660,3,7F 23 11
+24,func_length_error,REQ-DIAG-007,func,3E,0,1,0.649,3,7F 3E 13
+24,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+24,func_reset,REQ-DIAG-018,func,11,0,1,0.675,2,51 01
+24,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.666,1,54
+25,dsc_default,REQ-DIAG-002,phys,10,0,1,0.693,6,50 01 00 32 01 F4
+25,tester_present,REQ-DIAG-004,phys,3E,0,1,0.668,2,7E 00
+25,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.540,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+25,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.652,3,7F 22 31
+25,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.671,6,50 03 00 32 01 F4
+25,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.660,4,62 01 01 00
+25,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.714,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+25,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.661,2,51 01
+25,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.667,3,7F 22 31
+25,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.661,6,59 01 7F 04 00 00
+25,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.657,3,7F 11 12
+25,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.655,3,7F 11 13
+25,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+25,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+25,func_tp,REQ-DIAG-004,func,3E,0,1,0.666,2,7E 00
+25,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+25,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.660,3,7F 23 11
+25,func_length_error,REQ-DIAG-007,func,3E,0,1,0.650,3,7F 3E 13
+25,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+25,func_reset,REQ-DIAG-018,func,11,0,1,0.664,2,51 01
+25,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.682,1,54
+26,dsc_default,REQ-DIAG-002,phys,10,0,1,0.680,6,50 01 00 32 01 F4
+26,tester_present,REQ-DIAG-004,phys,3E,0,1,0.657,2,7E 00
+26,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.513,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+26,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.645,3,7F 22 31
+26,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.668,6,50 03 00 32 01 F4
+26,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.656,4,62 01 01 00
+26,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.698,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+26,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.666,2,51 01
+26,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.656,3,7F 22 31
+26,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.684,6,59 01 7F 04 00 00
+26,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.667,3,7F 11 12
+26,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.657,3,7F 11 13
+26,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+26,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+26,func_tp,REQ-DIAG-004,func,3E,0,1,0.665,2,7E 00
+26,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+26,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.669,3,7F 23 11
+26,func_length_error,REQ-DIAG-007,func,3E,0,1,0.658,3,7F 3E 13
+26,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+26,func_reset,REQ-DIAG-018,func,11,0,1,0.658,2,51 01
+26,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.661,1,54
+27,dsc_default,REQ-DIAG-002,phys,10,0,1,0.699,6,50 01 00 32 01 F4
+27,tester_present,REQ-DIAG-004,phys,3E,0,1,0.662,2,7E 00
+27,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.556,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+27,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.678,3,7F 22 31
+27,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.682,6,50 03 00 32 01 F4
+27,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.683,4,62 01 01 00
+27,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.735,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+27,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.668,2,51 01
+27,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.658,3,7F 22 31
+27,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.694,6,59 01 7F 04 00 00
+27,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.689,3,7F 11 12
+27,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.698,3,7F 11 13
+27,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+27,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+27,func_tp,REQ-DIAG-004,func,3E,0,1,0.660,2,7E 00
+27,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+27,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.667,3,7F 23 11
+27,func_length_error,REQ-DIAG-007,func,3E,0,1,0.663,3,7F 3E 13
+27,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+27,func_reset,REQ-DIAG-018,func,11,0,1,0.658,2,51 01
+27,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.735,1,54
+28,dsc_default,REQ-DIAG-002,phys,10,0,1,0.693,6,50 01 00 32 01 F4
+28,tester_present,REQ-DIAG-004,phys,3E,0,1,0.653,2,7E 00
+28,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.536,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+28,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.654,3,7F 22 31
+28,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.667,6,50 03 00 32 01 F4
+28,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.647,4,62 01 01 00
+28,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.695,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+28,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.654,2,51 01
+28,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.669,3,7F 22 31
+28,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.679,6,59 01 7F 04 00 00
+28,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.645,3,7F 11 12
+28,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.657,3,7F 11 13
+28,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+28,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+28,func_tp,REQ-DIAG-004,func,3E,0,1,0.657,2,7E 00
+28,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+28,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.672,3,7F 23 11
+28,func_length_error,REQ-DIAG-007,func,3E,0,1,0.654,3,7F 3E 13
+28,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+28,func_reset,REQ-DIAG-018,func,11,0,1,0.657,2,51 01
+28,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.687,1,54
+29,dsc_default,REQ-DIAG-002,phys,10,0,1,0.673,6,50 01 00 32 01 F4
+29,tester_present,REQ-DIAG-004,phys,3E,0,1,0.665,2,7E 00
+29,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.519,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+29,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.670,3,7F 22 31
+29,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.672,6,50 03 00 32 01 F4
+29,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.659,4,62 01 01 00
+29,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.709,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+29,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.659,2,51 01
+29,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.667,3,7F 22 31
+29,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.667,6,59 01 7F 04 00 00
+29,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.671,3,7F 11 12
+29,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.656,3,7F 11 13
+29,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+29,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+29,func_tp,REQ-DIAG-004,func,3E,0,1,0.713,2,7E 00
+29,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+29,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.717,3,7F 23 11
+29,func_length_error,REQ-DIAG-007,func,3E,0,1,0.670,3,7F 3E 13
+29,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+29,func_reset,REQ-DIAG-018,func,11,0,1,0.640,2,51 01
+29,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.717,1,54
+30,dsc_default,REQ-DIAG-002,phys,10,0,1,0.666,6,50 01 00 32 01 F4
+30,tester_present,REQ-DIAG-004,phys,3E,0,1,0.650,2,7E 00
+30,rdbi_vin,REQ-DIAG-009,phys,22,0,1,1.517,20,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+30,rdbi_pos_default,REQ-DIAG-011,phys,22,0,1,0.664,3,7F 22 31
+30,dsc_extended,REQ-DIAG-002,phys,10,0,1,0.666,6,50 03 00 32 01 F4
+30,rdbi_pos_extended,REQ-DIAG-011,phys,22,0,1,0.662,4,62 01 01 00
+30,rdbi_multi_cf,REQ-DIAG-008,phys,22,0,1,2.701,49,62 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31 F1 95 53 57 20 30 2E 34 2E 30 F1 90 4C 52 4E 55 44 53 31 32 33 34 35 36 37 38 39 30 31
+30,ecu_reset,REQ-DIAG-018,phys,11,0,1,0.656,2,51 01
+30,session_after_reset,REQ-DIAG-018,phys,22,0,1,0.676,3,7F 22 31
+30,dtc_after_reset,REQ-DIAG-015,phys,19,0,1,0.675,6,59 01 7F 04 00 00
+30,ecu_reset_soft,REQ-DIAG-018,phys,11,0,1,0.657,3,7F 11 12
+30,ecu_reset_length,REQ-DIAG-018,phys,11,0,1,0.649,3,7F 11 13
+30,ecu_reset_suppressed,REQ-DIAG-018,phys,11,1,1,,0,
+30,func_tp_suppressed,REQ-DIAG-005,func,3E,1,1,,0,
+30,func_tp,REQ-DIAG-004,func,3E,0,1,0.667,2,7E 00
+30,func_sid_unsupported,REQ-DIAG-007,func,23,1,1,,0,
+30,phys_sid_unsupported,REQ-DIAG-006,phys,23,0,1,0.654,3,7F 23 11
+30,func_length_error,REQ-DIAG-007,func,3E,0,1,0.667,3,7F 3E 13
+30,func_reset_soft,REQ-DIAG-007,func,11,1,1,,0,
+30,func_reset,REQ-DIAG-018,func,11,0,1,0.648,2,51 01
+30,clear_dtc,REQ-DIAG-017,phys,14,0,1,0.675,1,54

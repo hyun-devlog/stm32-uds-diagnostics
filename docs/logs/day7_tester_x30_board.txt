@@ -1,0 +1,714 @@
+python3 -m serial.tools.miniterm /dev/cu.usbserial-5AE20059131 115200 --dtr 0 --rts 0 --echo
+--- forcing DTR inactive
+--- forcing RTS inactive
+--- Miniterm on /dev/cu.usbserial-5AE20059131  115200,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=04000000 PIN
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+evt reset type=01 tx_done=1 waited=1 t=7126
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=558
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1387
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+evt reset type=01 tx_done=1 waited=0 t=10391
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=562
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1371
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1610
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=598
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1383
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1654
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=574
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1387
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1642
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=578
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1622
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=582
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1654
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=594
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1634
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=566
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1383
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1618
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=574
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1658
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=586
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1387
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1602
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=590
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1379
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1622
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=570
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1630
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=570
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1367
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1610
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=570
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1383
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1658
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=574
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1391
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1618
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=574
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1626
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=578
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1379
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1618
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=578
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1395
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1646
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=562
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1391
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1650
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=570
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1379
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1614
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=566
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1367
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1618
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=558
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1371
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1642
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=558
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1367
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1618
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=582
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1383
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1626
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=566
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1622
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=578
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1367
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1630
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=582
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1626
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=578
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1638
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=578
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1367
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1626
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=582
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1375
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=0 t=1630
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+evt reset type=01 tx_done=1 waited=0 t=586
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=0 func=3 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+evt reset type=01 tx_done=1 waited=1 t=1371
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 24 2026 22:24:15
+rst csr=14000000 PIN SFT
+can_drv_init=0 state=2 err=0x00000000
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+␃diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
+diag phys=1 func=0 sent=1 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=14 ore=0
