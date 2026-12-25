@@ -26,7 +26,7 @@
 | 빌드 크기 (진단 모드) | text 20,592 B / data 92 B / bss 6,332 B (Day 3 대비 각각 +4,504 B / 0 B / +1,128 B) | `logs/nm_day4_did-table.txt` |
 | DID 테이블 및 상태 변수 배치 | `k_dids`: 24 B @ `0x0800501c` (Flash), `s_window_pos`: 1 B @ `0x20000d58` (RAM) | 동일 |
 | 요청 → FF | 0.490~0.493 ms (`candump` 기준, FF 전송 시간 포함) | `logs/day4_rdbi-vin_candump_td.txt` |
-| 요청 → 마지막 CF | 1.367~1.374 ms | 동일 |
+| 요청 → 마지막 CF | 1.363~1.374 ms | 동일 |
 | CF → CF | 0.228~0.237 ms (CAN 프레임 하나의 전송 시간과 유사) | 동일 |
 | 테스터 응답 시간 | 3.2 ms, 1.6 ms (총 2회 측정) | |
 
