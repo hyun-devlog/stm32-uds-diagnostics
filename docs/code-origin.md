@@ -778,3 +778,97 @@
 - `EILSEQ` 이외의 커널 ISO-TP 오류(예: FC 대기 시간 초과 시 반환되는 오류)에 대한 예외 처리 동작은 검증하지 않았다.
 - 커널의 `EILSEQ` 반환 동작은 실제 시험을 통해 확인하였으나, 구체적인 반환 조건은 `isotp.c` 소스 코드와 직접 대조하지 않았다.
 - `latency_probe.py`도 기존 Tester와 동일한 예외 처리 구조를 사용하므로 수신 오류 발생 시 프로그램이 종료될 수 있다. 현재 단일 프레임 응답만을 대상으로 측정하므로 CF 순번 오류의 영향은 없으나, 기타 소켓 오류에 대한 처리 동작은 검증하지 않았다.
+
+## Day 8: FreeRTOS 도입 설정 (`firmware.ioc`, CubeMX 생성 코드, D-74)
+
+### 기준 자료
+
+- [FreeRTOS: Cortex-M 인터럽트 우선순위와 `configMAX_SYSCALL_INTERRUPT_PRIORITY`](https://www.freertos.org/RTOS-Cortex-M3-M4.html)
+- [FreeRTOS: 스택 오버플로 검사 방법 1·2](https://www.freertos.org/Stacks-and-stack-overflow-checking.html)
+- [FreeRTOS: 힙 관리 방식(heap_4)](https://www.freertos.org/a00111.html)
+- [ST UM1722: STM32Cube에서 RTOS를 사용한 애플리케이션 개발](https://www.st.com/resource/en/user_manual/um1722-developing-applications-on-stm32cube-with-rtos-stmicroelectronics.pdf)
+- [RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf): 기본 타이머(TIM6, TIM7)의 구조 및 동작 방식
+
+### 같은 점
+
+- CubeMX의 FREERTOS 미들웨어(CMSIS-RTOS v2 인터페이스, heap_4)를 기본 구성으로 사용하였다.
+- 태스크, 큐 및 뮤텍스는 CubeMX 설정 화면에서 구성하고, 자동 생성 코드의 `osThreadNew()`, `osMessageQueueNew()`, `osMutexNew()` 호출을 그대로 사용한다.
+
+### 바꾼 점과 이유
+
+- **HAL 시간 기준을 SysTick에서 TIM6으로 변경:** SysTick을 FreeRTOS 시스템 틱 전용으로 사용한다. HAL과 FreeRTOS 커널 간의 타이머 설정 충돌을 방지하고, HAL의 시간 기준(`HAL_GetTick()`)을 커널의 시간 관리 방식(tickless idle 등)과 분리한다. TIM6은 외부 핀 및 캡처·비교 채널이 없는 기본 타이머이므로, Day 9에서 사용할 엔코더 및 PWM용 타이머의 선택 범위를 제한하지 않는다.
+- **`configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY` = 5:** 기존 CAN 인터럽트의 NVIC 우선순위(RX1=5, RX0=6, SCE=7)를 변경하지 않고 `FromISR` 계열 API를 호출할 수 있도록 설정하였다. 우선순위 0~4는 FreeRTOS 커널의 BASEPRI 기반 인터럽트 마스킹 범위에 포함되지 않는 인터럽트에 할당할 수 있도록 유지한다(WWDG 조기 경고 인터럽트 적용 예정).
+- **NVIC "Uses FreeRTOS functions" 활성화(CAN RX0, RX1, SCE):** CubeMX에서 해당 인터럽트의 NVIC 우선순위가 FreeRTOS API 호출 허용 범위(5 이상)에 포함되는지 검사하도록 설정하였다. Day 8부터 CAN 수신 ISR에서 `vTaskNotifyGiveFromISR()`를 호출하기 때문이다.
+- **`USE_MUTEXES` 활성화:** DTC 표 보호에 사용하는 `dtcMutex`에 우선순위 상속(priority inheritance)을 적용하여 우선순위 역전으로 인한 추가 지연을 완화한다.
+- **`CHECK_FOR_STACK_OVERFLOW` = 2:** 방법 1(문맥 전환 시 스택 포인터 검사)에 더해, 스택 경계 영역에 기록된 표식의 손상 여부를 검사한다. 스택 포인터가 일시적으로 허용 범위를 벗어난 이후 정상 범위로 복귀하더라도 경계 영역의 표식이 손상된 경우 오버플로를 검출할 수 있다. 다만 모든 스택 오버플로의 검출을 보장하지는 않는다.
+- **`INCLUDE_uxTaskGetStackHighWaterMark` 활성화:** 태스크별 실행 이력에서 관측된 최소 잔여 스택 크기를 측정하고, 해당 측정값을 기반으로 스택 할당 크기의 적절성을 검토한다.
+- **`INCLUDE_vTaskDelayUntil` 활성화:** faultTask의 10 ms 실행 주기를 이전 실행 예정 시각을 기준으로 관리하여 상대적 대기에 따른 누적 주기 오차를 방지한다.
+- **`USE_NEWLIB_REENTRANT` 활성화:** newlib 함수가 태스크별 재진입 구조체(reentrancy structure)를 사용하도록 설정한다. 문자열 생성은 logTask에서 전담하도록 설계하였으나, `diag_reset_hook()` 등 다른 태스크의 실행 문맥에서도 newlib 함수를 호출하는 경로가 남아 있기 때문이다.
+- **힙 크기 15,360 B:** 전체 태스크의 스택 할당량과 커널 객체의 메모리 사용량을 고려하여 설정하였다(추정). 태스크별 스택 할당량의 합계는 diag 512 + fault 256 + log 512 + super 256(예정) + idle 128 + 타이머 태스크 256 word = 1,920 word(7,680 B)로 계산하였다. 이외에도 TCB, 큐, 뮤텍스 및 newlib 재진입 구조체 등에 필요한 메모리를 고려해야 한다. 실제 힙 여유는 RTOS 전환 이후 측정한다. 코드 생성 후 확인한 TCB 크기(608 B)를 반영하여 산정한 결과, 태스크 4개와 큐·뮤텍스의 예상 힙 사용량은 약 9.0 KB이다(추정값, `day-8.md` 실험 2 참조).
+- **태스크 함수를 weak 심볼로 생성:** 자동 생성 파일에는 기본 weak 함수 정의를 유지하고, 실제 태스크 구현은 `Core/Src/app/tasks.c`에 작성한다. 이를 통해 CubeMX 코드 재생성 시 직접 작성한 태스크 구현이 덮어써지는 것을 방지한다.
+- **태스크 우선순위 설정:** diagTask(AboveNormal) > faultTask(Normal) > logTask(Low) 순으로 설정하였다. 우선순위 설정에 대한 설계 근거는 `decisions.md`의 2026-12-26 항목에 정리하였다.
+- **CubeMX 기본 `defaultTask`를 superTask로 전환 (D-74 보완):** CubeMX에서는 최초 생성된 기본 태스크의 삭제를 허용하지 않는다(ST 커뮤니티 답변 참고). 기존 태스크를 유지하면 별도의 기능 없이 faultTask와 동일한 Normal 우선순위로 1 ms마다 실행되며, 힙 메모리 1,120 B를 점유한다. 따라서 WWDG 적용 단계에서 필요한 감독 태스크(superTask)로 전환하였다(우선순위 High, 스택 256 word, 진입 함수 `SuperTask`, weak 심볼).
+- **CubeMX에서 큐 생성 (D-75):** `logQueue`(8개 슬롯, 항목 타입 `log_evt_t`, 12 B)와 `cmdQueue`(4개 슬롯, 항목 타입 `uint8_t`)를 생성하였다. CubeMX 자동 생성 코드에서 `sizeof(log_evt_t)`를 사용할 수 있도록 `freertos.c`의 `USER CODE BEGIN Includes` 영역에 `app/log_evt.h`를 포함하였다. 초기에는 항목 타입을 임시로 `uint32_t`로 설정할 계획이었으나, 큐의 항목 크기가 실제 구조체 크기보다 작으면 데이터 복사 과정에서 일부 데이터가 유실되므로 이벤트 구조체를 먼저 정의하였다.
+- **이번 단계에서는 코드 생성 및 빌드만 수행하고 보드에 다운로드하지 않음:** RTOS 설정 변경과 태스크 구현 변경을 단계적으로 분리하여, 이후 회귀 시험에서 문제가 발생할 경우 변경 범위별로 원인을 추적할 수 있도록 한다.
+
+### 직접 확인한 것
+
+- 변경 전 메모리 사용량: Flash 24,548 B(text 24,456 + data 92), RAM 6,544 B(data 92 + bss 6,452) (`arm-none-eabi-size`, 2026-12-26, 브랜치 `day8-rtos`).
+- 변경 전 `.ioc` 파일에서 활성화된 타이머가 없음을 확인하였다(사용 IP: CAN1, NVIC, RCC, SYS, USART1). 따라서 TIM6을 HAL 시간 기준으로 사용하더라도 기존 타이머 설정과 충돌하지 않는다.
+
+- 생성 코드에서 HAL 시간 기준이 TIM6(우선순위 15, 프리스케일러 83, 자동 재장전 값 999 → 1 kHz)으로 설정되었으며, SysTick 우선순위는 15, CAN 인터럽트 우선순위는 5·6·7, FreeRTOS 포트는 `GCC/ARM_CM4F`임을 확인하였다. 또한 `main.c`의 `USER CODE 2` 영역 이후 `osKernelInitialize()` → `MX_FREERTOS_Init()` → `osKernelStart()` 순으로 호출되는 것을 확인하였다.
+- 생성 코드의 실행 흐름을 확인한 결과, `osKernelStart()`가 정상적으로 스케줄러를 시작하면 `USER CODE BEGIN 3` 영역의 기존 메인 루프는 실행되지 않는다. 따라서 기존 메인 루프의 처리 로직을 태스크로 이전한 후 보드에 다운로드한다.
+- 메모리 사용량은 Flash 24,548 B → 38,972 B(+14,424 B), RAM 6,544 B → 26,448 B(+19,904 B)로 증가하였다. `firmware.map`의 오브젝트 파일별 크기를 합산한 결과, D-74 증가분의 대부분(Flash 13,899 B, RAM 19,893 B)이 FreeRTOS 및 TIM HAL 관련 코드와 데이터에서 발생한 것으로 확인하였다.
+- `firmware.map`을 통해 TCB 하나의 크기가 608 B(`0x260`)이며, `configMAX_PRIORITIES` 56에 따른 우선순위별 준비 목록의 크기가 1,120 B임을 확인하였다.
+- CubeMX에서 기본 `defaultTask`의 삭제 버튼이 동작하지 않음을 확인하였으며, 기존 태스크를 superTask로 전환하는 방식으로 대체하였다.
+
+- 보드 실행 결과, 힙의 최소 잔여 공간은 5,320 B이며 최대 사용량은 10,040 B이다. superTask의 실제 스택 할당량(512 word)을 반영한 추정값과 유사한 수준임을 확인하였다.
+
+### 아직 확인하지 않은 것
+
+- FreeRTOS 힙의 최소 잔여 공간. → 보드 실행 후 `xPortGetMinimumEverFreeHeapSize()`의 반환값을 하트비트에 출력하여 측정한다.
+- 태스크별 최소 잔여 스택 크기. → `uxTaskGetStackHighWaterMark()`의 반환값을 하트비트에 출력하여 확인한다.
+- `configUSE_NEWLIB_REENTRANT` 비활성화에 따른 TCB 크기 변화 및 비활성화 상태에서 여러 태스크의 `snprintf()` 호출에 대한 스레드 안전성.
+- HAL 틱과 FreeRTOS 틱 간의 차이가 시간 경과에 따라 일정하게 유지되는지 여부. → 하트비트에 두 틱 값을 함께 출력하여 확인한다.
+
+## Day 8: 태스크 본문과 슈퍼루프 이전 (`tasks.c`, `log_evt.h`, `can_drv.c`, `diag.c`, `main.c`, D-75~D-79)
+
+### 기준 자료
+- [FreeRTOS: 태스크 알림 `vTaskNotifyGiveFromISR` / `ulTaskNotifyTake`](https://www.freertos.org/vTaskNotifyGiveFromISR.html)
+- [FreeRTOS: `vTaskDelayUntil`](https://www.freertos.org/vtaskdelayuntil.html)
+- [FreeRTOS: 뮤텍스와 우선순위 상속](https://www.freertos.org/Real-time-embedded-RTOS-mutexes.html)
+- [FreeRTOS 공식 도서 *Mastering the FreeRTOS Real Time Kernel*: 자원 관리(Gatekeeper Task)](https://www.freertos.org/Documentation/02-Kernel/07-Books-and-manual/01-RTOS_book)
+- [CMSIS-RTOS v2: Message Queue, Mutex](https://arm-software.github.io/CMSIS_5/RTOS2/html/group__CMSIS__RTOS__Message.html)
+- Day 1~7의 슈퍼루프 처리 순서(`main.c` USER CODE 3) 및 로그 출력 형식
+
+### 같은 점
+- 진단, 고장 판정 및 DTC 관련 모듈(`diag.c`, `isotp.c`, `uds.c`, `dtc.c`, `fault.c`)의 기존 핵심 처리 로직을 유지하였다. PC 단위시험 대상 파일은 수정하지 않았다.
+- 하트비트의 `diag`, `dtc` 로그와 `evt reg`, `evt cycle`, `fdc`, `evt reset` 이벤트 로그의 출력 형식은 Day 7과 동일하게 유지하였다.
+- 수신 프레임은 Day 2에서 구현한 링 버퍼를 통해 전달된다.
+
+### 바꾼 점과 이유
+- **수신 알림 훅 (D-76):** `can_drv.c`는 수신 인터럽트 처리 마지막 단계에서 weak 함수인 `can_drv_rx_isr_hook()`을 호출하며, `tasks.c`에서 해당 함수를 재정의하여 diagTask에 수신 알림을 전달한다. CAN 드라이버의 FreeRTOS 의존성을 제거하기 위한 구조이다. 스케줄러 시작 전에는 태스크 알림을 전달하지 않는다.
+- **CF 연속 송신 (D-77, D-78):** `isotp_poll()`은 호출당 CF 하나를 송신하므로, diagTask가 1 ms 주기로만 처리하면 STmin이 0인 경우에도 CF 송신 간격이 약 1 ms로 증가한다. 이를 방지하기 위해 `diag_cf_due()`로 송신 가능한 CF가 남아 있는지 확인하고, 송신 메일박스가 확보될 때마다 후속 CF를 송신하도록 구현하였다. ACK 미수신 등으로 송신 메일박스가 장시간 점유되는 상황을 고려하여 메일박스 대기 시간을 최대 2 ms로 제한하였다.
+- **diagTask (D-78):** 수신 알림 또는 1 ms의 대기 시간 만료에 따라 활성화된다. FC 수신 이후의 CF 송신, N_Bs/N_Cr 타임아웃, S3 타임아웃 및 리셋 대기 처리는 추가 프레임 수신 없이도 시간 경과에 따라 수행되어야 하기 때문이다.
+- **dtcMutex 보호 범위 (D-78):** 초기 설계에서는 `0x19`, `0x14` 서비스 처리 구간만 보호할 계획이었으나, 실제 구현에서는 수신 프레임 처리부터 응답 생성까지의 구간을 보호한다. 기능 주소 요청은 `diag_on_frame()` 내부에서 직접 처리되므로, 외부에서 요청 종류를 구분하려면 `diag.c`의 추가 수정이 필요하기 때문이다. 뮤텍스 획득에 실패하면 NRC `0x21`을 반환하는 대신 다음 1 ms 처리 시점으로 요청 처리를 연기한다.
+- **faultTask (D-78):** `vTaskDelayUntil()`을 사용하여 10 ms의 고장 판정 주기를 유지하며, UART 명령 적용과 고장 판정을 동일한 태스크에서 수행한다. `fault_init()`의 호출 위치를 태스크 시작 시점으로 변경하여 부팅 출력 시간이 최초 판정 간격(`gapmax`)에 포함되지 않도록 하였다. HAL 틱이 예정된 판정 시각에 도달하지 않은 경우에는 1 ms 후 판정을 수행하고, 이후 태스크의 기상 기준 시각도 1 ms 늦추도록 구현하였다.
+- **FDC 이벤트 (D-75 보완):** FDC 로그의 타임스탬프가 실제 판정 시점을 나타내도록 faultTask에서 세 DTC의 FDC 값을 하나의 이벤트(`LOG_EVT_FDC`)로 전달한다. 초기 설계에서는 logTask가 FDC 값을 직접 조회하도록 계획하였으나, 이 경우 로그에 기록되는 시각이 실제 판정 시점보다 최대 10 ms 늦어질 수 있다고 판단하여 변경하였다.
+- **logTask (D-78):** USART1의 송신 및 수신 처리를 전담한다. 하트비트에 큐 유실 건수, 큐 최대 대기 항목 수, 뮤텍스 획득 실패 건수, 틱 위상 보정 횟수, 힙 및 스택의 최소 잔여 공간, HAL 틱과 FreeRTOS 틱을 기록하는 `rtos` 로그를 추가하였다.
+- **리셋 직전 출력 (D-78):** `diag_reset_hook()`을 `tasks.c`로 이전하고, `vTaskSuspendAll()` 호출 이후 USART 레지스터에 직접 접근하여 로그를 출력하도록 구현하였다. logTask가 HAL 송신을 수행 중인 경우 추가 HAL 송신 요청에 대해 `HAL_BUSY`가 반환될 수 있기 때문이다.
+- **`main.c` 정리 (D-79):** 진단 모드의 기존 메인 루프 처리 로직과 출력 함수를 제거하였다. `APP_MODE_RX_TEST`(Day 1 수신 시험)는 메인 루프 기반으로 구현되어 있으므로, RTOS 스케줄러가 정상적으로 시작된 이후에는 실행되지 않는다.
+
+### 직접 확인한 것
+- 빌드 결과: Flash 43,496 B, RAM 26,464 B.
+- 회귀 시험 결과: 21/21 PASS. `rdbi_multi_cf`의 응답 시간은 2.7 ms로 Day 7과 동일한 수준이다 (`logs/day8_regression.txt`).
+- 응답 시간 측정 결과(500회): 중앙값 0.509 ms, 최댓값 0.565 ms, 1.5 ms 초과 응답 0건 (`logs/day8_latency*`).
+- 리셋 시나리오 3건 모두 `evt reset` 로그가 정상적으로 출력된 이후 재부팅되었으며, 소프트웨어 리셋 플래그(`SFT`)가 확인되었다.
+- 약 250초간의 보드 실행 및 500회의 응답 시간 측정에서 `gapmax=10`, `mtxfail=0`, `logdrop=0`, `fretry=0`이 유지되었다.
+- 지속 고장에 대한 DTC 등록 시간은 40 ms(`lat=40`)로 측정되었다. 측정 시작점이 명령 적용 시점으로 변경되었으므로 Day 5~7의 측정 결과(44~50 ms)와 직접 비교할 수 없다.
+- FreeRTOS 힙의 최소 잔여 공간은 5,320 B이다. 태스크별 최소 잔여 스택 크기(word)는 diagTask 418, faultTask 186, logTask 309, superTask 480으로 측정되었다.
+
+### 아직 확인하지 않은 것
+- 응답 시간 중앙값 증가분(13 µs)에 대한 구간별 실행 시간. → DWT 사이클 카운터를 활용하여 수신 인터럽트 발생 시점과 `diag_step()` 진입 시점을 기록한다.
+- 뮤텍스 획득 실패 시 처리 연기 경로(다음 1 ms 처리 시점) 및 CF 송신 메일박스 대기 시간 제한(2 ms)의 실제 동작. → 고장 주입 시험을 통해 검증한다.
+- UART 명령을 짧은 간격으로 연속 입력할 때의 수신 오버런 발생 여부(logTask의 10 ms 폴링 방식에 따른 한계).
+- 다중 프레임 응답의 시간 분포.
+- superTask의 스택 크기가 설계값(256 word)과 달리 512 word로 생성되었다. → WWDG 적용 단계에서 수정한다.

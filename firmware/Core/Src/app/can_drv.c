@@ -73,6 +73,7 @@ static void on_rx(CAN_HandleTypeDef *hcan, uint32_t fifo, uint8_t idx)
     uint32_t cycles = ISR_DELAY_US * (SystemCoreClock / 1000000u);
     while ((DWT->CYCCNT - start) < cycles) { }
 #endif
+    can_drv_rx_isr_hook();          /* 처리할 프레임이 생겼음을 알림 (RTOS: diagTask 깨움) */
 }
 
 /* HAL이 RX0/RX1 인터럽트에서 부르는 콜백 (weak 함수를 여기서 덮어씀) */
@@ -107,4 +108,12 @@ int can_drv_send(uint32_t id, const uint8_t *data, uint8_t len)
 int can_drv_tx_idle(void)
 {
     return (s_hcan != NULL) && (HAL_CAN_GetTxMailboxesFreeLevel(s_hcan) == 3u);
+}
+
+/* RTOS가 없을 때의 기본 동작: 아무것도 하지 않는다. tasks.c가 덮어쓴다 */
+__weak void can_drv_rx_isr_hook(void) { }
+
+int can_drv_tx_free(void)
+{
+    return (s_hcan != NULL) && (HAL_CAN_GetTxMailboxesFreeLevel(s_hcan) > 0u);
 }
