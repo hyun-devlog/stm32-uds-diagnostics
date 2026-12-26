@@ -158,6 +158,10 @@ int main(void)
 #endif
   HAL_UART_Transmit(&huart1, (uint8_t *)boot, (uint16_t)len, 100);
 
+#if APP_MODE == APP_MODE_DIAG
+  uint32_t boot_csr = RCC->CSR;   /* 리셋 원인 DTC용: 플래그를 지우기 전에 읽음 (D-84) */
+#endif
+
   {
     uint32_t csr = RCC->CSR;                 /* 리셋 원인 플래그 */
     __HAL_RCC_CLEAR_RESET_FLAGS();           /* 지우지 않으면 다음 리셋 때 쌓여 보임 */
@@ -190,6 +194,7 @@ int main(void)
   HAL_StatusTypeDef st = can_drv_init(&hcan1);
 #if APP_MODE == APP_MODE_DIAG
   diag_init();
+  dtc_report_final(DTC_WDG_RESET, (boot_csr & RCC_CSR_WWDGRSTF) != 0u);   /* REQ-DIAG-019 */
 #endif
 
   char msg[80];

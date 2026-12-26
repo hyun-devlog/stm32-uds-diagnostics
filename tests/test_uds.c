@@ -351,8 +351,8 @@ static void test_rdtc_count(void)                     /* REQ-DIAG-015 */
     req(&u, (const uint8_t[]){ 0x19, 0x01, 0x09 }, 3, 0, 0);
     CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x01 }, 6));
 
-    req(&u, (const uint8_t[]){ 0x19, 0x01, 0xFF }, 3, 0, 0);       /* 0x50도 마스크와 겹침 */
-    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x03 }, 6));
+    req(&u, (const uint8_t[]){ 0x19, 0x01, 0xFF }, 3, 0, 0);       /* 0x50도 마스크와 겹침 (DTC 4개) */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x04 }, 6));
 }
 
 static void test_rdtc_list(void)                      /* REQ-DIAG-016 */

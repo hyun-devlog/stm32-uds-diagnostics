@@ -18,12 +18,14 @@ static void report_n(dtc_id_t id, int failed, int n)
 static void test_init_status(void)                    /* diag-spec 7절 */
 {
     dtc_init();
-    CHECK(dtc_count() == 3);
+    CHECK(dtc_count() == 4);
     CHECK(dtc_get(0)->code == 0x96011Cu);
     CHECK(dtc_get(1)->code == 0x960219u);
     CHECK(dtc_get(2)->code == 0xC14087u);
-    CHECK(dtc_get(3) == NULL);
+    CHECK(dtc_get(3)->code == 0xF00047u);
+    CHECK(dtc_get(4) == NULL);
     CHECK(ST(DTC_POS_RANGE) == 0x50);                   /* 아직 검사 안 함 */
+    CHECK(ST(DTC_WDG_RESET) == 0x50);
 }
 
 static void test_persistent_fault(void)               /* H2: 문턱 5번째 판정에서 등록 */
@@ -137,6 +139,27 @@ static void test_fdc(void)                            /* 실험 ④ */
     CHECK(dtc_fdc(DTC_BCM_LOST) == -128);
 }
 
+static void test_report_final(void)                   /* REQ-DIAG-019: 부팅 시 1회, 디바운스 없음 */
+{
+    dtc_init();
+    dtc_report_final(DTC_WDG_RESET, 1);                 /* WWDG 리셋 후 부팅 */
+    CHECK(ST(DTC_WDG_RESET) == FAILED_ST);
+    CHECK(dtc_fdc(DTC_WDG_RESET) == 127);
+    CHECK(ST(DTC_POS_RANGE) == 0x50);                   /* 다른 DTC는 그대로 */
+
+    dtc_init();
+    dtc_report_final(DTC_WDG_RESET, 0);                 /* 정상 부팅 */
+    CHECK(ST(DTC_WDG_RESET) == 0x00);
+    CHECK(dtc_fdc(DTC_WDG_RESET) == -128);
+
+    dtc_report_final(DTC_WDG_RESET, 1);
+    dtc_clear_all();                                    /* 삭제 후 다음 부팅까지 미시험 */
+    CHECK(ST(DTC_WDG_RESET) == 0x50);
+
+    dtc_report_final((dtc_id_t)DTC_COUNT, 1);           /* 범위 밖: 무시 */
+    CHECK(ST(DTC_WDG_RESET) == 0x50);
+}
+
 static void test_invalid_id(void)
 {
     dtc_init();
@@ -157,6 +180,7 @@ int main(void)
     printf("test_cycle_not_tested\n");   test_cycle_not_tested();
     printf("test_clear_and_reoccur\n");  test_clear_and_reoccur();
     printf("test_fdc\n");                test_fdc();
+    printf("test_report_final\n");       test_report_final();
     printf("test_invalid_id\n");         test_invalid_id();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);

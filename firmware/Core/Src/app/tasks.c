@@ -25,7 +25,7 @@
 #define LOG_ALIVE_MS   100u /* logTask 보고 허용 간격 (하트비트 3줄 송신 중 약 30 ms 멈춤) */
 #define WDG_TEST_KEYS  1    /* 1: 'H'(diagTask 무한 루프), 'J'(diagTask 영구 대기) 시험 명령 사용 */
 
-_Static_assert(DTC_COUNT == 3, "LOG_EVT_FDC는 DTC 3개를 v1 하나에 담는다");
+_Static_assert(DTC_MON_COUNT == 3, "LOG_EVT_FDC는 판정 대상 DTC 3개를 v1 하나에 담는다");
 
 /* freertos.c가 만든 객체 */
 extern osThreadId_t diagTaskHandle, faultTaskHandle, logTaskHandle, superTaskHandle;
@@ -136,12 +136,12 @@ void DiagTask(void *argument)
 
 static void post_fdc_if_changed(uint32_t now)
 {
-    static int8_t last[DTC_COUNT];
+    static int8_t last[DTC_MON_COUNT];
     static int    sent;
-    int8_t        cur[DTC_COUNT];
+    int8_t        cur[DTC_MON_COUNT];
     int           changed = !sent;
 
-    for (int i = 0; i < DTC_COUNT; i++) {
+    for (int i = 0; i < DTC_MON_COUNT; i++) {
         cur[i] = dtc_fdc((dtc_id_t)i);
         if (cur[i] != last[i])
             changed = 1;
@@ -293,10 +293,10 @@ static void heartbeat(void)
         gap = fault_max_gap_ms();
         dtc_unlock();
         k = snprintf(s, sizeof s,
-            "dtc st=%02X/%02X/%02X fdc=%d/%d/%d regs=%lu/%lu/%lu gapmax=%lu ore=%lu\r\n",
+            "dtc st=%02X/%02X/%02X fdc=%d/%d/%d regs=%lu/%lu/%lu gapmax=%lu ore=%lu rst=%02X\r\n",
             st[0], st[1], st[2], fdc[0], fdc[1], fdc[2],
             (unsigned long)regs[0], (unsigned long)regs[1], (unsigned long)regs[2],
-            (unsigned long)gap, (unsigned long)s_uart_ore);
+            (unsigned long)gap, (unsigned long)s_uart_ore, st[DTC_WDG_RESET]);
         uart_out(s, k, (int)sizeof s);
     }
 
