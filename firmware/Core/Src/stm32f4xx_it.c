@@ -87,7 +87,8 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
-
+  extern void app_hard_fault(void);
+  app_hard_fault();          /* 백업 SRAM에 기록만. 이후 무한 루프 → WWDG 리셋 (D-86) */
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
   {

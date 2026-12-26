@@ -10,6 +10,10 @@
 #define WDG_MISS_DIAG 0x1u
 #define WDG_MISS_FAULT 0x2u
 #define WDG_MISS_LOG 0x4u
+/* 리셋 직전 고장 종류 (D-86) */
+#define WDG_FAULT_NONE 0u
+#define WDG_FAULT_STKOVF 1u /* 스택 오버플로 훅 */
+#define WDG_FAULT_HARD 2u   /* HardFault */
 
 typedef struct
 {
@@ -19,6 +23,9 @@ typedef struct
   uint32_t t_detect;   /* superTask가 누락을 발견한 HAL 틱 */
   uint32_t t_last_ref; /* 마지막 WWDG 갱신 HAL 틱 */
   uint32_t t_ewi;      /* 조기 경고 인터럽트 HAL 틱 (리셋 약 0.78 ms 전) */
+  uint32_t fault;      /* WDG_FAULT_* */
+  uint32_t t_fault;    /* 고장 처리 함수에 들어온 HAL 틱 */
+  char task[12];       /* 스택 오버플로가 난 태스크 이름 */
 } wdg_rec_t;
 
 void wdg_rec_init(void);           /* 백업 SRAM 접근 켜기. 부팅 시 1회 */

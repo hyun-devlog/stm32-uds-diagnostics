@@ -70,6 +70,8 @@
 | `REQ-DIAG-017` | ECU는 `14 FF FF FF` 요청을 수신하면 모든 DTC의 상태를 `0x50`으로 초기화하고 디바운스 카운터를 0으로 재설정한 뒤 `54`로 응답해야 한다. 요청 길이가 4 B가 아니면 `0x13`, 그룹 식별자가 `FFFFFF`가 아니면 `0x31`로 부정 응답해야 하며, 이 경우 DTC 상태를 변경하지 않아야 한다. | ISO 14229-1 요약 자료, 설계 결정(전체 삭제만 지원) | `test_clear_dtc`, `test_clear_dtc_errors` |
 | `REQ-DIAG-018` | ECU는 `11 01` 요청을 수신하면 긍정 응답(`51 01`)의 송신 완료를 확인한 후 리셋을 수행해야 한다. 송신 완료를 확인하지 못한 경우 리셋 수락 시점부터 100 ms가 경과하면 리셋을 수행해야 한다. 리셋 수락 이후 리셋 수행 전까지 수신한 새로운 진단 요청은 처리하지 않아야 한다. `suppressPosRspMsgIndicationBit`가 설정된 `11 81` 요청은 긍정 응답 없이 리셋을 수행해야 한다. 서브 기능 `0x02`, `0x03`에는 NRC `0x12`를, 요청 길이 오류(2 B가 아닌 경우)에는 NRC `0x13`을 반환하고 리셋을 수행하지 않아야 한다. 단, 기능 주소 기반 요청에 대한 NRC 억제 규칙은 `REQ-DIAG-007`을 따라야 한다. 리셋 이후 ECU는 기본 진단 세션으로 시작해야 하며, RAM에 저장된 DTC 정보는 초기화되어야 한다(D6). | AUTOSAR Dcm 요구사항 `SWS_Dcm_00373`(긍정 응답 전 리셋 모드 결정), `SWS_Dcm_00594`(긍정 응답 송신 완료 확인 후 리셋 수행), `SWS_Dcm_00834`(리셋 처리 중 수신한 요청 무시)를 요구사항 정의 근거로 적용한다. 송신 완료 판단 조건(ISO-TP 송신 상태 `IDLE` 및 CAN 송신 메일박스 3개가 모두 비어 있는 상태), 최대 대기 시간 100 ms, `11 81` 요청의 리셋 수행 시점, 지원 서브 기능 범위는 참조 사양의 해당 절에서 명시적인 근거를 확인하지 못했으므로 프로젝트의 설계 가정으로 정의한다. | `test_ecu_reset`, `test_ecu_reset_suppressed`, `test_ecu_reset_errors`, `test_ecu_reset_functional`, Day 6 보드 실험 ②(`docs/logs/day6_ecu-reset.txt`) |
 | `REQ-DIAG-019` | ECU는 부팅 시 리셋 원인을 1회 확인해야 한다. 이전 리셋이 Window Watchdog(WWDG)에 의해 발생한 경우 DTC `0xF00047`(U3000-47)을 디바운스 없이 확정 고장으로 기록하고, 그 외의 경우에는 고장 판정 결과를 통과(PASSED)로 기록해야 한다. 해당 DTC는 10 ms 주기의 고장 판정 대상에서 제외하며, `14 FF FF FF` 요청으로 삭제된 이후에는 다음 부팅까지 상태 바이트 `0x50`을 유지해야 한다. | 설계 결정(Day 8 생존 감시, `decisions.md` 2026-12-26 "생존 감시" 및 "리셋 원인 DTC 코드" 항목). DTC 코드 및 FTB는 정비 자료의 사용 사례를 근거로 선정하였으며, SAE J2012 원문과의 일치 여부는 확인하지 못하였다. | `test_report_final`, `test_init_status`, 보드 실험 ⑤ (`docs/logs/day8_rstdtc_pi.txt`) |
+| `REQ-DIAG-020` | ECU는 확장 세션에서 `22 01 02` 요청을 수신하면 diagTask, faultTask, logTask, superTask의 최소 잔여 스택 크기와 최소 잔여 힙 크기를 각각 2 B(big-endian, 단위: 바이트), 총 10 B의 데이터로 응답해야 한다. 기본 세션에서는 NRC `0x31`을 반환해야 한다. 응답 데이터는 최대 1초 이전에 측정된 값일 수 있다. | 설계 결정(`decisions.md` 2026-12-26 "자원 여유량 DID") | `test_rdbi_resources`, 보드 실험 ③(`docs/logs/day8_selfcheck_pi.txt`) |
+| `REQ-DIAG-021` | 부팅 시 자가 점검 결과를 DID `0x0103`으로 제공하며, 확장 세션에서만 조회할 수 있어야 한다. | 실험 ⑦: 기본 세션에서 `7F 22 31` 반환, 확장 세션에서 응답 데이터(17 B)와 부팅 메시지의 출력값 일치 확인 | Day 8 |
 
 ## 5. NRC 판정 순서 (Day 3)
 
@@ -97,9 +99,12 @@
 | `0xF190` | VIN (차대번호) | 17 B | ASCII, 학습용 모의 VIN | 기본, 확장 | `REQ-DIAG-009` |
 | `0xF195` | 공급사 ECU 소프트웨어 버전 | 8 B | ASCII, `SW 0.4.0` | 기본, 확장 | `REQ-DIAG-010` |
 | `0x0101` | 창문 위치 (모의 센서) | 1 B | 부호 없는 정수, 0~100 (%) | 확장 | `REQ-DIAG-011` |
+| `0x0102` | 자원 여유량 (스택·힙 최소 잔여량) | 10 B | diagTask, faultTask, logTask, superTask의 최소 잔여 스택 크기와 최소 잔여 힙 크기 순으로 구성. 각 2 B(big-endian, 단위: B), 1초 주기로 갱신 | 확장 | `REQ-DIAG-020` |
+| `0x0103` | 부팅 시 자가 점검 결과 | 17 | 확장 | RAM 검사 결과(1 B) · RAM 검사 시간(4 B, µs) · Flash CRC(4 B) · CRC 계산 범위(4 B, B) · CRC 계산 시간(4 B, µs), 다중 바이트 필드는 big-endian |
 
 - 서비스 공통 규칙(요청 및 응답 형식, NRC 반환 조건)은 4절의 `REQ-DIAG-008`을 따른다.
-- `0xF190`과 `0xF195`는 ISO 14229-1에서 정의한 표준 DID이며, `0x0101`은 제조사 정의 범위에서 선정한 프로젝트 전용 DID이다.
+- `0xF190`과 `0xF195`는 ISO 14229-1에서 정의한 표준 DID이며, `0x0101`과 `0x0102`는 제조사 정의 범위에서 선정한 프로젝트 전용 DID이다. 스택 및 힙 여유량에 해당하는 표준 DID는 확인하지 못하였다.
+- DID `0x0103`의 RAM 검사 결과는 `0x01`(PASS), `0x00`(FAIL)로 정의한다. 검사 실패 시 부팅을 중단하므로 진단기를 통해 정상적으로 조회할 수 있는 값은 `0x01`로 제한된다. Flash CRC는 기준값과 비교하지 않은 단순 계산값이며, 무결성 판정 결과를 의미하지 않는다.
 - 정의 근거 및 한계:
   - 요청한 DID 중 일부를 읽을 수 없는 경우, 해당 DID를 응답에서 제외하고 읽기 가능한 DID의 데이터만 포함하여 긍정 응답을 반환한다. 해당 처리 정책은 표준 원문과 대조하지 못했으므로 설계 가정으로 정의했으며, 공개된 UDS 서버 구현(`driftregion/iso14229`)과 비교하여 검증한다. `udsoncan`은 다중 DID 응답 해석 및 클라이언트 상호운용성 검증에 활용한다.
   - 현재 DID 정의 테이블에서 동일 DID의 중복 요청을 허용한다고 가정할 경우, 최대 응답 길이는 `1 + 4 × (2 + 17) = 77 B`이다. 이는 `UDS_RSP_MAX`(256 B) 이내이므로 현재 정의된 DID 및 요청 개수 제한에서는 NRC `0x14`의 반환 조건이 발생하지 않는다.
@@ -152,6 +157,8 @@
 | `REQ-DIAG-017` DTC 삭제 | D6, D7 | `uds.c` 0x14 처리, `dtc.c` | `test_clear_dtc`, `test_clear_dtc_errors`, `test_clear_and_reoccur`, `test_reoccur_after_clear` | 자동: `clear_dtc`. 수동: `day5_dtc-clear-reoccur.txt` | 단위시험 통과, 보드 시험 31/31 PASS. 오류 NRC(`0x13` / `0x31`) **보드 미검증** |
 | `REQ-DIAG-018` ECUReset | D6 | `uds.c` `svc_ecu_reset`, `diag.c`, `main.c` `diag_reset_hook`, `can_drv.c` | `test_ecu_reset`, `test_ecu_reset_suppressed`, `test_ecu_reset_errors`, `test_ecu_reset_functional` | 자동: `ecu_reset`, `ecu_reset_soft`, `ecu_reset_length`, `ecu_reset_suppressed`, `func_reset`, `session_after_reset`. 수동: `day6_ecu-reset*.txt` | 단위시험 통과, 보드 시험 31/31 PASS, ECU 리셋 93/93회 `tx_done=1` 확인. 100 ms 송신 완료 대기 타임아웃 경로(`tx_done=0`) **미검증** |
 | `REQ-DIAG-019` 리셋 원인 DTC | D6 | `dtc.c`의 `dtc_report_final()`, `main.c`(부팅 시 리셋 원인 기록), `fault.c`(주기 고장 판정 대상에서 제외) | `test_report_final`, `test_init_status` | 수동: Day 8 실험 ⑤ (WWDG 리셋 이후 `0x2F` 3/3, 정상 부팅 이후 `0x00` 3/3, DTC 삭제 이후 `0x50` 2/2) | 단위시험 통과(`test_dtc` 50/50), 보드 수동 시험 완료. 현재 WWDG 리셋 재현은 UART 시험 명령을 통한 고장 주입 방식으로 수행하므로 **자동 시험 미구현** |
+| `REQ-DIAG-020` 자원 여유량 DID | — | `did.c`, `tasks.c`의 `update_resource_did()` | `test_rdbi_resources` | 수동: Day 8 실험 ③ (하트비트 출력값과 일치 3/3, 기본 세션 NRC `0x31` 반환 확인) | 단위시험 통과, 보드 수동 시험 완료 |
+| `REQ-DIAG-021` | `selftest.c`, `did.c` (`did_set_selftest()`) | `test_uds` (`test_rdbi_selftest`) | `day8_selfcheck_pi.txt` (실험 ⑦-0, ⑦-1) |
 
 ### 추적표를 통해 확인한 요구사항 및 검증 공백 (Day 7)
 

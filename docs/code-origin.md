@@ -932,3 +932,88 @@
 - 전원 인가(POR)에 따른 부팅 시 리셋 원인 DTC 기록 동작.
 - IWDG, BOR 등 WWDG 이외의 리셋 원인에 대한 처리 동작(현재 설계에서는 통과로 기록).
 - WWDG 리셋에 대한 자동 시험(UART 시험 명령과 Tester 간 연계 방식).
+
+## Day 8: 스택 오버플로 훅과 HardFault 기록 (`freertos.c` 훅, `stm32f4xx_it.c`, `tasks.c`, `wdg.h`, `main.c`, D-86)
+
+### 기준 자료
+- [FreeRTOS: 스택 오버플로 검사 방법 1·2, `vApplicationStackOverflowHook`](https://www.freertos.org/Stacks-and-stack-overflow-checking.html)
+- [FreeRTOS: `vTaskGetInfo`, `TaskStatus_t`](https://www.freertos.org/vTaskGetInfo.html)
+- `decisions.md` 2026-12-26 "스택 오버플로·HardFault 처리"
+
+### 같은 점
+- 스택 오버플로 검출에는 FreeRTOS의 검사 방법 2(스택 경계의 16 B 검사 패턴 확인)를 그대로 사용한다.
+- 리셋 이후 고장 정보를 확인할 수 있도록 D-81에서 구현한 백업 SRAM 기록 구조에 필드를 추가한다.
+
+### 바꾼 점과 이유
+- **훅에서 즉시 리셋하지 않고 실행 중단 (D-86):** `NVIC_SystemReset()`을 호출하면 리셋 원인이 `SFT`로 기록되어 기존 정상 소프트웨어 리셋과 구분하기 어렵다. 훅에서 실행을 중단하면 WWDG 갱신이 중단되어 리셋이 발생하며, 재부팅 이후 리셋 원인 DTC를 등록할 수 있다.
+- **훅에서 `snprintf` 미사용:** 스택 오버플로로 인해 인접 TCB의 newlib 재진입 구조체가 손상되었을 가능성을 고려하여 UART 레지스터에 직접 접근하는 방식으로 출력한다.
+- **HardFault 처리기에 고장 기록 기능만 추가:** CubeMX에서 생성한 기존 무한 루프 구조를 유지하고, 무한 루프 진입 이전에 고장 원인을 기록한다.
+- **시험 명령 `S`의 배열 크기 산정 방식 수정 (D-86 보완):** 초기에는 최소 잔여 스택 크기에 128 B를 더하여 배열 크기를 결정하였으나, 호출 시점의 스택 위치가 과거 최저점보다 높은 주소에 있어 스택 경계까지 덮어쓰지 못하였다(실험 ⑥ 1차). 이에 따라 `vTaskGetInfo()`에서 얻은 `pxStackBase`와 현재 스택 위치 간의 주소 차이를 기준으로 배열 크기를 산정하도록 수정하였다.
+
+### 직접 확인한 것
+- 실험 ⑥ 2차: 스택 오버플로 훅 검출(3/3) → `PIN WWDG` 리셋 → `fault rec cause=STKOVF task=faultTask` 기록 및 리셋 원인 DTC 상태 `0x2F` 확인.
+- 1차 시험에서는 `S` 명령 실행 이후에도 faultTask의 최소 잔여 스택 크기가 8 words로 유지되었으며, 하트비트 출력을 통해 의도한 스택 오버플로가 발생하지 않았음을 확인하였다.
+- 회귀 시험 21/21 PASS. 메모리 사용량은 Flash 46,432 B, RAM 26,548 B로 측정되었다.
+
+### 아직 확인하지 않은 것
+- 훅 진입부터 리셋까지의 시간(HAL 틱 갱신 중단으로 측정 불가). → 훅 진입 및 EWI 발생 시점의 DWT 사이클 카운터 값을 기록하여 리셋 시간 추정.
+- HardFault 처리 경로의 실제 동작(실험 중 HardFault 미발생). → 접근이 허용되지 않는 메모리 주소에 접근하는 고장 주입 시험을 통해 검증.
+- faultTask 이외의 태스크에서 스택 오버플로 발생 시 검출 및 처리 동작.
+
+## Day 8: 자원 여유량 DID `0x0102` (`did.c/h`, `tasks.c` `update_resource_did`, `test_uds.c`, D-87)
+
+### 기준 자료
+- Day 4 `did.c`의 DID 테이블 구조 및 `did_set_window_pos()` 설정 함수 방식
+- [FreeRTOS: `uxTaskGetStackHighWaterMark`, `xPortGetMinimumEverFreeHeapSize`](https://www.freertos.org/uxTaskGetStackHighWaterMark.html)
+- `decisions.md` 2026-12-26 "자원 여유량 DID"
+
+### 같은 점
+- 기존 DID 테이블에 항목을 추가하는 방식을 유지하며, `0x0101`과 동일하게 제조사 정의 DID 범위에 할당하고 확장 세션에서만 조회할 수 있도록 제한한다.
+- `did.c`는 FreeRTOS에 직접 의존하지 않고 설정 함수를 통해 자원 여유량을 전달받는 구조로 구현하여 기존 PC 단위시험 환경을 유지한다.
+
+### 바꾼 점과 이유
+- **logTask에서 1초마다 갱신:** 진단 요청마다 스택 영역을 검사하면 응답 시간이 증가할 수 있으므로 주기적으로 측정한 값을 저장한다. 최소 잔여 메모리 크기는 동일 실행 구간에서 증가하지 않는 누적 최솟값이므로, 최대 약 1초의 갱신 지연을 허용하는 방식으로 설계하였다.
+- **`dtcMutex`를 통한 갱신·조회 보호:** 10 B의 자원 여유량 데이터를 갱신하는 도중 조회가 발생하여 서로 다른 시점의 측정값이 혼재하는 것을 방지한다. `dtcMutex`는 DTC 테이블과 자원 여유량 DID 데이터를 함께 보호한다.
+- **단위를 바이트(B)로 통일:** 하트비트의 스택 출력 단위(word)와 달리 DID 응답에서는 바이트 단위로 통일하여 진단기에서 별도의 단위 변환 없이 해석할 수 있도록 한다.
+
+### 직접 확인한 것
+- 단위시험 `test_rdbi_resources`: 기본 세션에서 NRC `0x31` 반환, 확장 세션에서 전체 응답 메시지 13 B 반환 확인.
+- 실험 ③: 응답 데이터 길이 10 B 및 다섯 자원 여유량 값과 하트비트 출력값의 일치 여부 확인(3/3). 기본 세션에서는 `7F 22 31` 응답 확인.
+- 단위시험: `test_uds` 99 checks(+2: `test_rdbi_resources`에서 기본 세션 NRC `0x31` 반환 및 확장 세션 13 B 응답 검증), `test_dtc` 50 checks, `test_fault` 17 checks로, 전체 166개 검증 항목을 통과(0 failed). 기존 DID 시험도 수정 없이 모두 통과.
+
+### 아직 확인하지 않은 것
+- 1초 갱신 주기 사이에 자원 여유량이 감소하는 경우의 DID 반영 지연(측정 구간에서 값의 변화가 발생하지 않음).
+
+## D-88~90 시작 시 자가 점검 (RAM March C-, Flash CRC, DID `0x0103`)
+
+**기준 자료**
+- March C- 알고리즘: van de Goor, "Testing Semiconductor Memories" (1991)의 원소 순서(↑w0, ↑r0w1, ↑r1w0, ↓r0w1, ↓r1w0, ↑r0)
+- STM32F4 CRC 장치: RM0090의 "CRC calculation unit" 장(다항식 `0x04C11DB7`, 초기값 `0xFFFFFFFF`, 32비트 word 입력)
+- FreeRTOS `configAPPLICATION_ALLOCATED_HEAP`: FreeRTOS 메모리 관리 문서
+- DWT 사이클 카운터: ARMv7-M Architecture Reference Manual
+
+**같은 점**
+- March C- 알고리즘의 6개 March Element 실행 순서 및 메모리 접근 방향을 유지한다.
+- 하드웨어 CRC 장치의 사용 방식을 따른다(`CR` 레지스터에 RESET 비트를 설정한 뒤, `DR` 레지스터에 word 단위로 데이터를 순차적으로 기록하고 최종 CRC 값을 읽음).
+
+**바꾼 점과 이유**
+- RAM 검사 범위를 FreeRTOS 힙 배열 `ucHeap`으로 제한하였다. 스케줄러 시작 전에는 힙 영역을 사용하지 않으므로 기존 데이터를 보존할 필요가 없다. 반면 스택, `.data`, `.bss` 영역까지 검사하려면 데이터 초기화 및 스택 사용을 고려한 별도의 시작 코드가 필요하다.
+- 배경 패턴은 `0x00000000`과 `0x55555555` 두 종류를 사용한다. 기존 March C-의 비트 단위 0/1 검사를 word 단위로 구현하므로, 인접 비트가 서로 다른 값을 갖는 배경 패턴을 추가하였다.
+- 검사 완료 이후 힙 영역을 0으로 초기화한다. `heap_4`는 초기화 과정에서 기존 메모리 내용에 의존하지 않지만, 검사에 사용한 데이터 패턴이 남지 않도록 한다.
+- Flash CRC 계산 범위의 끝을 `_sidata + (_edata − _sdata)`로 정의하였다. 기존 링커 심볼을 활용하므로 링커 스크립트(`.ld`)를 별도로 수정할 필요가 없다.
+- RAM 검사 실패 시에만 부팅을 중단한다. Flash CRC는 비교할 기준값이 아직 정의되지 않았으므로 산출 및 기록만 수행한다.
+- PC 검증용 `flash_crc.py`는 STM32 하드웨어 CRC 장치와 동일한 계산 결과를 얻기 위해 입력 및 출력 비트 반전 없이, little-endian 방식으로 해석한 32비트 word 단위의 데이터를 처리하도록 직접 구현하였다.
+
+**직접 확인한 것**
+- 단위시험: `test_uds` 101 checks 통과(DID `0x0103` 전체 응답 20 B, DID `0x0102` 전체 응답 13 B).
+- 보드에서 산출한 CRC와 PC 계산값 `08D561AF` 및 계산 범위 48,004 B가 모두 일치하였다(7/7).
+- RAM 검사 7/7 PASS. RAM 검사 시간은 PIN 리셋에서 11,080 µs, SFT 리셋에서 11,052 µs로 측정되었으며, Flash CRC 계산 시간은 2,451 µs로 측정되었다.
+- DID `0x0103`: 기본 세션에서 `7F 22 31` 반환, 확장 세션에서 응답 데이터의 다섯 항목이 부팅 메시지의 출력값과 모두 일치함을 확인하였다.
+- 회귀 시험 21/21 PASS.
+- 메모리 사용량: text 47,896 B / data 100 B / bss 26,472 B (직전 빌드 대비 Flash +1,564 B, RAM +24 B).
+
+**아직 확인하지 않은 것**
+- RAM 검사 실패(FAIL)에 따른 부팅 중단 경로의 실제 보드 동작(고장 주입 시험 미수행).
+- March C-의 고장 검출 능력에 대한 실제 보드 검증(stuck-at fault, coupling fault 등 미재현).
+- PIN/SFT 리셋 간 RAM 검사 시간 차이(28 µs)의 발생 원인.
+- `-O2` 빌드 환경에서의 검사 소요 시간 및 `-O0` 빌드 대비 성능 차이.

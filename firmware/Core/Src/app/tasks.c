@@ -15,6 +15,7 @@
 #include "app/log_evt.h"
 #include "wwdg.h"
 #include "app/wdg.h"
+#include "app/did.h"
 
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
@@ -42,6 +43,7 @@ static volatile uint32_t s_fault_retry; /* HAL 틱 위상 보정으로 판정을
 /* 생존 보고: 각 태스크가 증가시키고 superTask가 읽는다 (32비트 단일 읽기·쓰기) */
 static volatile uint32_t s_alive_diag, s_alive_fault, s_alive_log;
 static volatile uint8_t  s_hang_req;                  /* 시험용: 1=무한 루프, 2=영구 대기 */
+static volatile uint8_t  s_stack_eat_req;     /* 시험용: 'S' → faultTask 스택 넘침 */
 static volatile uint32_t s_wdg_ref;                   /* WWDG 갱신 횟수 */
 static volatile uint32_t s_ref_min = 0xFFFFFFFFu, s_ref_max;   /* 갱신 간격 ms */
 
@@ -172,6 +174,10 @@ static int fault_step(void)
             s_hang_req = (ch == 'H') ? 1u : 2u;
             continue;
         }
+        if (ch == 'S') {
+            s_stack_eat_req = 1u;               /* 뮤텍스를 놓은 뒤 FaultTask에서 실행 */
+            continue;
+        }
     #endif
         uint8_t before = dtc_get(DTC_POS_RANGE)->status;
         fault_command((char)ch, now);
@@ -195,6 +201,28 @@ static int fault_step(void)
     return judged;
 }
 
+#if WDG_TEST_KEYS
+/* 시험: 현재 위치에서 스택 끝(가장 낮은 주소)보다 128 B 아래까지 덮는다 (D-86 보완)
+   최소 여유(high-water mark) 기준으로 정하면 현재 위치가 더 위에 있을 때 끝까지 닿지 않는다(실험 ⑥ 1차) */
+static void __attribute__((noinline)) stack_eat(void)
+{
+    TaskStatus_t     ts;
+    volatile uint8_t probe = 0u;
+    uint32_t         n;
+
+    vTaskGetInfo(NULL, &ts, pdFALSE, eRunning);            /* NULL: 호출한 태스크 자신 */
+    n = (uint32_t)((uintptr_t)&probe - (uintptr_t)ts.pxStackBase) + 128u;
+    {
+        volatile uint8_t buf[n];
+
+        for (uint32_t i = 0u; i < n; i++)
+            buf[i] = 0x5Au;
+        (void)buf[0];
+    }
+    (void)probe;
+}
+#endif
+
 void FaultTask(void *argument)
 {
     TickType_t wake;
@@ -212,6 +240,12 @@ void FaultTask(void *argument)
             wake += 1u;
             s_fault_retry++;
         }
+#if WDG_TEST_KEYS
+        if (s_stack_eat_req) {
+            s_stack_eat_req = 0u;
+            stack_eat();          /* 다음 vTaskDelayUntil의 문맥 전환에서 훅이 검출 */
+        }
+#endif
         s_alive_fault++;
     }
 }
@@ -264,6 +298,22 @@ static void poll_rx(void)
             s_uart_ore++;
         if ((sr & USART_SR_RXNE) && osMessageQueuePut(cmdQueueHandle, &ch, 0u, 0u) != osOK)
             s_cmd_drop++;
+    }
+}
+
+/* 자원 여유량 DID 갱신 (1초마다, 하트비트 설정과 무관하게) (D-87) */
+static void update_resource_did(void)
+{
+    uint16_t v[5];
+
+    v[0] = (uint16_t)(uxTaskGetStackHighWaterMark((TaskHandle_t)diagTaskHandle)  * 4u);
+    v[1] = (uint16_t)(uxTaskGetStackHighWaterMark((TaskHandle_t)faultTaskHandle) * 4u);
+    v[2] = (uint16_t)(uxTaskGetStackHighWaterMark((TaskHandle_t)logTaskHandle)   * 4u);
+    v[3] = (uint16_t)(uxTaskGetStackHighWaterMark((TaskHandle_t)superTaskHandle) * 4u);
+    v[4] = (uint16_t)xPortGetMinimumEverFreeHeapSize();
+    if (dtc_lock()) {             /* diagTask의 읽기와 겹치지 않게 (10 B 복사) */
+        did_set_resources(v);
+        dtc_unlock();
     }
 }
 
@@ -321,6 +371,7 @@ void LogTask(void *argument)
     log_evt_t e;
 
     (void)argument;
+    update_resource_did();
     for (;;) {
         /* 사건이 오면 바로, 없으면 10 ms마다 깨어나 수신 확인과 하트비트 */
         if (osMessageQueueGet(logQueueHandle, &e, NULL, pdMS_TO_TICKS(LOG_PERIOD_MS)) == osOK)
@@ -328,6 +379,7 @@ void LogTask(void *argument)
         poll_rx();
         if (HAL_GetTick() - last_hb >= 1000u) {
             last_hb = HAL_GetTick();
+            update_resource_did();
 #if DIAG_HEARTBEAT
             heartbeat();
 #endif
@@ -415,6 +467,42 @@ void diag_reset_hook(uint8_t type, uint8_t tx_done, uint32_t waited_ms)
         k = (int)sizeof s - 1;
     uart_direct(s, k);
     NVIC_SystemReset();
+}
+
+/* ---------- 고장 처리 (D-86): 기록 후 멈춤 → WWDG 리셋 ---------- */
+
+static void rec_fault(uint32_t cause, const char *name)
+{
+    volatile wdg_rec_t *w = wdg_rec();
+    int i = 0;
+
+    w->fault   = cause;
+    w->t_fault = HAL_GetTick();
+    if (name != NULL)
+        for (; i < (int)sizeof w->task - 1 && name[i] != '\0'; i++)
+            w->task[i] = name[i];
+    w->task[i] = '\0';
+    w->magic   = WDG_REC_MAGIC;
+}
+
+/* freertos.c의 vApplicationStackOverflowHook에서 호출. 문맥 전환 중(PendSV, 주 스택)에 실행됨 */
+void app_stack_overflow(const char *name)
+{
+    static const char pre[] = "evt stkovf task=";
+
+    taskDISABLE_INTERRUPTS();     /* 우선순위 5~15 차단: SysTick·PendSV도 막혀 태스크가 다시 돌지 않음 */
+    rec_fault(WDG_FAULT_STKOVF, name);
+    uart_direct(pre, (int)sizeof pre - 1);           /* snprintf 없이: 태스크의 newlib 상태를 믿지 않음 */
+    for (int i = 0; name[i] != '\0' && i < 16; i++)
+        uart_direct(&name[i], 1);
+    uart_direct("\r\n", 2);
+    for (;;) { }                  /* superTask가 갱신하지 못함 → WWDG 리셋 (EWI 우선순위 4는 계속 동작) */
+}
+
+/* stm32f4xx_it.c의 HardFault_Handler에서 호출. 기록만 하고 돌아간다 */
+void app_hard_fault(void)
+{
+    rec_fault(WDG_FAULT_HARD, NULL);
 }
 
 /* WWDG 조기 경고 (카운터 0x40, 리셋 약 0.78 ms 전). FreeRTOS 함수 호출 금지 (우선순위 4) */

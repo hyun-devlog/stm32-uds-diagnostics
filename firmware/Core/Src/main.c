@@ -34,6 +34,7 @@
 #include "app/dtc.h"
 #include "app/fault.h"
 #include "app/wdg.h"
+#include "app/selftest.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -186,9 +187,38 @@ int main(void)
                        (unsigned long)w->miss, (unsigned long)w->t_hang, (unsigned long)w->t_detect,
                        (unsigned long)w->t_last_ref, (unsigned long)w->t_ewi);
       HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+      if (w->fault != WDG_FAULT_NONE) {
+        k = snprintf(r, sizeof r, "fault rec cause=%s task=%s t=%lu\r\n",
+                     (w->fault == WDG_FAULT_STKOVF) ? "STKOVF" :
+                     (w->fault == WDG_FAULT_HARD)   ? "HARD"   : "?",
+                     (w->fault == WDG_FAULT_STKOVF) ? (const char *)w->task : "-",
+                     (unsigned long)w->t_fault);
+        HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+      }
     }
     w->magic = 0u; w->miss = 0u; w->t_hang = 0u;
     w->t_detect = 0u; w->t_last_ref = 0u; w->t_ewi = 0u;
+    w->fault = 0u; w->t_fault = 0u; w->task[0] = '\0';
+  }
+
+  /* 시작 시 자가 점검: RAM(FreeRTOS 힙 영역), Flash CRC (D-88~D-90) */
+  {
+    selftest_result_t t;
+    char r[128];
+    int k;
+
+    selftest_run(&t);
+    k = snprintf(r, sizeof r, "selftest ram=%s t=%luus flash crc=%08lX len=%lu t=%luus\r\n",
+                 t.ram_pass ? "PASS" : "FAIL", (unsigned long)t.ram_us,
+                 (unsigned long)t.flash_crc, (unsigned long)t.flash_len, (unsigned long)t.flash_us);
+    HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+    if (!t.ram_pass) {
+      k = snprintf(r, sizeof r, "selftest ram FAIL addr=%08lX exp=%08lX got=%08lX -> halt\r\n",
+                   (unsigned long)t.ram_bad_addr, (unsigned long)t.ram_exp, (unsigned long)t.ram_got);
+      HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+      for (;;) { }   /* 안전 상태: 애플리케이션(태스크, CAN 응답)을 시작하지 않음 */
+    }
+    did_set_selftest(t.ram_pass, t.ram_us, t.flash_crc, t.flash_len, t.flash_us);
   }
 
   HAL_StatusTypeDef st = can_drv_init(&hcan1);
