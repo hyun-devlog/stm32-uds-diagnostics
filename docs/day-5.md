@@ -66,7 +66,7 @@
 #### 로그
 
 - `logs/day5_dtc-latency_deb5.txt` (실험 ①-2)
-- `logs/day5_dtc-transient-deb5.txt` (실험 ①-1)
+- `logs/day5_dtc-transient_deb5.txt` (실험 ①-1)
 
 ### 실험 ② 삭제 후 재발 (문턱 5)
 
