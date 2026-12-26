@@ -30,8 +30,12 @@ typedef enum
   DTC_POS_RANGE = 0,     /* B1601-1C 위치 센서 범위 밖  REQ-DIAG-012 */
   DTC_MOTOR_OVERCURRENT, /* B1602-19 모터 과전류        REQ-DIAG-013 */
   DTC_BCM_LOST,          /* U0140-87 BCM 메시지 누락    REQ-DIAG-014 */
+  DTC_WDG_RESET,         /* U3000-47 WWDG 리셋 발생     REQ-DIAG-019 (부팅 시 1회, D-83) */
   DTC_COUNT
 } dtc_id_t;
+
+/* 10 ms 주기 판정 대상: 앞의 3개. 리셋 원인 DTC는 부팅 시 1회만 검사 */
+#define DTC_MON_COUNT ((int)DTC_WDG_RESET)
 
 typedef struct
 {
@@ -44,6 +48,10 @@ void dtc_init(void);
 
 /* 고장 검사 결과 하나를 넘긴다 (메인 루프, 판정 주기마다). failed: 1 실패, 0 통과 */
 void dtc_report(dtc_id_t id, int failed);
+
+/* 디바운스 없이 최종 결과를 바로 기록한다 (부팅 시 1회 검사하는 DTC용, D-83)
+   failed: 1이면 고장 확정(FDC 127), 0이면 통과 확정(FDC −128) */
+void dtc_report_final(dtc_id_t id, int failed);
 
 /* 운전 사이클을 끝내고 새 사이클을 시작한다 (USART "cycle" 명령, D6) */
 void dtc_new_cycle(void);

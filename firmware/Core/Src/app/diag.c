@@ -101,3 +101,9 @@ void diag_poll(uint32_t now_ms)
 }
 
 const diag_stats_t *diag_stats(void) { return &s_st; }
+
+int diag_cf_due(uint32_t now_ms)
+{
+    /* isotp.c time_reached와 같은 비교 (틱 넘침에도 안전) */
+    return (s_tp.tx_state == TX_SENDING) && ((int32_t)(now_ms - s_tp.tx_next_ms) >= 0);
+}

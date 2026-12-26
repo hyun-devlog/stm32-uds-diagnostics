@@ -1,0 +1,23 @@
+PASS  dsc_default            REQ-DIAG-002  phys  0.7 ms
+PASS  tester_present         REQ-DIAG-004  phys  0.7 ms
+PASS  rdbi_vin               REQ-DIAG-009  phys  1.6 ms
+PASS  rdbi_pos_default       REQ-DIAG-011  phys  0.7 ms
+PASS  dsc_extended           REQ-DIAG-002  phys  0.7 ms
+PASS  rdbi_pos_extended      REQ-DIAG-011  phys  0.7 ms
+PASS  rdbi_multi_cf          REQ-DIAG-008  phys  2.7 ms
+PASS  ecu_reset              REQ-DIAG-018  phys  0.7 ms
+PASS  session_after_reset    REQ-DIAG-018  phys  0.7 ms
+PASS  dtc_after_reset        REQ-DIAG-015  phys  0.7 ms
+PASS  ecu_reset_soft         REQ-DIAG-018  phys  0.7 ms
+PASS  ecu_reset_length       REQ-DIAG-018  phys  0.7 ms
+PASS  ecu_reset_suppressed   REQ-DIAG-018  phys  -
+PASS  func_tp_suppressed     REQ-DIAG-005  func  -
+PASS  func_tp                REQ-DIAG-004  func  0.7 ms
+PASS  func_sid_unsupported   REQ-DIAG-007  func  -
+PASS  phys_sid_unsupported   REQ-DIAG-006  phys  0.7 ms
+PASS  func_length_error      REQ-DIAG-007  func  0.7 ms
+PASS  func_reset_soft        REQ-DIAG-007  func  -
+PASS  func_reset             REQ-DIAG-018  func  0.7 ms
+PASS  clear_dtc              REQ-DIAG-017  phys  0.7 ms
+run 1/1: 21/21 PASS, 2.65 s
+저장: day8_regression_selfcheck2.csv (21줄)

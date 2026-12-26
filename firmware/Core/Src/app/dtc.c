@@ -10,6 +10,7 @@ static const uint32_t k_codes[DTC_COUNT] = {
     0x96011Cu,   /* B1601-1C  REQ-DIAG-012 */
     0x960219u,   /* B1602-19  REQ-DIAG-013 */
     0xC14087u,   /* U0140-87  REQ-DIAG-014 */
+    0xF00047u,   /* U3000-47  REQ-DIAG-019 (decisions.md 2026-12-26) */
 };
 
 static dtc_entry_t s_dtc[DTC_COUNT];   /* RAM에만 저장 (D6) */
@@ -61,6 +62,22 @@ void dtc_report(dtc_id_t id, int failed)
             e->counter--;
         if (e->counter <= -T)
             on_passed(e);
+    }
+}
+
+void dtc_report_final(dtc_id_t id, int failed)
+{
+    dtc_entry_t *e;
+
+    if ((unsigned)id >= (unsigned)DTC_COUNT)
+        return;
+    e = &s_dtc[id];
+    if (failed) {
+        e->counter = T;          /* 디바운스를 다 마친 것과 같은 상태 */
+        on_failed(e);
+    } else {
+        e->counter = -T;
+        on_passed(e);
     }
 }
 

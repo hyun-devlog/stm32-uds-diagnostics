@@ -72,7 +72,7 @@ int fault_poll(uint32_t now_ms, uint8_t *new_regs)
             if (s_f[i].on) s_f[i].t_on_ms = now_ms;
     }
 
-    for (int i = 0; i < DTC_COUNT; i++) {
+    for (int i = 0; i < DTC_MON_COUNT; i++) {        /* 리셋 원인 DTC는 판정 대상 아님 (D-84) */
         fault_info_t *f = &s_f[i];
         int failed = f->on || f->pulse;
         uint8_t tf;

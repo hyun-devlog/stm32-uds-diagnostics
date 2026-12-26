@@ -278,6 +278,20 @@ static void test_rdbi_window_pos_session(void)        /* REQ-DIAG-011 */
     CHECK(rsp_is((const uint8_t[]){ 0x62, 0x01, 0x01, 100 }, 4));
 }
 
+static void test_rdbi_resources(void)                  /* REQ-DIAG-020 */
+{
+    uds_t u; uds_init(&u);
+    did_set_resources((const uint16_t[]){ 1672, 744, 1236, 840, 6344 });
+
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x02 }, 3, 0, 0);      /* 기본 세션: 읽기 불가 */
+    CHECK(nrc_is(0x22, UDS_NRC_ROOR));
+
+    req(&u, (const uint8_t[]){ 0x10, 0x03 }, 2, 0, 0);
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x02 }, 3, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x62, 0x01, 0x02,
+                                    0x06, 0x88, 0x02, 0xE8, 0x04, 0xD4, 0x03, 0x48, 0x18, 0xC8 }, 13));
+}
+
 static void test_rdbi_length(void)                    /* REQ-DIAG-008: 1 + 2n */
 {
     uds_t u; uds_init(&u);
@@ -351,8 +365,8 @@ static void test_rdtc_count(void)                     /* REQ-DIAG-015 */
     req(&u, (const uint8_t[]){ 0x19, 0x01, 0x09 }, 3, 0, 0);
     CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x01 }, 6));
 
-    req(&u, (const uint8_t[]){ 0x19, 0x01, 0xFF }, 3, 0, 0);       /* 0x50도 마스크와 겹침 */
-    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x03 }, 6));
+    req(&u, (const uint8_t[]){ 0x19, 0x01, 0xFF }, 3, 0, 0);       /* 0x50도 마스크와 겹침 (DTC 4개) */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x01, 0x7F, 0x04, 0x00, 0x04 }, 6));
 }
 
 static void test_rdtc_list(void)                      /* REQ-DIAG-016 */
@@ -469,6 +483,21 @@ static void test_ecu_reset_functional(void)
     CHECK(u.reset_req == UDS_RESET_HARD);
 }
 
+static void test_rdbi_selftest(void)                   /* REQ-DIAG-021 */
+{
+    uds_t u; uds_init(&u);
+    did_set_selftest(1u, 0x00001234u, 0xA1B2C3D4u, 46432u, 0x00000321u);
+
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x03 }, 3, 0, 0);
+    CHECK(nrc_is(0x22, UDS_NRC_ROOR));
+
+    req(&u, (const uint8_t[]){ 0x10, 0x03 }, 2, 0, 0);
+    req(&u, (const uint8_t[]){ 0x22, 0x01, 0x03 }, 3, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x62, 0x01, 0x03, 0x01,
+                                    0x00, 0x00, 0x12, 0x34,  0xA1, 0xB2, 0xC3, 0xD4,
+                                    0x00, 0x00, 0xB5, 0x60,  0x00, 0x00, 0x03, 0x21 }, 20));
+}
+
 int main(void)
 {
     printf("test_dsc_extended\n");                         test_dsc_extended();
@@ -487,6 +516,7 @@ int main(void)
     printf("test_rdbi_vin\n");                             test_rdbi_vin();
     printf("test_rdbi_sw_version\n");                      test_rdbi_sw_version();
     printf("test_rdbi_window_pos_session\n");              test_rdbi_window_pos_session();
+    printf("test_rdbi_resources\n");                       test_rdbi_resources();
     printf("test_rdbi_length\n");                          test_rdbi_length();
     printf("test_rdbi_unknown_did\n");                     test_rdbi_unknown_did();
     printf("test_rdbi_multi\n");                           test_rdbi_multi();
@@ -500,6 +530,7 @@ int main(void)
     printf("test_ecu_reset_suppressed\n");                 test_ecu_reset_suppressed();
     printf("test_ecu_reset_errors\n");                     test_ecu_reset_errors();
     printf("test_ecu_reset_functional\n");                 test_ecu_reset_functional();
+    printf("test_rdbi_selftest\n");                        test_rdbi_selftest();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;

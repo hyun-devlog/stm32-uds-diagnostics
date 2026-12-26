@@ -29,4 +29,7 @@ void diag_poll(uint32_t now_ms);
 
 const diag_stats_t* diag_stats(void);
 
+/* STmin이 지나 지금 보내야 할 CF가 남아 있으면 1 (D-77, diagTask의 CF 연속 송신용) */
+int diag_cf_due(uint32_t now_ms);
+
 #endif

@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "cmsis_os.h"
 #include "can.h"
 #include "usart.h"
 #include "gpio.h"
@@ -32,6 +33,8 @@
 #include "app/did.h"
 #include "app/dtc.h"
 #include "app/fault.h"
+#include "app/wdg.h"
+#include "app/selftest.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -67,14 +70,11 @@ static uint32_t isr_base;   /* 시험 시작 프레임의 ISR 순번 - 1 */
 static uint32_t processed, lost, last_seq;
 static int      have_seq;
 #endif
-#if APP_MODE == APP_MODE_DIAG
-#define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (응답 지연 대조 시험용, Day 7) */
-static uint32_t s_uart_ore;   /* USART1 수신 오버런 횟수 */
-#endif
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
+void MX_FREERTOS_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -109,73 +109,6 @@ static void handle_frame(const can_frame_t *f)
     have_seq = 1;
     processed++;
     busy_wait_us(WORK_US);
-}
-#endif
-#if APP_MODE == APP_MODE_DIAG
-static void uart_print(const char *s, int n)
-{
-    HAL_UART_Transmit(&huart1, (uint8_t *)s, (uint16_t)n, 100);
-}
-
-/* USART1 수신 폴링: 한 글자 명령 (fault.h) */
-static void uart_poll_command(uint32_t now)
-{
-    uint32_t sr = huart1.Instance->SR;
-    if (sr & (USART_SR_RXNE | USART_SR_ORE)) {
-        uint8_t ch = (uint8_t)(huart1.Instance->DR & 0xFFu);   /* SR 다음 DR 읽기: RXNE, ORE 함께 지움 */
-        if (sr & USART_SR_ORE)  s_uart_ore++;
-        if (sr & USART_SR_RXNE) {
-            uint8_t before = dtc_get(DTC_POS_RANGE)->status;
-            fault_command((char)ch, now);
-            if (ch == 'y') {                                     /* 실험 ③: 사이클 경계의 상태 */
-                char s[64];
-                int k = snprintf(s, sizeof s, "evt cycle t=%lu st=%02X->%02X\r\n",
-                                 (unsigned long)now, before, dtc_get(DTC_POS_RANGE)->status);
-                uart_print(s, k);
-            }
-        }
-    }
-}
-
-/* DTC가 새로 등록되면 한 줄 출력 (실험 ①) */
-static void print_new_regs(uint8_t mask, uint32_t now)
-{
-    char s[96];
-    for (int i = 0; i < DTC_COUNT; i++) {
-        if ((mask & (1u << i)) == 0u) continue;
-        const fault_info_t *f = fault_info((dtc_id_t)i);
-        int k = snprintf(s, sizeof s, "evt reg dtc=%06lX t=%lu lat=%lu regs=%lu\r\n",
-                         (unsigned long)dtc_get((uint8_t)i)->code, (unsigned long)now,
-                         (unsigned long)f->latency_ms, (unsigned long)f->regs);
-        uart_print(s, k);
-    }
-}
-
-/* FDC가 바뀔 때만 한 줄 출력 (실험 ④) */
-static void print_fdc(uint32_t now)
-{
-    static int8_t last[DTC_COUNT];
-    static int    printed;
-    int changed = !printed;
-    for (int i = 0; i < DTC_COUNT; i++)
-        if (dtc_fdc((dtc_id_t)i) != last[i]) changed = 1;
-    if (!changed) return;
-    for (int i = 0; i < DTC_COUNT; i++) last[i] = dtc_fdc((dtc_id_t)i);
-    printed = 1;
-    char s[64];
-    int k = snprintf(s, sizeof s, "fdc t=%lu %d %d %d\r\n", (unsigned long)now, last[0], last[1], last[2]);
-    uart_print(s, k);
-}
-
-/* diag.c가 0x11 응답 송신을 마친 뒤(또는 시간 초과 때) 부른다 (D-65) */
-void diag_reset_hook(uint8_t type, uint8_t tx_done, uint32_t waited_ms)
-{
-    char s[80];
-    int k = snprintf(s, sizeof s, "evt reset type=%02X tx_done=%u waited=%lu t=%lu\r\n",
-                     type, tx_done, (unsigned long)waited_ms, (unsigned long)HAL_GetTick());
-    uart_print(s, k);
-    while ((huart1.Instance->SR & USART_SR_TC) == 0u) { }   /* 마지막 글자까지 다 나간 뒤 */
-    NVIC_SystemReset();
 }
 #endif
 /* USER CODE END 0 */
@@ -226,7 +159,11 @@ int main(void)
 #endif
   HAL_UART_Transmit(&huart1, (uint8_t *)boot, (uint16_t)len, 100);
 
-    {
+#if APP_MODE == APP_MODE_DIAG
+  uint32_t boot_csr = RCC->CSR;   /* 리셋 원인 DTC용: 플래그를 지우기 전에 읽음 (D-84) */
+#endif
+
+  {
     uint32_t csr = RCC->CSR;                 /* 리셋 원인 플래그 */
     __HAL_RCC_CLEAR_RESET_FLAGS();           /* 지우지 않으면 다음 리셋 때 쌓여 보임 */
     char r[96];
@@ -240,10 +177,54 @@ int main(void)
     HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
   }
 
+  /* 이전 부팅의 감시 기록 출력 후 지움 (D-81) */
+  wdg_rec_init();
+  {
+    volatile wdg_rec_t *w = wdg_rec();
+    if (w->magic == WDG_REC_MAGIC) {
+      char r[128];
+      int k = snprintf(r, sizeof r, "wdg rec miss=%lX hang=%lu detect=%lu lastref=%lu ewi=%lu\r\n",
+                       (unsigned long)w->miss, (unsigned long)w->t_hang, (unsigned long)w->t_detect,
+                       (unsigned long)w->t_last_ref, (unsigned long)w->t_ewi);
+      HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+      if (w->fault != WDG_FAULT_NONE) {
+        k = snprintf(r, sizeof r, "fault rec cause=%s task=%s t=%lu\r\n",
+                     (w->fault == WDG_FAULT_STKOVF) ? "STKOVF" :
+                     (w->fault == WDG_FAULT_HARD)   ? "HARD"   : "?",
+                     (w->fault == WDG_FAULT_STKOVF) ? (const char *)w->task : "-",
+                     (unsigned long)w->t_fault);
+        HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+      }
+    }
+    w->magic = 0u; w->miss = 0u; w->t_hang = 0u;
+    w->t_detect = 0u; w->t_last_ref = 0u; w->t_ewi = 0u;
+    w->fault = 0u; w->t_fault = 0u; w->task[0] = '\0';
+  }
+
+  /* 시작 시 자가 점검: RAM(FreeRTOS 힙 영역), Flash CRC (D-88~D-90) */
+  {
+    selftest_result_t t;
+    char r[128];
+    int k;
+
+    selftest_run(&t);
+    k = snprintf(r, sizeof r, "selftest ram=%s t=%luus flash crc=%08lX len=%lu t=%luus\r\n",
+                 t.ram_pass ? "PASS" : "FAIL", (unsigned long)t.ram_us,
+                 (unsigned long)t.flash_crc, (unsigned long)t.flash_len, (unsigned long)t.flash_us);
+    HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+    if (!t.ram_pass) {
+      k = snprintf(r, sizeof r, "selftest ram FAIL addr=%08lX exp=%08lX got=%08lX -> halt\r\n",
+                   (unsigned long)t.ram_bad_addr, (unsigned long)t.ram_exp, (unsigned long)t.ram_got);
+      HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+      for (;;) { }   /* 안전 상태: 애플리케이션(태스크, CAN 응답)을 시작하지 않음 */
+    }
+    did_set_selftest(t.ram_pass, t.ram_us, t.flash_crc, t.flash_len, t.flash_us);
+  }
+
   HAL_StatusTypeDef st = can_drv_init(&hcan1);
 #if APP_MODE == APP_MODE_DIAG
   diag_init();
-  fault_init(HAL_GetTick());
+  dtc_report_final(DTC_WDG_RESET, (boot_csr & RCC_CSR_WWDGRSTF) != 0u);   /* REQ-DIAG-019 */
 #endif
 
   char msg[80];
@@ -257,6 +238,15 @@ int main(void)
   DWT->CTRL  |= DWT_CTRL_CYCCNTENA_Msk;             /* 사이클 카운터 시작 */
   /* USER CODE END 2 */
 
+  /* Init scheduler */
+  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  MX_FREERTOS_Init();
+
+  /* Start scheduler */
+  osKernelStart();
+
+  /* We should never get here as control is now taken by the scheduler */
+
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
@@ -265,47 +255,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 #if APP_MODE == APP_MODE_DIAG
-    uint32_t now = HAL_GetTick();
-    can_frame_t f;
-    while (can_drv_pop(0, &f)) diag_on_frame(&f, now);   /* 0x7E0 물리 */
-    while (can_drv_pop(1, &f)) diag_on_frame(&f, now);   /* 0x7DF 기능 */
-    diag_poll(now);
-    uart_poll_command(now);
-    uint8_t new_regs;
-    if (fault_poll(now, &new_regs)) {
-        if (new_regs)        print_new_regs(new_regs, now);
-        if (fault_fdc_log()) print_fdc(now);
-    }
-
-    static uint32_t last_hb;
-    if (now - last_hb >= 1000u) {
-        last_hb = now;
-        const diag_stats_t *ds = diag_stats();
-        char s[128];
-        int k = snprintf(s, sizeof s,
-            "diag phys=%lu func=%lu sent=%lu busy=%lu err=%lu fbad=%lu drop0=%lu drop1=%lu\r\n",
-            (unsigned long)ds->req_phys, (unsigned long)ds->req_func,
-            (unsigned long)ds->rsp_sent, (unsigned long)ds->rsp_busy,
-            (unsigned long)ds->rsp_err,  (unsigned long)ds->func_bad,
-            (unsigned long)can_drv_dropped(0), (unsigned long)can_drv_dropped(1));
-    #if DIAG_HEARTBEAT
-        HAL_UART_Transmit(&huart1, (uint8_t *)s, (uint16_t)k, 100);
-    #endif
-
-        const dtc_entry_t *d0 = dtc_get(0), *d1 = dtc_get(1), *d2 = dtc_get(2);
-        k = snprintf(s, sizeof s,
-            "dtc st=%02X/%02X/%02X fdc=%d/%d/%d regs=%lu/%lu/%lu gapmax=%lu ore=%lu\r\n",
-            d0->status, d1->status, d2->status,
-            dtc_fdc(DTC_POS_RANGE), dtc_fdc(DTC_MOTOR_OVERCURRENT), dtc_fdc(DTC_BCM_LOST),
-            (unsigned long)fault_info(DTC_POS_RANGE)->regs,
-            (unsigned long)fault_info(DTC_MOTOR_OVERCURRENT)->regs,
-            (unsigned long)fault_info(DTC_BCM_LOST)->regs,
-            (unsigned long)fault_max_gap_ms(), (unsigned long)s_uart_ore);
-    #if DIAG_HEARTBEAT
-        HAL_UART_Transmit(&huart1, (uint8_t *)s, (uint16_t)k, 100);
-    #endif
-        HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
-    }
+    /* 진단 모드의 처리는 FreeRTOS 태스크로 옮김 (Core/Src/app/tasks.c, D-78). osKernelStart() 이후 여기는 실행되지 않음 */
 #else
 #if USE_RING
     can_frame_t f;
@@ -394,6 +344,28 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM6 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM6)
+  {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.
