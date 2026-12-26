@@ -51,7 +51,7 @@
 osThreadId_t superTaskHandle;
 const osThreadAttr_t superTask_attributes = {
   .name = "superTask",
-  .stack_size = 512 * 4,
+  .stack_size = 256 * 4,
   .priority = (osPriority_t) osPriorityHigh,
 };
 /* Definitions for diagTask */

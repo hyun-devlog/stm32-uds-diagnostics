@@ -33,6 +33,7 @@
 #include "app/did.h"
 #include "app/dtc.h"
 #include "app/fault.h"
+#include "app/wdg.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -157,7 +158,7 @@ int main(void)
 #endif
   HAL_UART_Transmit(&huart1, (uint8_t *)boot, (uint16_t)len, 100);
 
-    {
+  {
     uint32_t csr = RCC->CSR;                 /* 리셋 원인 플래그 */
     __HAL_RCC_CLEAR_RESET_FLAGS();           /* 지우지 않으면 다음 리셋 때 쌓여 보임 */
     char r[96];
@@ -169,6 +170,21 @@ int main(void)
                      (csr & RCC_CSR_IWDGRSTF) ? " IWDG" : "",
                      (csr & RCC_CSR_WWDGRSTF) ? " WWDG" : "");
     HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+  }
+
+  /* 이전 부팅의 감시 기록 출력 후 지움 (D-81) */
+  wdg_rec_init();
+  {
+    volatile wdg_rec_t *w = wdg_rec();
+    if (w->magic == WDG_REC_MAGIC) {
+      char r[128];
+      int k = snprintf(r, sizeof r, "wdg rec miss=%lX hang=%lu detect=%lu lastref=%lu ewi=%lu\r\n",
+                       (unsigned long)w->miss, (unsigned long)w->t_hang, (unsigned long)w->t_detect,
+                       (unsigned long)w->t_last_ref, (unsigned long)w->t_ewi);
+      HAL_UART_Transmit(&huart1, (uint8_t *)r, (uint16_t)k, 100);
+    }
+    w->magic = 0u; w->miss = 0u; w->t_hang = 0u;
+    w->t_detect = 0u; w->t_last_ref = 0u; w->t_ewi = 0u;
   }
 
   HAL_StatusTypeDef st = can_drv_init(&hcan1);

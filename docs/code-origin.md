@@ -872,3 +872,35 @@
 - UART 명령을 짧은 간격으로 연속 입력할 때의 수신 오버런 발생 여부(logTask의 10 ms 폴링 방식에 따른 한계).
 - 다중 프레임 응답의 시간 분포.
 - superTask의 스택 크기가 설계값(256 word)과 달리 512 word로 생성되었다. → WWDG 적용 단계에서 수정한다.
+
+## Day 8: 생존 감시와 WWDG (`firmware.ioc`, `wdg.c/h`, `tasks.c` SuperTask, `main.c` 부팅 기록, D-80~D-82)
+
+### 기준 자료
+- [RM0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf): WWDG 동작 원리(카운터, 갱신 허용 구간, EWI, 타임아웃 계산식), 백업 SRAM 및 백업 도메인 쓰기 접근 허용(PWR_CR.DBP)
+- [UM1725](https://www.st.com/resource/en/user_manual/um1725-description-of-stm32f4-hal-and-lowlayer-drivers-stmicroelectronics.pdf): `HAL_WWDG_Init`, `HAL_WWDG_Refresh`, `HAL_WWDG_EarlyWakeupCallback`, `HAL_PWR_EnableBkUpAccess`
+- AUTOSAR WdgM의 Alive Supervision 개념 (세부 사양 대조 필요)
+
+### 같은 점
+- CubeMX에서 생성한 `MX_WWDG_Init()`과 HAL WWDG API를 별도의 수정 없이 사용한다.
+- 단일 감독 태스크가 WWDG 갱신을 전담하고, 개별 태스크는 생존 보고만 수행하는 구조는 일반적인 생존 감시 방식과 동일하다.
+
+### 바꾼 점과 이유
+- **WWDG 초기화를 superTask 시작으로 이동 (D-80):** 부팅 로그 출력 및 시스템 초기화 시간이 WWDG 타임아웃(약 49.9 ms)을 초과하면 최초 갱신 전에 리셋이 발생하여 반복적인 리셋으로 이어질 수 있다. 이를 방지하기 위해 CubeMX의 자동 초기화 함수 호출을 비활성화하고, superTask 시작 시 `MX_WWDG_Init()`을 직접 호출하도록 변경하였다.
+- **창 0x6F, 분주 8 (D-80):** 20 ms의 갱신 주기가 갱신 허용 구간(약 12.5~49.9 ms)의 전반부에 위치하도록 설정하였다. 가장 높은 태스크 우선순위를 갖는 superTask의 주기적 실행 특성을 고려하여, 조기 갱신보다 실행 지연에 대한 시간적 여유를 더 크게 확보하기 위함이다.
+- **태스크별 판정 기준 (D-82):** diagTask와 faultTask는 20 ms 이내에 1회 이상 생존 보고를 수행해야 하며, logTask는 블로킹 UART 출력에 따른 실행 지연을 고려하여 100 ms 이내에 1회 이상 보고하도록 설정하였다. 생존 보고 누락을 감지하면 고장 상태를 유지하고 WWDG 갱신을 중단한다.
+- **리셋 기록을 백업 SRAM에 저장 (D-81):** CubeMX의 코드 재생성 과정에서 링커 스크립트가 갱신되어 수동으로 정의한 `.noinit` 영역이 유실될 수 있으므로, 리셋 이후에도 감시 기록을 유지하기 위해 백업 SRAM을 사용한다.
+- **시험 명령 `H`, `J` (D-82):** CPU를 지속적으로 점유하는 무한 루프 고장과 태스크가 실행되지 않는 영구 대기 고장을 재현하도록 구현하였다. `WDG_TEST_KEYS`를 통해 시험 명령을 빌드에서 제외할 수 있다.
+- **하트비트에 갱신 횟수와 간격 최솟값·최댓값 추가 (D-82):** 실제 WWDG 갱신 간격을 측정하고, 갱신 허용 구간의 상한 및 하한에 대한 시간적 여유를 확인하기 위함이다.
+
+### 직접 확인한 것
+- 생성 코드: WWDG 분주 8, 창 값 111(`0x6F`), 초기 카운터 값 127(`0x7F`), EWI 활성화, 인터럽트 우선순위 4, `main.c`에서 `MX_WWDG_Init()` 자동 호출 제거, superTask 스택 크기 256 word.
+- 메모리 사용량: Flash 44,936 B, RAM 26,516 B. FreeRTOS 힙의 최소 잔여 공간은 6,344 B이며, superTask의 최소 잔여 스택 크기는 210/256 word이다.
+- 실험 ④: `H`와 `J` 명령에 대해 각각 4회씩 총 8회 시험을 수행하였으며, 모든 시험에서 WWDG 리셋이 발생하였다. 보고 누락 감지 시간은 29 ms 또는 39 ms, 리셋 시간은 57.8~68.8 ms(추정값), 마지막 WWDG 갱신부터 조기 경고 인터럽트 발생까지의 시간은 48~49 ms이다.
+- 정상 동작 관측 구간에서 오검출에 의한 리셋은 발생하지 않았으며, WWDG 갱신 간격은 20 ms로 유지되었다. 소프트웨어 리셋 시나리오 3건 모두 리셋 원인이 `SFT`로 기록되었으며, 조기 경고 인터럽트 발생 기록은 확인되지 않았다.
+
+### 아직 확인하지 않은 것
+- 임의의 고장 발생 시점에 따른 감지 시간 범위 전체 및 최솟값·최댓값. → 고장 주입 지연 시간을 무작위로 설정하는 시험 명령을 추가한다.
+- logTask 단독 정지 및 superTask 자체의 정지에 대한 WWDG 동작.
+- 갱신 허용 구간 이전의 조기 갱신에 따른 WWDG 리셋 동작.
+- 주 전원 차단 이후 백업 SRAM의 데이터 유지 여부(VBAT 공급 및 백업 레귤레이터 설정에 따라 달라짐).
+- 리셋 원인 DTC 기록 및 진단기를 통한 조회(H3b).

@@ -13,12 +13,17 @@
 #include "app/dtc.h"
 #include "app/fault.h"
 #include "app/log_evt.h"
+#include "wwdg.h"
+#include "app/wdg.h"
 
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
 #define CF_WAIT_MS     2u  /* 송신 메일박스가 빌 때까지 기다릴 최대 시간 */
 #define MTX_WAIT_MS    5u  /* dtcMutex 최대 대기 */
 #define LOG_PERIOD_MS  10u /* logTask 루프 주기 (큐 대기 제한 시간) */
+#define SUP_PERIOD_MS  20u  /* superTask 감시·WWDG 갱신 주기 */
+#define LOG_ALIVE_MS   100u /* logTask 보고 허용 간격 (하트비트 3줄 송신 중 약 30 ms 멈춤) */
+#define WDG_TEST_KEYS  1    /* 1: 'H'(diagTask 무한 루프), 'J'(diagTask 영구 대기) 시험 명령 사용 */
 
 _Static_assert(DTC_COUNT == 3, "LOG_EVT_FDC는 DTC 3개를 v1 하나에 담는다");
 
@@ -34,6 +39,11 @@ static volatile uint32_t s_cmd_drop;    /* cmdQueue가 가득 차 버린 글자 
 static volatile uint32_t s_log_qmax;    /* logQueue 최대 대기 개수 */
 static volatile uint32_t s_mtx_fail;    /* dtcMutex를 MTX_WAIT_MS 안에 못 얻은 횟수 */
 static volatile uint32_t s_fault_retry; /* HAL 틱 위상 보정으로 판정을 1 ms 미룬 횟수 */
+/* 생존 보고: 각 태스크가 증가시키고 superTask가 읽는다 (32비트 단일 읽기·쓰기) */
+static volatile uint32_t s_alive_diag, s_alive_fault, s_alive_log;
+static volatile uint8_t  s_hang_req;                  /* 시험용: 1=무한 루프, 2=영구 대기 */
+static volatile uint32_t s_wdg_ref;                   /* WWDG 갱신 횟수 */
+static volatile uint32_t s_ref_min = 0xFFFFFFFFu, s_ref_max;   /* 갱신 간격 ms */
 
 /* ---------- 공통 ---------- */
 
@@ -108,9 +118,17 @@ void DiagTask(void *argument)
 {
     (void)argument;
     for (;;) {
-        /* 수신 알림 또는 1 ms: FC 뒤 CF 송신, N_Bs/N_Cr, S3, 리셋 대기는 시간만 지나도 처리해야 함 */
         (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1));
+#if WDG_TEST_KEYS
+        if (s_hang_req != 0u) {                 /* 시험: diagTask를 일부러 멈춤 (D-82) */
+            wdg_rec()->t_hang = HAL_GetTick();
+            if (s_hang_req == 1u)
+                for (;;) { }                    /* CPU 점유: 아래 우선순위 태스크도 함께 멈춤 */
+            vTaskSuspend(NULL);                 /* 영구 대기: 다른 태스크는 계속 실행 */
+        }
+#endif
         diag_step();
+        s_alive_diag++;
     }
 }
 
@@ -149,6 +167,12 @@ static int fault_step(void)
 
     /* UART 명령은 판정과 같은 태스크에서 적용: 사이클 전환이 판정 도중에 끼어들지 않음 */
     while (osMessageQueueGet(cmdQueueHandle, &ch, NULL, 0u) == osOK) {
+    #if WDG_TEST_KEYS
+        if (ch == 'H' || ch == 'J') {           /* 시험 명령은 fault_command로 넘기지 않음 */
+            s_hang_req = (ch == 'H') ? 1u : 2u;
+            continue;
+        }
+    #endif
         uint8_t before = dtc_get(DTC_POS_RANGE)->status;
         fault_command((char)ch, now);
         if (ch == 'y')
@@ -188,6 +212,7 @@ void FaultTask(void *argument)
             wake += 1u;
             s_fault_retry++;
         }
+        s_alive_fault++;
     }
 }
 
@@ -277,7 +302,7 @@ static void heartbeat(void)
 
     k = snprintf(s, sizeof s,
         "rtos logdrop=%lu cmddrop=%lu qmax=%lu mtxfail=%lu fretry=%lu heap=%lu"
-        " stk=%lu/%lu/%lu/%lu tick=%lu/%lu\r\n",
+        " stk=%lu/%lu/%lu/%lu tick=%lu/%lu wdg=%lu ref=%lu-%lu\r\n",
         (unsigned long)s_log_drop, (unsigned long)s_cmd_drop, (unsigned long)s_log_qmax,
         (unsigned long)s_mtx_fail, (unsigned long)s_fault_retry,
         (unsigned long)xPortGetMinimumEverFreeHeapSize(),
@@ -285,7 +310,8 @@ static void heartbeat(void)
         (unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)faultTaskHandle),
         (unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)logTaskHandle),
         (unsigned long)uxTaskGetStackHighWaterMark((TaskHandle_t)superTaskHandle),
-        (unsigned long)HAL_GetTick(), (unsigned long)xTaskGetTickCount());
+        (unsigned long)HAL_GetTick(), (unsigned long)xTaskGetTickCount(),
+        (unsigned long)s_wdg_ref, (unsigned long)s_ref_min, (unsigned long)s_ref_max);
     uart_out(s, k, (int)sizeof s);
 }
 
@@ -307,6 +333,7 @@ void LogTask(void *argument)
 #endif
             HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
         }
+        s_alive_log++;
     }
 }
 
@@ -314,9 +341,52 @@ void LogTask(void *argument)
 
 void SuperTask(void *argument)
 {
+    TickType_t wake;
+    uint32_t   prev_d = 0u, prev_f = 0u, prev_l = 0u, miss = 0u;
+    uint32_t   t_ref, t_log;
+
     (void)argument;
-    for (;;)
-        osDelay(1000u);   /* WWDG 단계에서 20 ms 주기 생존 감시로 바꾼다 */
+    __HAL_DBGMCU_FREEZE_WWDG();             /* 디버거 정지 중에는 WWDG도 정지 */
+    MX_WWDG_Init();                         /* 감독자가 준비된 뒤 WWDG 시작 (D-80) */
+    t_ref = t_log = HAL_GetTick();
+    wake  = xTaskGetTickCount();
+
+    for (;;) {
+        uint32_t now, d, f, l;
+
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(SUP_PERIOD_MS));
+        now = HAL_GetTick();
+        d = s_alive_diag;
+        f = s_alive_fault;
+        l = s_alive_log;
+        if (l != prev_l)
+            t_log = now;
+
+        if (miss == 0u) {
+            if (d == prev_d)                miss |= WDG_MISS_DIAG;    /* 1 ms마다 깨어나므로 20 ms면 여러 번 */
+            if (f == prev_f)                miss |= WDG_MISS_FAULT;   /* 10 ms 주기: 20 ms에 1~3번 */
+            if (now - t_log > LOG_ALIVE_MS) miss |= WDG_MISS_LOG;     /* 송신 중 멈춤을 고려해 100 ms */
+
+            if (miss == 0u) {
+                uint32_t gap = now - t_ref;
+                (void)HAL_WWDG_Refresh(&hwwdg);
+                if (gap < s_ref_min) s_ref_min = gap;
+                if (gap > s_ref_max) s_ref_max = gap;
+                s_wdg_ref++;
+                t_ref = now;
+            } else {
+                volatile wdg_rec_t *w = wdg_rec();     /* 발견 기록: 재부팅 후 출력 */
+                w->miss       = miss;
+                w->t_detect   = now;
+                w->t_last_ref = t_ref;
+                w->magic      = WDG_REC_MAGIC;
+                /* 이후로는 갱신하지 않는다: 마지막 갱신 후 약 49.9 ms에 WWDG 리셋 */
+            }
+        }
+        prev_d = d;
+        prev_f = f;
+        prev_l = l;
+    }
 }
 
 /* ---------- 0x11 응답 후 리셋 직전 (diag.c가 호출, main.c에서 옮김) ---------- */
@@ -345,4 +415,14 @@ void diag_reset_hook(uint8_t type, uint8_t tx_done, uint32_t waited_ms)
         k = (int)sizeof s - 1;
     uart_direct(s, k);
     NVIC_SystemReset();
+}
+
+/* WWDG 조기 경고 (카운터 0x40, 리셋 약 0.78 ms 전). FreeRTOS 함수 호출 금지 (우선순위 4) */
+void HAL_WWDG_EarlyWakeupCallback(WWDG_HandleTypeDef *hwwdg)
+{
+    volatile wdg_rec_t *w = wdg_rec();
+
+    (void)hwwdg;
+    w->t_ewi = HAL_GetTick();
+    w->magic = WDG_REC_MAGIC;     /* superTask 자신이 멈춘 경우에도 흔적을 남김 */
 }
