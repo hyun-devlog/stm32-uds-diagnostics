@@ -20,6 +20,7 @@
 #include "main.h"
 #include "cmsis_os.h"
 #include "can.h"
+#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -35,6 +36,7 @@
 #include "app/fault.h"
 #include "app/wdg.h"
 #include "app/selftest.h"
+#include "app/motor.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -144,6 +146,8 @@ int main(void)
   MX_GPIO_Init();
   MX_USART1_UART_Init();
   MX_CAN1_Init();
+  MX_TIM1_Init();
+  MX_TIM5_Init();
   /* USER CODE BEGIN 2 */
   char boot[128];
 #if APP_MODE == APP_MODE_DIAG
@@ -225,6 +229,7 @@ int main(void)
 #if APP_MODE == APP_MODE_DIAG
   diag_init();
   dtc_report_final(DTC_WDG_RESET, (boot_csr & RCC_CSR_WWDGRSTF) != 0u);   /* REQ-DIAG-019 */
+  int mot_err = motor_init();
 #endif
 
   char msg[80];
@@ -232,6 +237,11 @@ int main(void)
                    st, HAL_CAN_GetState(&hcan1),
                    (unsigned long)HAL_CAN_GetError(&hcan1));
   HAL_UART_Transmit(&huart1, (uint8_t *)msg, (uint16_t)n, 100);
+#if APP_MODE == APP_MODE_DIAG
+  n = snprintf(msg, sizeof msg, "motor init=%d arr=%lu\r\n",
+               mot_err, (unsigned long)__HAL_TIM_GET_AUTORELOAD(&htim1));
+  HAL_UART_Transmit(&huart1, (uint8_t *)msg, (uint16_t)n, 100);
+#endif
 
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;   /* 추적 기능 켜기 */
   DWT->CYCCNT = 0;

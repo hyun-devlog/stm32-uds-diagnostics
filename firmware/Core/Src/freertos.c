@@ -75,6 +75,13 @@ const osThreadAttr_t logTask_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityLow,
 };
+/* Definitions for motorTask */
+osThreadId_t motorTaskHandle;
+const osThreadAttr_t motorTask_attributes = {
+  .name = "motorTask",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityAboveNormal1,
+};
 /* Definitions for logQueue */
 osMessageQueueId_t logQueueHandle;
 const osMessageQueueAttr_t logQueue_attributes = {
@@ -100,6 +107,7 @@ void SuperTask(void *argument);
 void DiagTask(void *argument);
 void FaultTask(void *argument);
 void LogTask(void *argument);
+void MotorTask(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -164,6 +172,9 @@ void MX_FREERTOS_Init(void) {
 
   /* creation of logTask */
   logTaskHandle = osThreadNew(LogTask, NULL, &logTask_attributes);
+
+  /* creation of motorTask */
+  motorTaskHandle = osThreadNew(MotorTask, NULL, &motorTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -245,6 +256,24 @@ __weak void LogTask(void *argument)
     osDelay(1);
   }
   /* USER CODE END LogTask */
+}
+
+/* USER CODE BEGIN Header_MotorTask */
+/**
+* @brief Function implementing the motorTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_MotorTask */
+__weak void MotorTask(void *argument)
+{
+  /* USER CODE BEGIN MotorTask */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END MotorTask */
 }
 
 /* Private application code --------------------------------------------------*/

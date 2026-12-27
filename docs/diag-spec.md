@@ -135,7 +135,7 @@
 ## 8. 요구사항 추적표 (Day 7 초안 → Day 20 완성)
 
 - 단위시험은 PC 호스트 환경에서 수행하는 시험(`tests/`)을 의미하며, 통합시험은 실제 CAN 버스 환경에서 수행하는 보드 시험을 의미한다. 자동 통합시험은 Tester v0.3의 시나리오 이름으로, 수동 통합시험은 해당 보드 실험의 로그 파일 이름으로 표기한다.
-- 검증 결과는 Day 7을 기준으로 작성한다. 대응 검증 시험이 연결되지 않았거나 요구사항의 일부 조건에 대한 검증이 수행되지 않은 경우 **미검증**으로 표시한다.
+- 검증 결과는 각 요구사항의 검증이 수행된 일차를 기준으로 작성한다(Day 7 초안, Day 8~9 추가). 대응하는 검증 시험이 연결되지 않았거나 요구사항의 일부 조건에 대한 검증이 완료되지 않은 경우 **미검증**으로 표시한다.
 
 | 요구사항 ID | 관련 설계 결정 | 구현 위치 | 단위시험 ID | 통합시험 ID | 검증 결과 |
 |---|---|---|---|---|---|
@@ -158,7 +158,12 @@
 | `REQ-DIAG-018` ECUReset | D6 | `uds.c` `svc_ecu_reset`, `diag.c`, `main.c` `diag_reset_hook`, `can_drv.c` | `test_ecu_reset`, `test_ecu_reset_suppressed`, `test_ecu_reset_errors`, `test_ecu_reset_functional` | 자동: `ecu_reset`, `ecu_reset_soft`, `ecu_reset_length`, `ecu_reset_suppressed`, `func_reset`, `session_after_reset`. 수동: `day6_ecu-reset*.txt` | 단위시험 통과, 보드 시험 31/31 PASS, ECU 리셋 93/93회 `tx_done=1` 확인. 100 ms 송신 완료 대기 타임아웃 경로(`tx_done=0`) **미검증** |
 | `REQ-DIAG-019` 리셋 원인 DTC | D6 | `dtc.c`의 `dtc_report_final()`, `main.c`(부팅 시 리셋 원인 기록), `fault.c`(주기 고장 판정 대상에서 제외) | `test_report_final`, `test_init_status` | 수동: Day 8 실험 ⑤ (WWDG 리셋 이후 `0x2F` 3/3, 정상 부팅 이후 `0x00` 3/3, DTC 삭제 이후 `0x50` 2/2) | 단위시험 통과(`test_dtc` 50/50), 보드 수동 시험 완료. 현재 WWDG 리셋 재현은 UART 시험 명령을 통한 고장 주입 방식으로 수행하므로 **자동 시험 미구현** |
 | `REQ-DIAG-020` 자원 여유량 DID | — | `did.c`, `tasks.c`의 `update_resource_did()` | `test_rdbi_resources` | 수동: Day 8 실험 ③ (하트비트 출력값과 일치 3/3, 기본 세션 NRC `0x31` 반환 확인) | 단위시험 통과, 보드 수동 시험 완료 |
-| `REQ-DIAG-021` | `selftest.c`, `did.c` (`did_set_selftest()`) | `test_uds` (`test_rdbi_selftest`) | `day8_selfcheck_pi.txt` (실험 ⑦-0, ⑦-1) |
+| `REQ-DIAG-021` 자가 점검 결과 DID | D19 | `selftest.c`, `did.c`의 `did_set_selftest()`, `main.c`(부팅 시 자가 점검) | `test_rdbi_selftest` | 수동: Day 8 실험 ⑦ (`day8_selfcheck_pi.txt` ⑦-0 기본 세션 NRC `0x31`, ⑦-1 확장 세션 응답이 부팅 기록과 일치), `day8_selfcheck_board.txt`(보드·PC CRC 7/7 일치) | 단위시험 통과, 보드 수동 시험 완료. RAM 시험 FAIL 경로 및 Flash 손상 검출은 **보드 미검증**(고장 주입 Day 15) |
+| `REQ-WIN-001` 위치 제어 정착 | D18, D5 | `win.c`의 `win_step()`, `pid.c`, `tasks.c`의 `MotorTask()` | `test_pid_p`, `test_win_modes`, `test_deadband` | 수동: Day 9 실험 ③ 재측정 (`day9_track2.txt`, 0/25/50/75/100% 스텝 8회) | 단위시험 통과, 보드 시험 8/8 정착(오차 0~4‰, D-101 이후). D-100에서는 전체 스텝 중 1회 미정착(+13‰) |
+| `REQ-WIN-002` 끝 위치 제한 | D18 | `win.c`의 `win_step()`(목표 범위 제한, 끝 위치 초과 방향 출력 차단, 끝 근처 감속) | `test_win_limits`, `test_end_cap` | 수동: Day 9 실험 ④ (`day9_track.txt`, `day9_track2.txt`, 0↔100% 스텝) | 단위시험 통과. **보드 시험 미달**: 관성으로 최대 18‰ 초과. 속도 기반 제어 적용 후 Day 13 재검증 |
+| `REQ-WIN-003` 출력 듀티 상한 | D18 | `motor.h`의 `motor_clamp()`, `motor_duty_to_ccr()` | `test_clamp`, `test_slow_decay` | 수동: Day 9 실험 ①·② (`day9_motor_open.txt`, `day9_step.txt`, 최대 출력 800‰) | 단위시험 통과, 보드 시험에서 출력 상한 초과 없음 |
+| `REQ-SAFE-001` 리셋 후 출력 0 | D19 | `motor.c`의 `motor_init()`, `win.c`(`WIN_OFF` → 0), `tasks.c`(motorTask 생존 감시, `WDG_MISS_MOTOR`) | `test_zero`, `test_win_modes` | 수동: Day 9 실험 ⑤ (`day9_wdg_motor.txt`, 구동 중 WWDG 리셋 3회) | 단위시험 통과, 보드 시험 3/3 재구동 없음. 리셋 중 관성 회전(약 1바퀴)은 별도 한계로 기록. `motorTask` 단독 정지에 따른 리셋은 **보드 미검증** |
+
 
 ### 추적표를 통해 확인한 요구사항 및 검증 공백 (Day 7)
 
@@ -170,3 +175,17 @@
 | 부분 검증 | `REQ-DIAG-006`(복수 오류 조건), `REQ-DIAG-008`(NRC `0x14`), `REQ-DIAG-017`(오류 NRC), `REQ-DIAG-018`(`tx_done=0` 경로) | Day 20 이전까지 대응 시험 시나리오를 추가하거나 미검증 사유 및 검증 제약 사항을 기록 |
 | 검증 근거 연결 미확인 | `REQ-DIAG-015`의 자동 시험에서 사용하는 0x19 하위 기능 및 `REQ-DIAG-016`의 수동 보드 시험 로그 연결 여부 미확인 | Tester 시나리오의 요청·응답 데이터와 기존 보드 실험 로그를 대조하여 요구사항별 검증 근거를 명확히 연결 |
 | 자동 시험 미구현 | `REQ-DIAG-012`·`016`은 수동 보드 시험으로만 검증하였으며, `015`는 DTC 조회 결과가 0건인 조건만 자동 검증 | USART 기반 고장 주입 기능을 Tester와 연계하여(D9), 고장 주입부터 DTC 등록 및 `19 01`/`19 02`를 통한 개수·목록 조회까지의 검증 과정 자동화 |
+
+## 9. 파워 윈도우 기능 요구사항 (Day 9~)
+
+| 요구사항 ID | 요구사항 | 정의 근거 | 검증 결과 | 일정 |
+|---|---|---|---|---|
+| `REQ-WIN-001` | ECU는 열림 0~100%의 목표 위치를 수신하면 창문을 해당 위치로 이동시키고, 정착 오차는 전체 이동 범위의 ±1% 이내여야 한다. | D18 | 달성: D-101 이후 8/8, 오차 0~4‰ (Day 9 실험 ③) | Day 9 |
+| `REQ-WIN-002` | 창문 위치는 0%와 100%(소프트웨어 한계값)를 초과하지 않아야 하며, 한계에 도달하면 모터 출력을 0으로 설정해야 한다. | D18 | **미달**: 전체 스텝에서 최대 18‰ 초과 (Day 9 실험 ④). 속도 기반 제어 적용 후 Day 13 재검증 | Day 9 → 13 |
+| `REQ-WIN-003` | 모터 출력 듀티는 80%를 초과하지 않아야 한다. | 모터 정격 7.4 V, 완충 시 전원 전압 상승 | 달성: `test_motor` 상한 시험 통과, 실험 중 최대 800‰ | Day 9 |
+| `REQ-WIN-004` | 닫힘 방향 이동 중 끼임이 감지되면 모터를 정지한 후 열림 방향으로 역회전해야 한다. (데모 수준, 법규 시험 조건 미적용) | FMVSS 118 S5 개념 참고 | 미검증 | Day 13 |
+| `REQ-WIN-005` | ECU는 CAN 제어 명령으로 목표 위치를 수신할 수 있어야 한다. | D18 | 미검증 | Day 10 |
+| `REQ-SAFE-001` | ECU 리셋 이후 유효한 새 명령을 수신하기 전까지 모터 출력을 0으로 유지해야 한다. | Day 8 Safety Mechanism 표 | 달성: WWDG 리셋 3/3, 재부팅 후 재구동 없음 (Day 9 실험 ⑤). 리셋 중 관성 회전 약 1바퀴는 별도 한계로 기록 | Day 9 |
+
+- Vehicle HAL(`vhal_get/vhal_set`)은 속성 ID 기반의 학습용 인터페이스이며, Android VHAL이나 COVESA VSS 등 특정 규격을 구현한 것은 아니다.
+- 통신 두절 시 동작은 Day 10에 `REQ-SAFE-xxx` 요구사항으로 정의한다.
