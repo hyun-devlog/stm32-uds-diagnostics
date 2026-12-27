@@ -16,7 +16,22 @@
 #include "wwdg.h"
 #include "app/wdg.h"
 #include "app/did.h"
-
+#include "app/motor.h"
+#if MOTOR_TEST_KEYS
+/* 개방 루프 시험 명령 (Day 9 H1·H2). 처리했으면 1 */
+static int motor_test_key(uint8_t ch)
+{
+    switch (ch) {
+    case '1': motor_set(300);      return 1;
+    case '2': motor_set(500);      return 1;
+    case '3': motor_set(800);      return 1;
+    case '4': motor_set(-300);     return 1;
+    case 'x': motor_set(0);        return 1;
+    case 'c': motor_count_reset(); return 1;
+    default:  return 0;
+    }
+}
+#endif
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
 #define CF_WAIT_MS     2u  /* 송신 메일박스가 빌 때까지 기다릴 최대 시간 */
@@ -25,6 +40,7 @@
 #define SUP_PERIOD_MS  20u  /* superTask 감시·WWDG 갱신 주기 */
 #define LOG_ALIVE_MS   100u /* logTask 보고 허용 간격 (하트비트 3줄 송신 중 약 30 ms 멈춤) */
 #define WDG_TEST_KEYS  1    /* 1: 'H'(diagTask 무한 루프), 'J'(diagTask 영구 대기) 시험 명령 사용 */
+#define MOTOR_TEST_KEYS 1   /* 1: '1' 30%, '2' 50%, '3' 80%, '4' -50%, '+'/'-' 5%p, 'd' 구동 방식, 'x' 정지, 'c' 카운트 0 */
 
 _Static_assert(DTC_MON_COUNT == 3, "LOG_EVT_FDC는 판정 대상 DTC 3개를 v1 하나에 담는다");
 
@@ -157,6 +173,25 @@ static void post_fdc_if_changed(uint32_t now)
              ((uint32_t)(uint8_t)cur[2] << 16), 0u);
 }
 
+#if MOTOR_TEST_KEYS
+/* 개방 루프 시험 명령 (Day 9 H1·H2·H5·H6). 처리했으면 1 */
+static int motor_test_key(uint8_t ch)
+{
+    switch (ch) {
+    case '1': motor_set(300);                  return 1;
+    case '2': motor_set(500);                  return 1;
+    case '3': motor_set(800);                  return 1;
+    case '4': motor_set(-500);                 return 1;
+    case '+': motor_set(motor_duty() + 50);    return 1;   /* 상한은 motor_clamp가 처리 */
+    case '-': motor_set(motor_duty() - 50);    return 1;
+    case 'd': motor_set_decay(!motor_decay()); return 1;
+    case 'x': motor_set(0);                    return 1;
+    case 'c': motor_count_reset();             return 1;
+    default:  return 0;
+    }
+}
+#endif
+
 /* 명령 적용 + 판정 1회. 반환: 판정했으면 1, HAL 틱 기준 예정 시각 전이면 0 */
 static int fault_step(void)
 {
@@ -178,6 +213,10 @@ static int fault_step(void)
             s_stack_eat_req = 1u;               /* 뮤텍스를 놓은 뒤 FaultTask에서 실행 */
             continue;
         }
+    #endif
+    #if MOTOR_TEST_KEYS
+        if (motor_test_key(ch))
+            continue;
     #endif
         uint8_t before = dtc_get(DTC_POS_RANGE)->status;
         fault_command((char)ch, now);
@@ -363,6 +402,19 @@ static void heartbeat(void)
         (unsigned long)HAL_GetTick(), (unsigned long)xTaskGetTickCount(),
         (unsigned long)s_wdg_ref, (unsigned long)s_ref_min, (unsigned long)s_ref_max);
     uart_out(s, k, (int)sizeof s);
+    {
+        static int32_t  prev_cnt;
+        static uint32_t prev_t;
+        int32_t  cnt = motor_count();
+        uint32_t now = HAL_GetTick();
+
+        k = snprintf(s, sizeof s, "mot duty=%d dec=%c cnt=%ld d=%ld dt=%lu\r\n",
+                     motor_duty(), motor_decay() ? 'S' : 'F', (long)cnt,
+                     (long)(cnt - prev_cnt), (unsigned long)(now - prev_t));
+        prev_cnt = cnt;
+        prev_t   = now;
+        uart_out(s, k, (int)sizeof s);
+    }
 }
 
 void LogTask(void *argument)

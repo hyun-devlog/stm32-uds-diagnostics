@@ -56,6 +56,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/app/tasks.c
     Core/Src/app/wdg.c
     Core/Src/app/selftest.c
+    Core/Src/app/motor.c
 )
 
 # Add include paths
