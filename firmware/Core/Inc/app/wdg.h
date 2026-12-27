@@ -10,6 +10,7 @@
 #define WDG_MISS_DIAG 0x1u
 #define WDG_MISS_FAULT 0x2u
 #define WDG_MISS_LOG 0x4u
+#define WDG_MISS_MOTOR 0x8u
 /* 리셋 직전 고장 종류 (D-86) */
 #define WDG_FAULT_NONE 0u
 #define WDG_FAULT_STKOVF 1u /* 스택 오버플로 훅 */

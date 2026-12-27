@@ -17,21 +17,8 @@
 #include "app/wdg.h"
 #include "app/did.h"
 #include "app/motor.h"
-#if MOTOR_TEST_KEYS
-/* 개방 루프 시험 명령 (Day 9 H1·H2). 처리했으면 1 */
-static int motor_test_key(uint8_t ch)
-{
-    switch (ch) {
-    case '1': motor_set(300);      return 1;
-    case '2': motor_set(500);      return 1;
-    case '3': motor_set(800);      return 1;
-    case '4': motor_set(-300);     return 1;
-    case 'x': motor_set(0);        return 1;
-    case 'c': motor_count_reset(); return 1;
-    default:  return 0;
-    }
-}
-#endif
+#include "app/win.h"
+
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
 #define CF_WAIT_MS     2u  /* 송신 메일박스가 빌 때까지 기다릴 최대 시간 */
@@ -40,7 +27,8 @@ static int motor_test_key(uint8_t ch)
 #define SUP_PERIOD_MS  20u  /* superTask 감시·WWDG 갱신 주기 */
 #define LOG_ALIVE_MS   100u /* logTask 보고 허용 간격 (하트비트 3줄 송신 중 약 30 ms 멈춤) */
 #define WDG_TEST_KEYS  1    /* 1: 'H'(diagTask 무한 루프), 'J'(diagTask 영구 대기) 시험 명령 사용 */
-#define MOTOR_TEST_KEYS 1   /* 1: '1' 30%, '2' 50%, '3' 80%, '4' -50%, '+'/'-' 5%p, 'd' 구동 방식, 'x' 정지, 'c' 카운트 0 */
+#define MOTOR_TEST_KEYS 1   /* 개방: '1' 30% '2' 50% '3' 80% '4' -50% '+'/'-' 5%p, 위치: 'q' 0 'w' 25 'e' 50 'r' 75 't' 100 %,
+                               'g' Kp 순환, 'n' Ki 켜기/끄기, 'v' 기록 출력, 'd' 구동 방식, 'x' 정지, 'c' 카운트 0 (정지 중) */
 
 _Static_assert(DTC_MON_COUNT == 3, "LOG_EVT_FDC는 판정 대상 DTC 3개를 v1 하나에 담는다");
 
@@ -173,22 +161,69 @@ static void post_fdc_if_changed(uint32_t now)
              ((uint32_t)(uint8_t)cur[2] << 16), 0u);
 }
 
+/* ---------- 모터 제어 공유 상태 (D-98) ---------- */
+#define MOT_PERIOD_MS  5u
+#define REC_N          400u                         /* 5 ms × 400 = 2 s */
+#define KI_ON          5.0f                         /* ‰ / (카운트·s) */
+enum { REC_NONE = 0, REC_RUN, REC_DONE, REC_DUMP };
+
+static const int16_t k_kp_x100[3] = { 100, 200, 400 };   /* Kp ×100 (‰ / 카운트) */
+
+static win_t             s_win;                     /* motorTask만 씀 */
+static volatile uint32_t s_alive_motor;
+static volatile uint32_t s_mot_gap_min = 0xFFFFFFFFu, s_mot_gap_max;   /* 제어 주기 간격 µs (DWT) */
+static volatile uint8_t  s_kp_idx = 1u, s_ki_on;    /* faultTask가 쓰고 motorTask가 반영 */
+static volatile uint8_t  s_cnt_reset_req, s_dump_req;
+static struct { uint8_t pending, mode, rec; int16_t duty, target; } s_req;   /* 임계 구역으로 보호 */
+
+static int16_t           s_rec_pos[REC_N], s_rec_out[REC_N];
+static volatile uint16_t s_rec_n;
+static volatile uint8_t  s_rec_state;
+static int16_t           s_rec_tgt, s_rec_from;
+static uint8_t           s_rec_kp, s_rec_ki, s_rec_dec;
+
+static void mot_post(uint8_t mode, int16_t duty, int16_t target, uint8_t rec)
+{
+    taskENTER_CRITICAL();
+    s_req.mode = mode;
+    s_req.duty = duty;
+    s_req.target = target;
+    s_req.rec = rec;
+    s_req.pending = 1u;
+    taskEXIT_CRITICAL();
+}
+
 #if MOTOR_TEST_KEYS
-/* 개방 루프 시험 명령 (Day 9 H1·H2·H5·H6). 처리했으면 1 */
+/* 시험 명령 → 요청만 남긴다. PWM은 motorTask만 쓴다. 처리했으면 1 */
 static int motor_test_key(uint8_t ch)
 {
+    static const char    keys[] = "qwert";
+    static const int16_t tgt[5] = { 0, 250, 500, 750, 1000 };
+    static int16_t       open_duty;                 /* faultTask 전용: '+'/'-' 기준 */
+    const char          *p;
+
     switch (ch) {
-    case '1': motor_set(300);                  return 1;
-    case '2': motor_set(500);                  return 1;
-    case '3': motor_set(800);                  return 1;
-    case '4': motor_set(-500);                 return 1;
-    case '+': motor_set(motor_duty() + 50);    return 1;   /* 상한은 motor_clamp가 처리 */
-    case '-': motor_set(motor_duty() - 50);    return 1;
-    case 'd': motor_set_decay(!motor_decay()); return 1;
-    case 'x': motor_set(0);                    return 1;
-    case 'c': motor_count_reset();             return 1;
-    default:  return 0;
+    case '1': open_duty = 300;  break;
+    case '2': open_duty = 500;  break;
+    case '3': open_duty = 800;  break;
+    case '4': open_duty = -500; break;
+    case '+': open_duty = motor_clamp((int16_t)(open_duty + 50)); break;
+    case '-': open_duty = motor_clamp((int16_t)(open_duty - 50)); break;
+    case 'x': open_duty = 0; mot_post(WIN_OFF, 0, 0, 0u); return 1;
+    case 'd': motor_set_decay(!motor_decay());            return 1;
+    case 'c': s_cnt_reset_req = 1u;                       return 1;
+    case 'g': s_kp_idx = (uint8_t)((s_kp_idx + 1u) % 3u); return 1;
+    case 'n': s_ki_on = (uint8_t)!s_ki_on;                return 1;
+    case 'v': s_dump_req = 1u;                            return 1;
+    default:
+        p = (ch != 0u) ? strchr(keys, ch) : NULL;
+        if (p == NULL)
+            return 0;
+        mot_post(WIN_POS, 0, tgt[p - keys], 1u);          /* 목표 변경 = 스텝 기록 시작 */
+        return 1;
     }
+    mot_post(WIN_OPEN, open_duty, 0, 0u);
+    return 1;
 }
 #endif
 
@@ -356,6 +391,42 @@ static void update_resource_did(void)
     }
 }
 
+/* 스텝 기록 출력: 한 번에 8줄씩 나눠 logTask가 오래 멈추지 않게 함 (LOG_ALIVE_MS) */
+static void rec_dump_step(void)
+{
+    static uint16_t i;
+    char            s[64];
+    int             k;
+
+    if (s_dump_req) {
+        s_dump_req = 0u;
+        if (s_rec_state != REC_DONE) {
+            k = snprintf(s, sizeof s, "stp none state=%u n=%u\r\n",
+                         (unsigned)s_rec_state, (unsigned)s_rec_n);
+            uart_out(s, k, (int)sizeof s);
+            return;
+        }
+        s_rec_state = REC_DUMP;
+        i = 0u;
+        k = snprintf(s, sizeof s, "stp begin kp100=%d ki=%d tgt=%d from=%d dec=%c n=%u\r\n",
+                     k_kp_x100[s_rec_kp], s_rec_ki ? (int)KI_ON : 0, s_rec_tgt, s_rec_from,
+                     s_rec_dec ? 'S' : 'F', (unsigned)REC_N);
+        uart_out(s, k, (int)sizeof s);
+        return;
+    }
+    if (s_rec_state != REC_DUMP)
+        return;
+    for (int j = 0; j < 8 && i < REC_N; j++, i++) {
+        k = snprintf(s, sizeof s, "stp %u %d %d\r\n", (unsigned)i, s_rec_pos[i], s_rec_out[i]);
+        uart_out(s, k, (int)sizeof s);
+    }
+    if (i >= REC_N) {
+        k = snprintf(s, sizeof s, "stp end\r\n");
+        uart_out(s, k, (int)sizeof s);
+        s_rec_state = REC_DONE;
+    }
+}
+
 static void heartbeat(void)
 {
     char                s[160];
@@ -408,9 +479,13 @@ static void heartbeat(void)
         int32_t  cnt = motor_count();
         uint32_t now = HAL_GetTick();
 
-        k = snprintf(s, sizeof s, "mot duty=%d dec=%c cnt=%ld d=%ld dt=%lu\r\n",
-                     motor_duty(), motor_decay() ? 'S' : 'F', (long)cnt,
-                     (long)(cnt - prev_cnt), (unsigned long)(now - prev_t));
+        k = snprintf(s, sizeof s,
+            "mot m=%c duty=%d dec=%c tgt=%d pos=%d lim=%u cnt=%ld d=%ld dt=%lu kp100=%d ki=%d gap=%lu-%lu\r\n",
+            "OAP"[s_win.mode], motor_duty(), motor_decay() ? 'S' : 'F',
+            s_win.target_pm, s_win.pos_pm, (unsigned)s_win.limit,
+            (long)cnt, (long)(cnt - prev_cnt), (unsigned long)(now - prev_t),
+            k_kp_x100[s_kp_idx], s_ki_on ? (int)KI_ON : 0,
+            (unsigned long)s_mot_gap_min, (unsigned long)s_mot_gap_max);
         prev_cnt = cnt;
         prev_t   = now;
         uart_out(s, k, (int)sizeof s);
@@ -429,7 +504,8 @@ void LogTask(void *argument)
         if (osMessageQueueGet(logQueueHandle, &e, NULL, pdMS_TO_TICKS(LOG_PERIOD_MS)) == osOK)
             print_evt(&e);
         poll_rx();
-        if (HAL_GetTick() - last_hb >= 1000u) {
+        rec_dump_step();
+        if (HAL_GetTick() - last_hb >= 1000u && s_rec_state != REC_DUMP) {
             last_hb = HAL_GetTick();
             update_resource_did();
 #if DIAG_HEARTBEAT
@@ -446,7 +522,7 @@ void LogTask(void *argument)
 void SuperTask(void *argument)
 {
     TickType_t wake;
-    uint32_t   prev_d = 0u, prev_f = 0u, prev_l = 0u, miss = 0u;
+    uint32_t   prev_d = 0u, prev_f = 0u, prev_l = 0u, prev_m = 0u, miss = 0u;
     uint32_t   t_ref, t_log;
 
     (void)argument;
@@ -456,13 +532,14 @@ void SuperTask(void *argument)
     wake  = xTaskGetTickCount();
 
     for (;;) {
-        uint32_t now, d, f, l;
+        uint32_t now, d, f, l, m;
 
         vTaskDelayUntil(&wake, pdMS_TO_TICKS(SUP_PERIOD_MS));
         now = HAL_GetTick();
         d = s_alive_diag;
         f = s_alive_fault;
         l = s_alive_log;
+        m = s_alive_motor;
         if (l != prev_l)
             t_log = now;
 
@@ -470,6 +547,7 @@ void SuperTask(void *argument)
             if (d == prev_d)                miss |= WDG_MISS_DIAG;    /* 1 ms마다 깨어나므로 20 ms면 여러 번 */
             if (f == prev_f)                miss |= WDG_MISS_FAULT;   /* 10 ms 주기: 20 ms에 1~3번 */
             if (now - t_log > LOG_ALIVE_MS) miss |= WDG_MISS_LOG;     /* 송신 중 멈춤을 고려해 100 ms */
+            if (m == prev_m)                miss |= WDG_MISS_MOTOR;   /* 5 ms 주기: 20 ms에 약 4번 */
 
             if (miss == 0u) {
                 uint32_t gap = now - t_ref;
@@ -490,6 +568,7 @@ void SuperTask(void *argument)
         prev_d = d;
         prev_f = f;
         prev_l = l;
+        prev_m = m;
     }
 }
 
@@ -565,4 +644,77 @@ void HAL_WWDG_EarlyWakeupCallback(WWDG_HandleTypeDef *hwwdg)
     (void)hwwdg;
     w->t_ewi = HAL_GetTick();
     w->magic = WDG_REC_MAGIC;     /* superTask 자신이 멈춘 경우에도 흔적을 남김 */
+}
+
+/* ---------- motorTask: 5 ms 고정 주기 위치 제어 (D-98) ---------- */
+
+void MotorTask(void *argument)
+{
+    TickType_t wake = xTaskGetTickCount();
+    uint32_t   t_prev = DWT->CYCCNT;
+    uint8_t    kp_applied = 0xFFu, ki_applied = 0xFFu, first = 1u;
+
+    (void)argument;
+    win_init(&s_win, k_kp_x100[s_kp_idx] / 100.0f, 0.0f, (float)MOTOR_DUTY_MAX_PM);
+    for (;;) {
+        int32_t  cnt;
+        uint32_t t_now, gap_us;
+
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(MOT_PERIOD_MS));
+        t_now  = DWT->CYCCNT;
+        gap_us = (t_now - t_prev) / (SystemCoreClock / 1000000u);
+        t_prev = t_now;
+        if (!first) {
+            if (gap_us < s_mot_gap_min) s_mot_gap_min = gap_us;
+            if (gap_us > s_mot_gap_max) s_mot_gap_max = gap_us;
+        }
+        first = 0u;
+
+        if (s_kp_idx != kp_applied || s_ki_on != ki_applied) {      /* 이득 변경 반영 */
+            kp_applied = s_kp_idx;
+            ki_applied = s_ki_on;
+            s_win.pid.kp = k_kp_x100[kp_applied] / 100.0f;
+            s_win.pid.ki = ki_applied ? KI_ON : 0.0f;
+            pid_reset(&s_win.pid);
+        }
+        if (s_req.pending) {                                         /* faultTask 요청 반영 */
+            uint8_t mode, rec;
+            int16_t duty, target;
+
+            taskENTER_CRITICAL();
+            mode = s_req.mode;  rec = s_req.rec;
+            duty = s_req.duty;  target = s_req.target;
+            s_req.pending = 0u;
+            taskEXIT_CRITICAL();
+
+            win_set_mode(&s_win, (win_mode_t)mode);
+            s_win.duty_cmd  = duty;
+            s_win.target_pm = target;
+            if (rec && s_rec_state != REC_DUMP) {
+                s_rec_tgt  = target;
+                s_rec_from = s_win.pos_pm;
+                s_rec_kp   = kp_applied;
+                s_rec_ki   = ki_applied;
+                s_rec_dec  = (uint8_t)motor_decay();
+                s_rec_n    = 0u;
+                s_rec_state = REC_RUN;
+            }
+        }
+        if (s_cnt_reset_req) {
+            s_cnt_reset_req = 0u;
+            if (s_win.mode == WIN_OFF)                               /* 제어 중 0점 이동 금지 */
+                motor_count_reset();
+        }
+
+        cnt = motor_count();
+        motor_set(win_step(&s_win, cnt, MOT_PERIOD_MS / 1000.0f));
+
+        if (s_rec_state == REC_RUN) {
+            s_rec_pos[s_rec_n] = s_win.pos_pm;
+            s_rec_out[s_rec_n] = motor_duty();
+            if (++s_rec_n >= REC_N)
+                s_rec_state = REC_DONE;
+        }
+        s_alive_motor++;
+    }
 }

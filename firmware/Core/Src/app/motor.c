@@ -2,7 +2,7 @@
 #include "tim.h"
 
 static volatile int16_t s_duty;
-static volatile int     s_slow;      /* 기본 fast decay: Day 9 H5·H6 비교 전까지 기존 동작 유지 */
+static volatile int     s_slow;      /* 기본 slow decay (D-95) */
 
 int motor_init(void)
 {
@@ -16,7 +16,7 @@ int motor_init(void)
     __HAL_TIM_SET_COUNTER(&htim5, 0u);
     err += (HAL_TIM_Encoder_Start(&htim5, TIM_CHANNEL_ALL) != HAL_OK);
     s_duty = 0;
-    s_slow = 0;
+    s_slow = 1;                 /* Day 9 H5·H6: slow decay 출발 문턱 10 % (fast 55 % 이상) */
     return err;
 }
 
@@ -31,8 +31,7 @@ void motor_set(int16_t duty_pm)
 
 void motor_set_decay(int slow)
 {
-    s_slow = (slow != 0);
-    motor_set(s_duty);
+    s_slow = (slow != 0);       /* PWM은 motorTask의 다음 motor_set에서 반영 (쓰는 곳을 한 태스크로) */
 }
 
 int16_t motor_duty(void)        { return s_duty; }

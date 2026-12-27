@@ -62,7 +62,7 @@ static inline motor_ccr_t motor_duty_to_ccr(int16_t pm, uint32_t arr, int slow)
 int motor_init(void); /* 반환: 0 성공, 그 외 실패한 HAL 호출 수 */
 void motor_set(int16_t duty_pm);
 int16_t motor_duty(void);
-void motor_set_decay(int slow); /* 현재 듀티로 다시 적용함 */
+void motor_set_decay(int slow); /* 다음 motor_set부터 반영 */
 int motor_decay(void);          /* 1: slow, 0: fast */
 int32_t motor_count(void);
 void motor_count_reset(void);
