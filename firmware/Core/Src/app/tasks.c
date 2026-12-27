@@ -172,7 +172,7 @@ static const int16_t k_kp_x100[3] = { 100, 200, 400 };   /* Kp ×100 (‰ / 카�
 static win_t             s_win;                     /* motorTask만 씀 */
 static volatile uint32_t s_alive_motor;
 static volatile uint32_t s_mot_gap_min = 0xFFFFFFFFu, s_mot_gap_max;   /* 제어 주기 간격 µs (DWT) */
-static volatile uint8_t  s_kp_idx = 1u, s_ki_on;    /* faultTask가 쓰고 motorTask가 반영 */
+static volatile uint8_t  s_kp_idx = 0u, s_ki_on;    /* 기본 Kp = 1.00 (Day 9 실험 ②) */
 static volatile uint8_t  s_cnt_reset_req, s_dump_req;
 static struct { uint8_t pending, mode, rec; int16_t duty, target; } s_req;   /* 임계 구역으로 보호 */
 
