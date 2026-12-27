@@ -39,10 +39,32 @@ int16_t win_step(win_t *w, int32_t cnt, float dt_s)
         u = (float)w->duty_cmd;
     } else if (w->mode == WIN_POS) {
         int16_t tgt = w->target_pm;
+        int32_t err, aerr;
 
         if (tgt < 0)          tgt = 0;              /* REQ-WIN-002: 목표도 범위 안으로 */
         if (tgt > WIN_PM_MAX) tgt = WIN_PM_MAX;
-        u = pid_step(&w->pid, (float)(win_pm_to_cnt(tgt) - cnt), dt_s);
+        err  = win_pm_to_cnt(tgt) - cnt;
+        aerr = (err < 0) ? -err : err;
+        u = pid_step(&w->pid, (float)err, dt_s);
+
+        if (aerr <= WIN_STOP_CNT) {                 /* 정지 밴드: 출력 0, 적분 초기화 (D-101) */
+            u = 0.0f;
+            pid_reset(&w->pid);
+        } else if (u > -(float)WIN_DB_PM && u < (float)WIN_DB_PM) {
+            u = (err > 0) ? (float)WIN_DB_PM : -(float)WIN_DB_PM;   /* 데드존 보상 (D-101) */
+        }
+
+        if (u != 0.0f) {                            /* 끝 근처 감속: 가는 방향의 끝까지 남은 거리 (D-101) */
+            int32_t dist = (u > 0.0f) ? (WIN_TRAVEL_CNT - cnt) : cnt;
+
+            if (dist > 0 && dist < WIN_END_ZONE_CNT) {
+                float cap = (float)WIN_DB_PM +
+                            (float)(WIN_END_CAP_PM - WIN_DB_PM) * (float)dist / (float)WIN_END_ZONE_CNT;
+                if (u >  cap) u =  cap;
+                if (u < -cap) u = -cap;
+            }
+        }
+
         if ((cnt >= WIN_TRAVEL_CNT && u > 0.0f) || (cnt <= 0 && u < 0.0f)) {
             u = 0.0f;                               /* REQ-WIN-002: 끝 위치 밖으로 미는 출력 차단 */
             w->limit = 1u;

@@ -51,17 +51,43 @@ static void test_win_modes(void)
 static void test_win_limits(void)                               /* REQ-WIN-002 */
 {
     win_t w;
-    win_init(&w, 2.0f, 0.0f, 800.0f);
+    win_init(&w, 1.0f, 0.0f, 800.0f);
     win_set_mode(&w, WIN_POS);
     w.target_pm = 1200;                                         /* 범위 밖 목표 → 1000 */
-    CHECK(win_step(&w, 2214, 0.005f) == 0);
+    CHECK(win_step(&w, 2214, 0.005f) == 0);                     /* 오차 0: 정지 밴드 */
     CHECK(w.limit == 0u);
-    w.pid.i = 100.0f;                                           /* 적분이 위로 밀어도 */
-    CHECK(win_step(&w, 2214, 0.005f) == 0 && w.limit == 1u);
-    w.target_pm = 0; w.pid.i = -100.0f;                         /* 0 % 아래로 밀어도 */
-    CHECK(win_step(&w, 0, 0.005f) == 0 && w.limit == 1u);
+    w.target_pm = 1000; w.pid.i = 300.0f;                       /* 끝 밖에서 적분이 바깥으로 밀어도 */
+    CHECK(win_step(&w, 2226, 0.005f) == 0 && w.limit == 1u);
+    w.target_pm = 0; w.pid.i = -300.0f;                         /* 0 % 아래에서도 */
+    CHECK(win_step(&w, -12, 0.005f) == 0 && w.limit == 1u);
     w.pid.i = 0.0f;
     CHECK(win_step(&w, 2300, 0.005f) < 0);                      /* 넘어간 뒤 돌아오는 출력은 허용 */
+}
+
+static void test_deadband(void)                                 /* D-101 데드존 보상, 정지 밴드 */
+{
+    win_t w;
+    win_init(&w, 1.0f, 0.0f, 800.0f);
+    win_set_mode(&w, WIN_POS); w.target_pm = 500;               /* 1107 카운트 */
+    CHECK(win_step(&w, 1107 - 29, 0.005f) == 100);              /* P 출력 29 → 최소 100 */
+    CHECK(win_step(&w, 1107 + 29, 0.005f) == -100);
+    CHECK(win_step(&w, 1107 + 11, 0.005f) == 0);                /* 정지 밴드 경계 안 */
+    CHECK(win_step(&w, 1107 - 12, 0.005f) == 100);              /* 경계 밖 */
+}
+
+static void test_end_cap(void)                                  /* D-101 끝 근처 감속 */
+{
+    win_t w;
+    win_init(&w, 1.0f, 0.0f, 800.0f);
+    win_set_mode(&w, WIN_POS); w.target_pm = 1000;
+    CHECK(win_step(&w, 0, 0.005f) == 800);                      /* 감속 구간 밖: 상한 그대로 */
+    win_init(&w, 4.0f, 0.0f, 800.0f);
+    win_set_mode(&w, WIN_POS); w.target_pm = 1000;
+    CHECK(win_step(&w, 2214 - 140, 0.005f) == 200);             /* P 560 → 100 + 500×140/700 */
+    w.target_pm = 0;
+    CHECK(win_step(&w, 140, 0.005f) == -200);                   /* 0 % 쪽도 같음 */
+    w.target_pm = 500;
+    CHECK(win_step(&w, 140, 0.005f) == 800);                    /* 끝에서 멀어지는 방향은 제한 없음 */
 }
 
 static void test_mode_change_resets_i(void)
@@ -80,6 +106,8 @@ int main(void)
     printf("test_conv\n");                 test_conv();
     printf("test_win_modes\n");            test_win_modes();
     printf("test_win_limits\n");           test_win_limits();
+    printf("test_deadband\n");             test_deadband();
+    printf("test_end_cap\n");              test_end_cap();
     printf("test_mode_change_resets_i\n"); test_mode_change_resets_i();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);

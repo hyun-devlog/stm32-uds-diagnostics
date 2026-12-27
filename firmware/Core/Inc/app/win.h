@@ -3,8 +3,12 @@
 #include <stdint.h>
 #include "app/pid.h"
 
-#define WIN_TRAVEL_CNT 2214 /* 0~100 % = 바퀴 2바퀴 (Day 9 H1: 1,107 카운트/바퀴) */
-#define WIN_PM_MAX 1000     /* 위치·목표 단위: ‰ */
+#define WIN_TRAVEL_CNT 2214  /* 0~100 % = 바퀴 2바퀴 (Day 9 H1: 1,107 카운트/바퀴) */
+#define WIN_PM_MAX 1000      /* 위치·목표 단위: ‰ */
+#define WIN_STOP_CNT 11      /* 정지 밴드 ±11 카운트(±5‰): 안에서는 출력 0 (성공 기준 ±10‰의 절반) */
+#define WIN_DB_PM 100        /* 데드존 보상: 최소 출발 듀티 (Day 9 실험 ①: slow decay 10 %) */
+#define WIN_END_ZONE_CNT 700 /* 끝 근처 감속 구간 (약 32 %) */
+#define WIN_END_CAP_PM 600   /* 감속 구간 시작점의 출력 상한. 끝으로 갈수록 WIN_DB_PM까지 선형 감소 */
 
 typedef enum
 {
