@@ -50,6 +50,7 @@ int main(void)
 {
     printf("test_zero\n");            test_zero();
     printf("test_forward_reverse\n"); test_forward_reverse();
+    printf("test_slow_decay\n");      test_slow_decay();
     printf("test_clamp\n");           test_clamp();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
