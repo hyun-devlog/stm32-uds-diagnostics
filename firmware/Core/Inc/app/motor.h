@@ -59,8 +59,17 @@ static inline motor_ccr_t motor_duty_to_ccr(int16_t pm, uint32_t arr, int slow)
   return c;
 }
 
-int motor_init(void); /* 반환: 0 성공, 그 외 실패한 HAL 호출 수 */
-void motor_set(int16_t duty_pm);
+/* 브레이크: 두 입력 모두 항상 high (SA8870C: 권선 단락, slow decay). 통신 두절 정지용 (D-117) */
+static inline motor_ccr_t motor_brake_ccr(uint32_t arr)
+{
+  motor_ccr_t c = { arr + 1u, arr + 1u };
+  return c;
+}
+
+int motor_init(void);            /* 반환: 0 성공, 그 외 실패한 HAL 호출 수 */
+void motor_set(int16_t duty_pm); /* 브레이크도 풀린다 */
+void motor_brake(void);          /* 듀티 0 + 브레이크. 다음 motor_set까지 유지 (D-117) */
+int motor_braking(void);         /* 1: 브레이크 중 */
 int16_t motor_duty(void);
 void motor_set_decay(int slow); /* 다음 motor_set부터 반영 */
 int motor_decay(void);          /* 1: slow, 0: fast */

@@ -95,6 +95,30 @@ static void test_late_loop(void)                      /* 메인 루프가 18 ms 
     CHECK(fault_max_gap_ms() == 18);
 }
 
+static void test_monitor(void)                        /* Day 10 D-110: 실제 감시 결과 */
+{
+    const dtc_entry_t *e = dtc_get(DTC_BCM_LOST);
+    dtc_init(); fault_init(0);
+    fault_set_monitor(DTC_BCM_LOST, -1);
+    run(1, 100);                                      /* 판정 10번: 미판정이면 보고 안 함 */
+    CHECK(e->status == DTC_ST_INIT);                  /* 0x50 유지: 부팅 직후 오검출·오통과 없음 */
+    fault_set_monitor(DTC_BCM_LOST, 1);
+    run(101, 140);                                    /* 판정 4번: 아직 문턱 미만 */
+    CHECK((e->status & DTC_ST_TF) == 0);
+    run(141, 150);                                    /* 5번째 판정에서 확정 */
+    CHECK((e->status & (DTC_ST_TF | DTC_ST_CDTC)) == (DTC_ST_TF | DTC_ST_CDTC));
+    CHECK(g_new & (1u << DTC_BCM_LOST));
+    fault_set_monitor(DTC_BCM_LOST, 0);
+    run(151, 240);                                    /* 통과 9번: +5 → −4, 아직 해제 안 됨 */
+    CHECK(e->status & DTC_ST_TF);
+    run(241, 250);                                    /* 10번째: −5 → testFailed 해제, confirmed 유지 */
+    CHECK((e->status & DTC_ST_TF) == 0 && (e->status & DTC_ST_CDTC));
+    fault_set_monitor(DTC_BCM_LOST, -1);
+    fault_command('b', 251);                          /* 미판정이어도 주입 고장은 보고 */
+    run(251, 260);
+    CHECK(fault_info(DTC_BCM_LOST)->was_tf == 0u && e->counter == 1);
+}
+
 int main(void)
 {
     printf("test_period\n");              test_period();
@@ -104,6 +128,7 @@ int main(void)
     printf("test_reoccur_after_clear\n"); test_reoccur_after_clear();
     printf("test_cycle_and_off\n");       test_cycle_and_off();
     printf("test_late_loop\n");           test_late_loop();
+    printf("test_monitor\n");             test_monitor();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;

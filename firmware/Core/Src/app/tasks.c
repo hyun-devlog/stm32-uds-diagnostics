@@ -18,6 +18,7 @@
 #include "app/did.h"
 #include "app/motor.h"
 #include "app/win.h"
+#include "app/wincom.h"
 
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
@@ -91,6 +92,10 @@ void can_drv_rx_isr_hook(void)
     portYIELD_FROM_ISR(woken);   /* diagTask가 더 높으면 인터럽트가 끝나자마자 실행 */
 }
 
+/* ---------- 협조 제어 (Day 10): 본문은 모터 공유 상태 아래 ---------- */
+static void wc_on_frame(const can_frame_t *f);
+static void wc_send_sts(uint32_t now);
+
 /* ---------- diagTask ---------- */
 
 static void diag_step(void)
@@ -101,7 +106,10 @@ static void diag_step(void)
     /* 0x19/0x14가 DTC 표를 읽고 쓰므로 수신 처리와 요청 처리를 뮤텍스 안에서 */
     if (!dtc_lock())
         return;                                   /* 프레임은 링 버퍼에 남아 다음 1 ms에 처리 */
-    while (can_drv_pop(0, &f)) diag_on_frame(&f, now);   /* 0x7E0 물리 */
+    while (can_drv_pop(0, &f)) {                  /* 0x7E0 물리 + 0x2A0 창문 명령 (D-107: 분리 전) */
+        if (f.id == WINCOM_CMD_ID) { wc_on_frame(&f); continue; }
+        diag_on_frame(&f, now);
+    }
     while (can_drv_pop(1, &f)) diag_on_frame(&f, now);   /* 0x7DF 기능 */
     diag_poll(now);
     dtc_unlock();
@@ -134,6 +142,7 @@ void DiagTask(void *argument)
         }
 #endif
         diag_step();
+        wc_send_sts(HAL_GetTick());             /* WIN_STS 50 ms 주기 송신. CAN 송신은 diagTask만 (D-111) */
         s_alive_diag++;
     }
 }
@@ -191,6 +200,52 @@ static void mot_post(uint8_t mode, int16_t duty, int16_t target, uint8_t rec)
     s_req.rec = rec;
     s_req.pending = 1u;
     taskEXIT_CRITICAL();
+}
+
+/* ---------- 협조 제어 공유 상태 (Day 10, D-102~111) ---------- */
+/* diagTask(수신·송신), motorTask(두절 판정), faultTask(DTC), logTask(출력)가 함께 쓴다: 임계 구역으로 보호 */
+static wincom_t          s_wc = { .wait_new = 1u };  /* wincom_init()과 같은 초기값 */
+static volatile uint32_t s_wc_stop_dt;               /* 마지막 수신 → PWM 0 (ms, H2) */
+static volatile int32_t  s_wc_stop_cnt;              /* PWM 0 순간의 엔코더 카운트 (H3) */
+static volatile uint32_t s_wc_tx_fail;               /* WIN_STS 송신 실패 (메일박스 가득) */
+
+static void wc_on_frame(const can_frame_t *f)
+{
+    int     go;
+    uint8_t mode;
+    int16_t tgt;
+
+    taskENTER_CRITICAL();
+    go   = wincom_rx(&s_wc, f->data, f->dlc, f->tick);   /* 수신 시각은 ISR 기준 */
+    mode = s_wc.mode;
+    tgt  = s_wc.target_pm;
+    taskEXIT_CRITICAL();
+    if (go)
+        mot_post((mode == WINCOM_MODE_POS) ? WIN_POS : WIN_OFF, 0, tgt, 1u);   /* UART 키와 같은 길 */
+}
+
+static void wc_send_sts(uint32_t now)
+{
+    static uint32_t next;
+    static uint8_t  alive;
+    uint8_t         d[WINCOM_STS_DLC], fl = 0u, req, m;
+
+    if ((int32_t)(now - next) < 0)
+        return;
+    next = now + WINCOM_PERIOD_MS;
+
+    taskENTER_CRITICAL();
+    req = s_wc.req_id;
+    if (s_wc.lost)     fl |= WINCOM_STS_LOST;
+    if (s_wc.wait_new) fl |= WINCOM_STS_WAIT;
+    taskEXIT_CRITICAL();
+    if (s_win.limit)   fl |= WINCOM_STS_LIMIT;
+
+    m = (s_win.mode == WIN_POS) ? WINCOM_MODE_POS :
+        (s_win.mode == WIN_OPEN) ? WINCOM_MODE_TEST : WINCOM_MODE_OFF;   /* 내부 enum → 인터페이스 값 (D-114) */
+    wincom_build_sts(d, m, s_win.pos_pm, fl, req, alive++);
+    if (can_drv_send(WINCOM_STS_ID, d, WINCOM_STS_DLC) != 0)
+        s_wc_tx_fail++;
 }
 
 #if MOTOR_TEST_KEYS
@@ -257,6 +312,15 @@ static int fault_step(void)
         fault_command((char)ch, now);
         if (ch == 'y')
             log_post(LOG_EVT_CYCLE, 0u, now, before, dtc_get(DTC_POS_RANGE)->status);
+    }
+
+    {
+        int8_t r;
+
+        taskENTER_CRITICAL();
+        r = wincom_dtc_result(&s_wc);
+        taskEXIT_CRITICAL();
+        fault_set_monitor(DTC_BCM_LOST, r);        /* U0140-87 실제 감시 (D-110) */
     }
 
     judged = fault_poll(now, &regs);
@@ -480,14 +544,36 @@ static void heartbeat(void)
         uint32_t now = HAL_GetTick();
 
         k = snprintf(s, sizeof s,
-            "mot m=%c duty=%d dec=%c tgt=%d pos=%d lim=%u cnt=%ld d=%ld dt=%lu kp100=%d ki=%d gap=%lu-%lu\r\n",
-            "OAP"[s_win.mode], motor_duty(), motor_decay() ? 'S' : 'F',
+            "mot m=%c duty=%d dec=%c brk=%d tgt=%d pos=%d lim=%u cnt=%ld d=%ld dt=%lu kp100=%d ki=%d gap=%lu-%lu\r\n",
+            "OAP"[s_win.mode], motor_duty(), motor_decay() ? 'S' : 'F', motor_braking(),
             s_win.target_pm, s_win.pos_pm, (unsigned)s_win.limit,
             (long)cnt, (long)(cnt - prev_cnt), (unsigned long)(now - prev_t),
             k_kp_x100[s_kp_idx], s_ki_on ? (int)KI_ON : 0,
             (unsigned long)s_mot_gap_min, (unsigned long)s_mot_gap_max);
         prev_cnt = cnt;
         prev_t   = now;
+        uart_out(s, k, (int)sizeof s);
+    }
+
+    {
+        uint32_t esr = CAN1->ESR;
+        uint8_t  arm, lost, wait, req;
+        uint32_t ok, bad, stale, ln, lt;
+
+        taskENTER_CRITICAL();
+        arm = s_wc.armed;  lost = s_wc.lost;  wait = s_wc.wait_new;  req = s_wc.req_id;
+        ok  = s_wc.rx_ok;  bad = s_wc.rx_bad; stale = s_wc.rx_stale; ln = s_wc.lost_n;
+        lt  = s_wc.lost_ms;
+        taskEXIT_CRITICAL();
+        k = snprintf(s, sizeof s,
+            "wc arm=%u lost=%u wait=%u req=%u ok=%lu bad=%lu stale=%lu lostn=%lu lt=%lu stop=%lu c0=%ld txf=%lu"
+            " tec=%lu rec=%lu ep=%lu bo=%lu\r\n",
+            arm, lost, wait, req, (unsigned long)ok, (unsigned long)bad, (unsigned long)stale,
+            (unsigned long)ln, (unsigned long)lt, (unsigned long)s_wc_stop_dt, (long)s_wc_stop_cnt,
+            (unsigned long)s_wc_tx_fail,
+            (unsigned long)((esr & CAN_ESR_TEC) >> CAN_ESR_TEC_Pos),
+            (unsigned long)((esr & CAN_ESR_REC) >> CAN_ESR_REC_Pos),
+            (unsigned long)((esr & CAN_ESR_EPVF) != 0u), (unsigned long)((esr & CAN_ESR_BOFF) != 0u));
         uart_out(s, k, (int)sizeof s);
     }
 }
@@ -652,7 +738,7 @@ void MotorTask(void *argument)
 {
     TickType_t wake = xTaskGetTickCount();
     uint32_t   t_prev = DWT->CYCCNT;
-    uint8_t    kp_applied = 0xFFu, ki_applied = 0xFFu, first = 1u;
+    uint8_t    kp_applied = 0xFFu, ki_applied = 0xFFu, first = 1u, brake = 0u;
 
     (void)argument;
     win_init(&s_win, k_kp_x100[s_kp_idx] / 100.0f, 0.0f, (float)MOTOR_DUTY_MAX_PM);
@@ -706,8 +792,34 @@ void MotorTask(void *argument)
                 motor_count_reset();
         }
 
+        {
+            int      lost;
+            uint32_t now_ms = HAL_GetTick(), last;
+
+            taskENTER_CRITICAL();
+            lost = wincom_poll(&s_wc, now_ms);
+            last = s_wc.last_rx_ms;
+            taskEXIT_CRITICAL();
+            if (lost) {                                              /* REQ-SAFE-002: 이번 주기에 바로 출력 0 */
+                win_set_mode(&s_win, WIN_OFF);
+                brake = 1u;                                          /* D-117: 출력 0(관성) 대신 브레이크 */
+                s_wc_stop_dt  = now_ms - last;
+                s_wc_stop_cnt = motor_count();
+            }
+        }
+
         cnt = motor_count();
-        motor_set(win_step(&s_win, cnt, MOT_PERIOD_MS / 1000.0f));
+
+        {
+            int16_t out = win_step(&s_win, cnt, MOT_PERIOD_MS / 1000.0f);   /* 위치는 계속 갱신 */
+
+            if (brake && s_win.mode == WIN_OFF) {
+                motor_brake();                                       /* 새 명령이 올 때까지 브레이크 유지 */
+            } else {
+                brake = 0u;                                          /* 새 명령(모드 변경)이면 해제 */
+                motor_set(out);
+            }
+        }
 
         if (s_rec_state == REC_RUN) {
             s_rec_pos[s_rec_n] = s_win.pos_pm;

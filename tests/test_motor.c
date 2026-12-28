@@ -46,12 +46,19 @@ static void test_clamp(void)                          /* REQ-WIN-003 */
     CHECK(motor_clamp(799) == 799);
 }
 
+static void test_brake(void)                          /* D-117: 두 입력 모두 항상 high */
+{
+    motor_ccr_t c = motor_brake_ccr(ARR);
+    CHECK(c.in1 == ARR + 1u && c.in2 == ARR + 1u);
+}
+
 int main(void)
 {
     printf("test_zero\n");            test_zero();
     printf("test_forward_reverse\n"); test_forward_reverse();
     printf("test_slow_decay\n");      test_slow_decay();
     printf("test_clamp\n");           test_clamp();
+    printf("test_brake\n");           test_brake();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;

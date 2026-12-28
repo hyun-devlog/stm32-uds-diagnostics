@@ -74,10 +74,12 @@ int fault_poll(uint32_t now_ms, uint8_t *new_regs)
 
     for (int i = 0; i < DTC_MON_COUNT; i++) {        /* 리셋 원인 DTC는 판정 대상 아님 (D-84) */
         fault_info_t *f = &s_f[i];
-        int failed = f->on || f->pulse;
+        int failed = f->on || f->pulse || (f->mon > 0);   /* 주입 고장 또는 실제 감시 결과 (D-110) */
         uint8_t tf;
 
         f->pulse = 0u;                               /* 순간 고장은 판정 1회로 끝 */
+        if (!failed && f->mon < 0)
+            continue;                                /* 감시 시작 전: 통과로도 보고하지 않음 (TNC 비트 유지) */
         dtc_report((dtc_id_t)i, failed);
 
         tf = (uint8_t)((dtc_get((uint8_t)i)->status & DTC_ST_TF) != 0u);
@@ -89,6 +91,12 @@ int fault_poll(uint32_t now_ms, uint8_t *new_regs)
         f->was_tf = tf;
     }
     return 1;
+}
+
+void fault_set_monitor(dtc_id_t id, int8_t result)
+{
+    if ((unsigned)id < (unsigned)DTC_COUNT)
+        s_f[id].mon = result;
 }
 
 const fault_info_t *fault_info(dtc_id_t id)

@@ -59,6 +59,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/app/motor.c
     Core/Src/app/pid.c
     Core/Src/app/win.c
+     Core/Src/app/wincom.c
 )
 
 # Add include paths
