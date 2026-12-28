@@ -1,5 +1,6 @@
 #include "app/can_drv.h"
 #include "app/ringbuf.h"
+#include "app/wincom.h"
 
 static ringbuf_t s_rb[2];   /* FIFO0용, FIFO1용 */
 static CAN_HandleTypeDef *s_hcan;   /* 송신에 쓸 핸들 (can_drv_init에서 저장) */
@@ -35,6 +36,7 @@ HAL_StatusTypeDef can_drv_init(CAN_HandleTypeDef *hcan)
     s_hcan = hcan;
     if (filter_list_std(hcan, 0, 0x7E0, CAN_FILTER_FIFO0) != HAL_OK) return HAL_ERROR; /* 물리 진단 요청 */
     if (filter_list_std(hcan, 1, 0x7DF, CAN_FILTER_FIFO1) != HAL_OK) return HAL_ERROR; /* 기능 진단 요청 */
+    if (filter_list_std(hcan, 2, WINCOM_CMD_ID, CAN_FILTER_FIFO0) != HAL_OK) return HAL_ERROR; /* 창문 명령 (D-107: 진단과 같은 FIFO, 분리 전) */
 
     if (HAL_CAN_Start(hcan) != HAL_OK) return HAL_ERROR;
 
