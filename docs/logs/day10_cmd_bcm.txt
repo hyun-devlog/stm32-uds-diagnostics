@@ -1,0 +1,40 @@
+# Day 10 실험 ① bcm_sim 화면 출력 (터미널에서 복사, 시각 없음)
+# D-115 이전 버전 스크립트. mode=2는 내부 enum 값 그대로 송신된 것 (D-114에서 수정)
+# "250" 줄은 t 없이 잘못 입력한 것
+bcm_sim: can0, WIN_CMD 0x2A0 / 50 ms, 시작 req=213
+[sts] mode=0 pos=0 flags=0x04 WAIT req=213
+250
+명령: t <0~1000> | o | s | r | p | q
+t 250
+[cmd] 목표 250‰ req=214
+[sts] mode=2 pos=0 flags=0x00 req=214  (명령 → 반영 51.8 ms, Pi 기준)
+t 500
+[cmd] 목표 500‰ req=215
+[sts] mode=2 pos=251 flags=0x00 req=215  (명령 → 반영 17.4 ms, Pi 기준)
+t 750
+[cmd] 목표 750‰ req=216
+[sts] mode=2 pos=501 flags=0x00 req=216  (명령 → 반영 15.8 ms, Pi 기준)
+t 1000
+[cmd] 목표 1000‰ req=217
+[sts] mode=2 pos=752 flags=0x00 req=217  (명령 → 반영 55.1 ms, Pi 기준)
+t 0
+[cmd] 목표 0‰ req=218
+[sts] mode=2 pos=997 flags=0x00 req=218  (명령 → 반영 54.8 ms, Pi 기준)
+t 250
+[cmd] 목표 250‰ req=219
+[sts] mode=2 pos=4 flags=0x00 req=219  (명령 → 반영 10.8 ms, Pi 기준)
+t 500
+[cmd] 목표 500‰ req=220
+[sts] mode=2 pos=251 flags=0x00 req=220  (명령 → 반영 51.9 ms, Pi 기준)
+t 750
+[cmd] 목표 750‰ req=221
+[sts] mode=2 pos=497 flags=0x00 req=221  (명령 → 반영 53.2 ms, Pi 기준)
+t 1000
+[cmd] 목표 1000‰ req=222
+[sts] mode=2 pos=752 flags=0x00 req=222  (명령 → 반영 11.3 ms, Pi 기준)
+t 0
+[cmd] 목표 0‰ req=223
+[sts] mode=2 pos=998 flags=0x00 req=223  (명령 → 반영 50.8 ms, Pi 기준)
+o
+[cmd] 정지 req=224
+[sts] mode=0 pos=4 flags=0x00 req=224  (명령 → 반영 19.0 ms, Pi 기준)

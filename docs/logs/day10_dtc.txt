@@ -1,0 +1,40 @@
+(1798466814.411690)
+> 19 02 08
+< 59 02 7F C1 40 87 2E  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2E [TFTOC PDTC CDTC TFSLC]
+(1798466823.523596)
+> 19 02 FF
+< 59 02 7F C1 40 87 2E  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2E [TFTOC PDTC CDTC TFSLC]
+(1798466883.307589)
+> 19 02 08
+< 59 02 7F C1 40 87 2F  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2F [TF TFTOC PDTC CDTC TFSLC]
+(1798466919.583592)
+> 19 02 08
+< 59 02 7F C1 40 87 2E  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2E [TFTOC PDTC CDTC TFSLC]
+(1798466947.803593)
+> 19 02 08
+< 59 02 7F C1 40 87 2F  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2F [TF TFTOC PDTC CDTC TFSLC]
+(1798466958.083592)
+> 19 02 08
+< 59 02 7F C1 40 87 2E  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2E [TFTOC PDTC CDTC TFSLC]
+(1798466975.227586)
+> 19 02 08
+< 59 02 7F C1 40 87 2F  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2F [TF TFTOC PDTC CDTC TFSLC]
+(1798466995.339595)
+> 19 02 08
+< 59 02 7F C1 40 87 2E  (0.7 ms)
+  availability mask 0x7F
+  U0140-87 (0xC14087) status 0x2E [TFTOC PDTC CDTC TFSLC]
