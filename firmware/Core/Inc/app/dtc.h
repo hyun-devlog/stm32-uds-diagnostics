@@ -69,4 +69,20 @@ int8_t dtc_fdc(dtc_id_t id);
 /* 0x14로 지운 횟수 (측정용: 고장 주입 쪽이 삭제 시점을 알 수 있게) */
 uint32_t dtc_clear_count(void);
 
+/* ---------- Freeze Frame (Day 11, D-127~130) ---------- */
+#define DTC_SNAP_LEN 11u         /* 스냅샷 데이터 길이 (DID 0x0120, diag-spec 7절) */
+#define DTC_SNAP_DID 0x0120u     /* 스냅샷 데이터의 DID */
+#define DTC_SNAP_REC_FIRST 0x01u /* 삭제 후 처음 testFailed가 된 순간 */
+#define DTC_SNAP_REC_LAST 0x02u  /* 가장 최근 testFailed가 된 순간 */
+#define DTC_SNAP_REC_ALL 0xFFu   /* 19 04 요청의 "모든 기록" */
+
+/* testFailed 0 → 1 순간에 불린다. out에 DTC_SNAP_LEN 바이트를 채운다 (HAL 쪽이 구현) */
+typedef void (*dtc_snap_fn)(uint8_t out[DTC_SNAP_LEN]);
+
+/* 스냅샷 함수를 연결한다. NULL이면 기록하지 않는다 */
+void dtc_set_snapshot_fn(dtc_snap_fn fn);
+
+/* 기록을 읽는다. rec: DTC_SNAP_REC_FIRST / _LAST. 반환: 있으면 1 (out에 복사), 없으면 0 */
+int dtc_snapshot(dtc_id_t id, uint8_t rec, uint8_t out[DTC_SNAP_LEN]);
+
 #endif

@@ -95,6 +95,8 @@ void can_drv_rx_isr_hook(void)
 /* ---------- 협조 제어 (Day 10): 본문은 모터 공유 상태 아래 ---------- */
 static void wc_on_frame(const can_frame_t *f);
 static void wc_send_sts(uint32_t now);
+static int diag_zero_pos(void);                 /* 0x31 RID 0x0201 (Day 11) */
+static void dtc_snap_fill(uint8_t out[DTC_SNAP_LEN]);   /* Freeze Frame (Day 11) */
 
 /* ---------- diagTask ---------- */
 
@@ -131,6 +133,8 @@ static void diag_step(void)
 void DiagTask(void *argument)
 {
     (void)argument;
+    diag_set_hooks(NULL, diag_zero_pos);        /* RNG는 Day 12에 연결. 그 전까지 27 01 → 0x22 (D-126) */
+    dtc_set_snapshot_fn(dtc_snap_fill);         /* 부팅 시 U3000-47 판정보다 늦게 연결됨 (한계) */
     for (;;) {
         (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1));
 #if WDG_TEST_KEYS
@@ -246,6 +250,43 @@ static void wc_send_sts(uint32_t now)
     wincom_build_sts(d, m, s_win.pos_pm, fl, req, alive++);
     if (can_drv_send(WINCOM_STS_ID, d, WINCOM_STS_DLC) != 0)
         s_wc_tx_fail++;
+}
+
+static volatile int32_t s_mot_dcnt;             /* 최근 5 ms 제어 주기의 엔코더 변화량 (D-125) */
+
+/* 0x31 RID 0x0201 원점 설정 (diagTask에서 호출). 정지 상태일 때만 요청을 남긴다 */
+static int diag_zero_pos(void)
+{
+    if (s_win.mode != WIN_OFF || motor_duty() != 0 || s_mot_dcnt != 0)
+        return 1;                               /* → 0x22 */
+    s_cnt_reset_req = 1u;                       /* 실제 0점 이동은 motorTask가 함 (엔코더 단일 작성자) */
+    return 0;
+}
+
+/* Freeze Frame 데이터 (faultTask에서 dtcMutex 안에서 호출, D-130)
+   DID 0x0120: 위치 ‰ 2B, 듀티 ‰ 2B, 5 ms 엔코더 변화 2B, 상태 1B, 가동 시각 ms 4B (빅 엔디언) */
+static void dtc_snap_fill(uint8_t out[DTC_SNAP_LEN])
+{
+    int32_t  dc   = s_mot_dcnt;
+    int16_t  pos  = s_win.pos_pm;
+    int16_t  duty = motor_duty();
+    uint32_t t    = HAL_GetTick();
+    uint8_t  fl   = 0u;
+
+    if (dc > 32767)  dc = 32767;
+    if (dc < -32768) dc = -32768;
+    if (s_win.mode == WIN_POS)  fl |= 0x01u;
+    if (s_win.mode == WIN_OPEN) fl |= 0x02u;
+    if (motor_braking())        fl |= 0x04u;
+    if (s_wc.lost)              fl |= 0x08u;
+    if (s_win.limit)            fl |= 0x10u;
+
+    out[0]  = (uint8_t)((uint16_t)pos >> 8);  out[1] = (uint8_t)pos;
+    out[2]  = (uint8_t)((uint16_t)duty >> 8); out[3] = (uint8_t)duty;
+    out[4]  = (uint8_t)((uint16_t)(int16_t)dc >> 8); out[5] = (uint8_t)dc;
+    out[6]  = fl;
+    out[7]  = (uint8_t)(t >> 24); out[8] = (uint8_t)(t >> 16);
+    out[9]  = (uint8_t)(t >> 8);  out[10] = (uint8_t)t;
 }
 
 #if MOTOR_TEST_KEYS
@@ -739,6 +780,7 @@ void MotorTask(void *argument)
     TickType_t wake = xTaskGetTickCount();
     uint32_t   t_prev = DWT->CYCCNT;
     uint8_t    kp_applied = 0xFFu, ki_applied = 0xFFu, first = 1u, brake = 0u;
+    int32_t    cnt_prev = 0;
 
     (void)argument;
     win_init(&s_win, k_kp_x100[s_kp_idx] / 100.0f, 0.0f, (float)MOTOR_DUTY_MAX_PM);
@@ -809,6 +851,8 @@ void MotorTask(void *argument)
         }
 
         cnt = motor_count();
+        s_mot_dcnt = cnt - cnt_prev;                                 /* D-125: 원점 설정의 정지 판정 */
+        cnt_prev   = cnt;
 
         {
             int16_t out = win_step(&s_win, cnt, MOT_PERIOD_MS / 1000.0f);   /* 위치는 계속 갱신 */

@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include "app/can_drv.h" /* can_frame_t */
+#include "app/uds.h"     /* sec_rng_fn, uds_routine_fn (Day 11) */
 
 /* 진단 CAN ID (diag-spec 1절) */
 #define DIAG_PHYS_RX_ID 0x7E0u /* 물리 주소 요청 */
@@ -20,6 +21,10 @@ typedef struct
 } diag_stats_t;
 
 void diag_init(void);
+
+/* 0x27 난수 함수와 0x31 원점 설정 콜백을 연결한다 (Day 11, D-121·125).
+   rng가 NULL이면 27 01 → 0x22 */
+void diag_set_hooks(sec_rng_fn rng, uds_routine_fn zero_pos);
 
 /* 링 버퍼에서 꺼낸 프레임 하나를 넘긴다 (메인 루프) */
 void diag_on_frame(const can_frame_t* f, uint32_t now_ms);

@@ -1,5 +1,6 @@
 #include "app/dtc.h"
 #include <stddef.h>
+#include <string.h>
 
 #define T  DTC_DEBOUNCE_THRESHOLD
 
@@ -15,6 +16,32 @@ static const uint32_t k_codes[DTC_COUNT] = {
 
 static dtc_entry_t s_dtc[DTC_COUNT];   /* RAM에만 저장 (D6) */
 static uint32_t    s_clear_count;
+/* Freeze Frame: DTC마다 [0] 최초, [1] 최근. RAM에만 저장 (D6, D-129) */
+static uint8_t     s_snap[DTC_COUNT][2][DTC_SNAP_LEN];
+static uint8_t     s_snap_valid[DTC_COUNT];   /* bit 0: 최초 있음, bit 1: 최근 있음 */
+static dtc_snap_fn s_snap_fn;
+
+static void snap_clear(void)
+{
+    memset(s_snap, 0, sizeof s_snap);
+    memset(s_snap_valid, 0, sizeof s_snap_valid);
+}
+
+/* testFailed 0 → 1 순간: 최근 기록은 항상, 최초 기록은 비어 있을 때만 (D-127) */
+static void snap_capture(dtc_id_t id)
+{
+    uint8_t buf[DTC_SNAP_LEN];
+
+    if (s_snap_fn == NULL)
+        return;
+    s_snap_fn(buf);
+    if ((s_snap_valid[id] & 0x01u) == 0u) {
+        memcpy(s_snap[id][0], buf, DTC_SNAP_LEN);
+        s_snap_valid[id] |= 0x01u;
+    }
+    memcpy(s_snap[id][1], buf, DTC_SNAP_LEN);
+    s_snap_valid[id] |= 0x02u;
+}
 
 static void reset_entry(dtc_entry_t *e, uint32_t code)
 {
@@ -40,6 +67,7 @@ void dtc_init(void)
 {
     for (int i = 0; i < DTC_COUNT; i++)
         reset_entry(&s_dtc[i], k_codes[i]);
+    snap_clear();
 }
 
 void dtc_report(dtc_id_t id, int failed)
@@ -55,8 +83,12 @@ void dtc_report(dtc_id_t id, int failed)
             e->counter = 0;                 /* jump up: 정상 이력이 고장 검출을 늦추지 않게 */
         if (e->counter < T)
             e->counter++;
-        if (e->counter >= T)
+        if (e->counter >= T) {
+            int rising = (e->status & DTC_ST_TF) == 0u;
             on_failed(e);
+            if (rising)
+                snap_capture(id);                 /* 확정이 유지되는 동안 매 판정마다 찍지 않음 */
+        }
     } else {
         if (e->counter > -T)
             e->counter--;
@@ -73,8 +105,11 @@ void dtc_report_final(dtc_id_t id, int failed)
         return;
     e = &s_dtc[id];
     if (failed) {
+        int rising = (e->status & DTC_ST_TF) == 0u;
         e->counter = T;          /* 디바운스를 다 마친 것과 같은 상태 */
         on_failed(e);
+        if (rising)
+            snap_capture(id);
     } else {
         e->counter = -T;
         on_passed(e);
@@ -103,6 +138,7 @@ void dtc_clear_all(void)
 {
     for (int i = 0; i < DTC_COUNT; i++)
         reset_entry(&s_dtc[i], k_codes[i]);
+    snap_clear();                                /* 14 FF FF FF는 Freeze Frame도 지움 (D-129) */
     s_clear_count++;
 }
 
@@ -124,4 +160,24 @@ int8_t dtc_fdc(dtc_id_t id)
     c = s_dtc[id].counter;
     /* +T → +127, −T → −128. 곱셈을 먼저 해서 정수 나눗셈의 버림을 줄인다 */
     return (int8_t)((c >= 0) ? (c * 127) / T : (c * 128) / T);
+}
+
+void dtc_set_snapshot_fn(dtc_snap_fn fn)
+{
+    s_snap_fn = fn;
+}
+
+int dtc_snapshot(dtc_id_t id, uint8_t rec, uint8_t out[DTC_SNAP_LEN])
+{
+    uint8_t k;
+
+    if ((unsigned)id >= (unsigned)DTC_COUNT)
+        return 0;
+    if (rec == DTC_SNAP_REC_FIRST)     k = 0u;
+    else if (rec == DTC_SNAP_REC_LAST) k = 1u;
+    else                               return 0;
+    if ((s_snap_valid[id] & (1u << k)) == 0u)
+        return 0;
+    memcpy(out, s_snap[id][k], DTC_SNAP_LEN);
+    return 1;
 }

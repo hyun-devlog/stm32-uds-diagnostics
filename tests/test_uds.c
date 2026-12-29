@@ -1,10 +1,11 @@
 /* UDS 디스패처 단위시험 (맥북 호스트)
-   빌드: cc -std=c11 -Wall -Wextra -I firmware/Core/Inc tests/test_uds.c firmware/Core/Src/app/uds.c firmware/Core/Src/app/did.c firmware/Core/Src/app/dtc.c -o build_test/test_uds */
+   빌드: cc -std=c11 -Wall -Wextra -I firmware/Core/Inc tests/test_uds.c firmware/Core/Src/app/uds.c firmware/Core/Src/app/did.c firmware/Core/Src/app/dtc.c firmware/Core/Src/app/security.c -o build_test/test_uds */
 #include <stdio.h>
 #include <string.h>
 #include "app/uds.h"
 #include "app/did.h"
 #include "app/dtc.h"
+#include "app/security.h"
 
 /* "지원하지 않는 서비스" 시험에 쓰는 SID.
    구현 계획(Day 1~21)에 없는 서비스를 고른다. 서비스를 추가하면 여기부터 확인 */
@@ -498,6 +499,188 @@ static void test_rdbi_selftest(void)                   /* REQ-DIAG-021 */
                                     0x00, 0x00, 0xB5, 0x60,  0x00, 0x00, 0x03, 0x21 }, 20));
 }
 
+/* ---- 0x27 SecurityAccess, 0x31 RoutineControl (Day 11, REQ-DIAG-022·023) ---- */
+static uint32_t rng_fixed(void) { return 0x11223344u; }
+static int g_zero_ret, g_zero_calls;
+static int zero_stub(void) { g_zero_calls++; return g_zero_ret; }
+
+#define T_SEC 20000u   /* 부팅 지연(10 s)이 끝난 시각 */
+static const uint8_t k_ext[]   = { 0x10, 0x03 };
+static const uint8_t k_seed[]  = { 0x27, 0x01 };
+static const uint8_t k_zero[]  = { 0x31, 0x01, 0x02, 0x01 };
+
+static void sec_setup(uds_t *u)
+{
+    uds_init(u);
+    uds_set_hooks(u, rng_fixed, zero_stub);
+    g_zero_ret = 0; g_zero_calls = 0;
+}
+
+/* 확장 세션 → Seed → 올바른 Key. 마지막 응답이 67 02이면 1 */
+static int sec_unlock(uds_t *u, uint32_t now)
+{
+    uint8_t key[6] = { 0x27, 0x02 };
+    uint32_t k;
+    req(u, k_ext, 2, 0, now);
+    req(u, k_seed, 2, 0, now);
+    if (!(g_sent && g_rsp[0] == 0x67u)) return 0;
+    k = sec_compute_key(((uint32_t)g_rsp[2] << 24) | ((uint32_t)g_rsp[3] << 16) |
+                        ((uint32_t)g_rsp[4] << 8) | g_rsp[5]);
+    key[2] = (uint8_t)(k >> 24); key[3] = (uint8_t)(k >> 16); key[4] = (uint8_t)(k >> 8); key[5] = (uint8_t)k;
+    req(u, key, 6, 0, now);
+    return rsp_is((const uint8_t[]){ 0x67, 0x02 }, 2);
+}
+
+static void test_sa_session(void)
+{
+    uds_t u; sec_setup(&u);
+    req(&u, k_seed, 2, 0, T_SEC);                                  /* 기본 세션 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x7F }, 3));
+}
+
+static void test_sa_boot_delay(void)                               /* H2 */
+{
+    uds_t u; sec_setup(&u);
+    req(&u, k_ext, 2, 0, 3000u);
+    req(&u, k_seed, 2, 0, 3000u);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x37 }, 3));
+}
+
+static void test_sa_unlock_and_routine(void)
+{
+    uds_t u; sec_setup(&u);
+    CHECK(sec_unlock(&u, T_SEC));
+    req(&u, k_seed, 2, 0, T_SEC);                                  /* 해제 상태 Seed 0 */
+    CHECK(rsp_is((const uint8_t[]){ 0x67, 0x01, 0, 0, 0, 0 }, 6));
+    req(&u, k_zero, 4, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x71, 0x01, 0x02, 0x01 }, 4));
+    CHECK(g_zero_calls == 1);
+}
+
+static void test_sa_length(void)
+{
+    uds_t u; sec_setup(&u);
+    req(&u, k_ext, 2, 0, T_SEC);
+    req(&u, (const uint8_t[]){ 0x27, 0x01, 0x00 }, 3, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x13 }, 3));
+    req(&u, (const uint8_t[]){ 0x27, 0x02, 1, 2, 3 }, 5, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x13 }, 3));
+    req(&u, (const uint8_t[]){ 0x27, 0x03 }, 2, 0, T_SEC);           /* 레벨 2 없음 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x12 }, 3));
+}
+
+static void test_sa_wrong_keys(void)                               /* H3, D-119 */
+{
+    uds_t u; sec_setup(&u);
+    const uint8_t bad[] = { 0x27, 0x02, 0, 0, 0, 0 };
+    req(&u, k_ext, 2, 0, T_SEC);
+    req(&u, k_seed, 2, 0, T_SEC); req(&u, bad, 6, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x35 }, 3));
+    req(&u, k_seed, 2, 0, T_SEC); req(&u, bad, 6, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x35 }, 3));
+    req(&u, bad, 6, 0, T_SEC);                                     /* Seed 없이 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x24 }, 3));
+    req(&u, k_seed, 2, 0, T_SEC); req(&u, bad, 6, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x36 }, 3));
+    req(&u, k_seed, 2, 0, T_SEC + 3000u);                          /* 지연 중 (S3 안에서) */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x37 }, 3));
+}
+
+static void test_routine_nrc(void)                                 /* H1, D-118, D-125 */
+{
+    uds_t u; sec_setup(&u);
+    req(&u, k_zero, 4, 0, T_SEC);                                  /* 기본 세션 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x7F }, 3));
+    req(&u, k_ext, 2, 0, T_SEC);
+    req(&u, k_zero, 4, 0, T_SEC);                                  /* 잠김 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x33 }, 3));
+    req(&u, (const uint8_t[]){ 0x31, 0x02, 0x02, 0x01 }, 4, 0, T_SEC);   /* 잠김이면 서브 기능보다 0x33 먼저 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x33 }, 3));
+    CHECK(sec_unlock(&u, T_SEC));
+    req(&u, (const uint8_t[]){ 0x31, 0x02, 0x02, 0x01 }, 4, 0, T_SEC);   /* stopRoutine 미지원 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x12 }, 3));
+    req(&u, (const uint8_t[]){ 0x31, 0x01, 0x02, 0x02 }, 4, 0, T_SEC);   /* 없는 RID */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x31 }, 3));
+    req(&u, (const uint8_t[]){ 0x31, 0x01, 0x02 }, 3, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x13 }, 3));
+    g_zero_ret = 1;                                                /* 창문이 움직이는 중 */
+    req(&u, k_zero, 4, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x22 }, 3));
+}
+
+static void test_relock(void)                                      /* D-122 */
+{
+    uds_t u; sec_setup(&u);
+    CHECK(sec_unlock(&u, T_SEC));
+    req(&u, k_ext, 2, 0, T_SEC);                                   /* 같은 세션 재진입 */
+    req(&u, k_zero, 4, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x33 }, 3));
+    CHECK(sec_unlock(&u, T_SEC));
+    uds_poll(&u, T_SEC + UDS_S3_MS);                               /* S3 만료 */
+    req(&u, k_ext, 2, 0, T_SEC + UDS_S3_MS);
+    req(&u, k_zero, 4, 0, T_SEC + UDS_S3_MS);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x31, 0x33 }, 3));
+}
+
+static void test_no_hooks(void)
+{
+    uds_t u; uds_init(&u);
+    req(&u, k_ext, 2, 0, T_SEC);
+    req(&u, k_seed, 2, 0, T_SEC);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x22 }, 3));      /* 난수원 연결 전 */
+}
+
+/* ---- 19 04 Freeze Frame (Day 11, REQ-DIAG-024) ---- */
+static void snap_fill(uint8_t out[DTC_SNAP_LEN])
+{
+    static uint8_t n;
+    n++;
+    for (unsigned i = 0; i < DTC_SNAP_LEN; i++) out[i] = (uint8_t)(n * 16 + (int)i);
+}
+
+static void test_rdtc_snapshot(void)                               /* H6, H7 */
+{
+    uds_t u; uds_init(&u);
+    const uint8_t q_all[]   = { 0x19, 0x04, 0xC1, 0x40, 0x87, 0xFF };
+    const uint8_t q_first[] = { 0x19, 0x04, 0xC1, 0x40, 0x87, 0x01 };
+    dtc_init();
+    dtc_set_snapshot_fn(snap_fill);
+
+    req(&u, q_all, 6, 0, 0);                                       /* 기록 없음: DTC + 상태만 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x04, 0xC1, 0x40, 0x87, 0x50 }, 6));
+
+    for (int i = 0; i < 5; i++) dtc_report(DTC_BCM_LOST, 1);     /* 1회째 고장 */
+    for (int i = 0; i < 10; i++) dtc_report(DTC_BCM_LOST, 0);    /* 복구 */
+    for (int i = 0; i < 5; i++) dtc_report(DTC_BCM_LOST, 1);     /* 2회째 고장 */
+
+    req(&u, q_all, 6, 0, 0);
+    CHECK(g_sent && g_rsp_len == 36);                             /* 6 + 2 × (4 + 11) */
+    CHECK(g_rsp[5] == 0x2F);
+    CHECK(g_rsp[6] == 0x01 && g_rsp[7] == 0x01 && g_rsp[8] == 0x01 && g_rsp[9] == 0x20);
+    CHECK(g_rsp[21] == 0x02 && g_rsp[24] == 0x20);                /* 두 번째 기록 헤더 */
+    CHECK(g_rsp[10] != g_rsp[25]);                                /* 최초와 최근이 다른 순간 */
+
+    req(&u, q_first, 6, 0, 0);
+    CHECK(g_sent && g_rsp_len == 21 && g_rsp[6] == 0x01);
+
+    req(&u, (const uint8_t[]){ 0x14, 0xFF, 0xFF, 0xFF }, 4, 0, 0);
+    req(&u, q_first, 6, 0, 0);                                     /* 삭제 직후 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x04, 0xC1, 0x40, 0x87, 0x50 }, 6));
+    dtc_set_snapshot_fn(NULL);
+}
+
+static void test_rdtc_snapshot_nrc(void)
+{
+    uds_t u; uds_init(&u);
+    dtc_init();
+    req(&u, (const uint8_t[]){ 0x19, 0x04, 0x12, 0x34, 0x56, 0x01 }, 6, 0, 0);   /* 없는 DTC */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x19, 0x31 }, 3));
+    req(&u, (const uint8_t[]){ 0x19, 0x04, 0xC1, 0x40, 0x87, 0x03 }, 6, 0, 0);   /* 없는 기록 번호 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x19, 0x31 }, 3));
+    req(&u, (const uint8_t[]){ 0x19, 0x04, 0xC1, 0x40, 0x87 }, 5, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x19, 0x13 }, 3));
+}
+
 int main(void)
 {
     printf("test_dsc_extended\n");                         test_dsc_extended();
@@ -531,6 +714,16 @@ int main(void)
     printf("test_ecu_reset_errors\n");                     test_ecu_reset_errors();
     printf("test_ecu_reset_functional\n");                 test_ecu_reset_functional();
     printf("test_rdbi_selftest\n");                        test_rdbi_selftest();
+    printf("test_sa_session\n");                           test_sa_session();
+    printf("test_sa_boot_delay\n");                        test_sa_boot_delay();
+    printf("test_sa_unlock_and_routine\n");                test_sa_unlock_and_routine();
+    printf("test_sa_length\n");                            test_sa_length();
+    printf("test_sa_wrong_keys\n");                        test_sa_wrong_keys();
+    printf("test_routine_nrc\n");                          test_routine_nrc();
+    printf("test_relock\n");                               test_relock();
+    printf("test_no_hooks\n");                             test_no_hooks();
+    printf("test_rdtc_snapshot\n");                        test_rdtc_snapshot();
+    printf("test_rdtc_snapshot_nrc\n");                    test_rdtc_snapshot_nrc();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;
