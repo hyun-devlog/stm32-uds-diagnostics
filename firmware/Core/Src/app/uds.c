@@ -33,6 +33,7 @@ typedef struct {
     const uds_subfn_t *subfns;     /* 서브 기능이 없는 서비스는 NULL */
     uint8_t            n_subfn;
     uds_svc_fn         fn;
+    uint8_t            sec;        /* 필요한 보안 레벨 (0: 없음, 1: 0x27 레벨 1 해제) */
 } uds_service_t;
 
 static uint8_t svc_session_control(uds_t *u, const uint8_t *req, uint16_t len,
@@ -46,7 +47,11 @@ static uint8_t svc_read_data_by_id(uds_t *u, const uint8_t *req, uint16_t len,
 static uint8_t svc_clear_dtc(uds_t *u, const uint8_t *req, uint16_t len,
                              uint8_t *rsp, uint16_t *rsp_len);
 static uint8_t svc_read_dtc_info(uds_t *u, const uint8_t *req, uint16_t len,
-                                 uint8_t *rsp, uint16_t *rsp_len);                             
+                                 uint8_t *rsp, uint16_t *rsp_len);  
+static uint8_t svc_security_access(uds_t *u, const uint8_t *req, uint16_t len,
+                                   uint8_t *rsp, uint16_t *rsp_len);
+static uint8_t svc_routine_control(uds_t *u, const uint8_t *req, uint16_t len,
+                                   uint8_t *rsp, uint16_t *rsp_len);                           
 
 static const uds_subfn_t k_dsc_subfns[] = {
     { UDS_SESSION_DEFAULT,  SESS_ALL },
@@ -59,19 +64,29 @@ static const uds_subfn_t k_tp_subfns[] = {
     { 0x00u, SESS_ALL },             /* zeroSubFunction */
 };
 
+static const uds_subfn_t k_sa_subfns[] = {
+    { 0x01u, SESS_EXTENDED },        /* requestSeed 레벨 1 */
+    { 0x02u, SESS_EXTENDED },        /* sendKey 레벨 1 */
+};
+static const uds_subfn_t k_rc_subfns[] = {
+    { 0x01u, SESS_EXTENDED },        /* startRoutine만 지원 */
+};
+
 static const uds_subfn_t k_rdtc_subfns[] = {
     { 0x01u, SESS_ALL },             /* reportNumberOfDTCByStatusMask */
     { 0x02u, SESS_ALL },             /* reportDTCByStatusMask */
 };
 
-/* 서비스 표 (SID 순서대로) */
+/* 서비스 표 (SID 순서대로). 마지막 칸: 필요한 보안 레벨 (Day 11) */
 static const uds_service_t k_services[] = {
-    { 0x10u, SESS_ALL, k_dsc_subfns,  2u, svc_session_control },  /* REQ-DIAG-002 */
-    { 0x11u, SESS_ALL, k_er_subfns,   1u, svc_ecu_reset       },  /* REQ-DIAG-018 */
-    { 0x14u, SESS_ALL, NULL,          0u, svc_clear_dtc       },  /* REQ-DIAG-017 */
-    { 0x19u, SESS_ALL, k_rdtc_subfns, 2u, svc_read_dtc_info   },  /* REQ-DIAG-015, 016 */
-    { 0x22u, SESS_ALL, NULL,          0u, svc_read_data_by_id },  /* REQ-DIAG-008 */
-    { 0x3Eu, SESS_ALL, k_tp_subfns,   1u, svc_tester_present  },  /* REQ-DIAG-004 */
+    { 0x10u, SESS_ALL,      k_dsc_subfns,  2u, svc_session_control, 0u },  /* REQ-DIAG-002 */
+    { 0x11u, SESS_ALL,      k_er_subfns,   1u, svc_ecu_reset,       0u },  /* REQ-DIAG-018 */
+    { 0x14u, SESS_ALL,      NULL,          0u, svc_clear_dtc,       0u },  /* REQ-DIAG-017 */
+    { 0x19u, SESS_ALL,      k_rdtc_subfns, 2u, svc_read_dtc_info,   0u },  /* REQ-DIAG-015, 016 */
+    { 0x22u, SESS_ALL,      NULL,          0u, svc_read_data_by_id, 0u },  /* REQ-DIAG-008 */
+    { 0x27u, SESS_EXTENDED, k_sa_subfns,   2u, svc_security_access, 0u },  /* REQ-DIAG-022 (Day 11) */
+    { 0x31u, SESS_EXTENDED, k_rc_subfns,   1u, svc_routine_control, 1u },  /* REQ-DIAG-023 (Day 11) */
+    { 0x3Eu, SESS_ALL,      k_tp_subfns,   1u, svc_tester_present,  0u },  /* REQ-DIAG-004 */
 };
 #define N_SERVICES (sizeof k_services / sizeof k_services[0])
 
@@ -112,6 +127,15 @@ void uds_init(uds_t *u)
     u->s3_deadline    = 0u;
     u->cnt_s3_timeout = 0u;
     u->reset_req      = 0u;
+    u->zero_pos       = NULL;
+    u->now_ms         = 0u;
+    sec_init(&u->sec, 0u, NULL);                   /* 부팅 직후 10 s 지연 (D-120) */
+}
+
+void uds_set_hooks(uds_t *u, sec_rng_fn rng, uds_routine_fn zero_pos)
+{
+    u->sec.rng  = rng;
+    u->zero_pos = zero_pos;
 }
 
 int uds_handle(uds_t *u, const uint8_t *req, uint16_t len, uint8_t functional,
@@ -129,6 +153,8 @@ int uds_handle(uds_t *u, const uint8_t *req, uint16_t len, uint8_t functional,
     if (len == 0u)
         return 0;                                  /* SID조차 없으면 응답할 대상이 없음 */
 
+    u->now_ms = now_ms;                            /* 0x27 지연 판정용 (서비스 함수 인자를 늘리지 않음) */
+
     /* 1. SID 지원 → 0x11 */
     svc = find_service(req[0]);
     if (svc == NULL) { nrc = UDS_NRC_SNS; goto negative; }
@@ -136,7 +162,8 @@ int uds_handle(uds_t *u, const uint8_t *req, uint16_t len, uint8_t functional,
     /* 2. SID가 현재 세션에서 허용 → 0x7F */
     if ((svc->sessions & sess_bit(u->session)) == 0u) { nrc = UDS_NRC_SNSIAS; goto negative; }
 
-    /* (3. 보안 수준 → 0x33: 범위 밖) */
+    /* 3. 보안 수준 → 0x33 (Day 11, D-118) */
+    if (svc->sec != 0u && !sec_unlocked(&u->sec)) { nrc = UDS_NRC_SAD; goto negative; }
 
     if (svc->subfns != NULL) {
         /* 4. 최소 길이: SID + 서브 기능 → 0x13 */
@@ -181,6 +208,7 @@ void uds_poll(uds_t *u, uint32_t now_ms)
     if (u->session != UDS_SESSION_DEFAULT && time_reached(now_ms, u->s3_deadline)) {
         u->session = UDS_SESSION_DEFAULT;
         u->cnt_s3_timeout++;
+        sec_lock(&u->sec);                         /* S3 만료로 다시 잠금 (D-122) */
     }
 }
 
@@ -198,6 +226,7 @@ static uint8_t svc_session_control(uds_t *u, const uint8_t *req, uint16_t len,
         return UDS_NRC_IMLOIF;
 
     u->session = session;                          /* 같은 세션으로 다시 들어와도 허용 */
+    sec_lock(&u->sec);                             /* 0x10을 받으면 다시 잠금 (D-122) */
 
     rsp[0] = 0x50u;
     rsp[1] = session;
@@ -347,5 +376,61 @@ static uint8_t svc_read_dtc_info(uds_t *u, const uint8_t *req, uint16_t len,
         pos    = 6u;
     }
     *rsp_len = pos;
+    return 0u;
+}
+
+/* 0x27 SecurityAccess 레벨 1 (Day 11)
+   27 01 → 67 01 <Seed 4B>,  27 02 <Key 4B> → 67 02
+   판정 순서: 길이 0x13 → (security.c) 지연 0x37 → 순서 0x24 → 키 0x35/0x36 (D-124) */
+static uint8_t svc_security_access(uds_t *u, const uint8_t *req, uint16_t len,
+                                   uint8_t *rsp, uint16_t *rsp_len)
+{
+    uint8_t sf = (uint8_t)(req[1] & (uint8_t)~UDS_SPRMIB);
+    uint8_t nrc;
+
+    if (sf == 0x01u) {
+        if (len != 2u)
+            return UDS_NRC_IMLOIF;
+        nrc = sec_request_seed(&u->sec, u->now_ms, &rsp[2]);
+        if (nrc != 0u)
+            return nrc;
+        rsp[0] = 0x67u;
+        rsp[1] = sf;
+        *rsp_len = (uint16_t)(2u + SEC_SEED_LEN);
+        return 0u;
+    }
+
+    /* sf == 0x02 (서브 기능 표에서 걸러짐) */
+    if (len != (uint16_t)(2u + SEC_SEED_LEN))
+        return UDS_NRC_IMLOIF;
+    nrc = sec_send_key(&u->sec, u->now_ms, &req[2]);
+    if (nrc != 0u)
+        return nrc;
+    rsp[0] = 0x67u;
+    rsp[1] = sf;
+    *rsp_len = 2u;
+    return 0u;
+}
+
+/* 0x31 RoutineControl startRoutine (Day 11)
+   31 01 02 01 → 71 01 02 01. 세션(0x7F)·보안(0x33)은 uds_handle이 먼저 판정 */
+static uint8_t svc_routine_control(uds_t *u, const uint8_t *req, uint16_t len,
+                                   uint8_t *rsp, uint16_t *rsp_len)
+{
+    uint16_t rid;
+
+    if (len != 4u)
+        return UDS_NRC_IMLOIF;
+    rid = (uint16_t)(((uint16_t)req[2] << 8) | req[3]);
+    if (rid != UDS_RID_ZERO_POS)
+        return UDS_NRC_ROOR;
+    if (u->zero_pos == NULL || u->zero_pos() != 0)
+        return UDS_NRC_CNC;                        /* 창문이 정지 상태가 아님 (D-125) */
+
+    rsp[0] = 0x71u;
+    rsp[1] = 0x01u;
+    rsp[2] = req[2];
+    rsp[3] = req[3];
+    *rsp_len = 4u;
     return 0u;
 }

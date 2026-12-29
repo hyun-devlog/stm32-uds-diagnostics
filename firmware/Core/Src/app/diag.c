@@ -42,6 +42,11 @@ void diag_init(void)
     s_reset_wait = 0u;
 }
 
+void diag_set_hooks(sec_rng_fn rng, uds_routine_fn zero_pos)
+{
+    uds_set_hooks(&s_uds, rng, zero_pos);
+}
+
 /* 요청 하나를 UDS로 처리하고, 보낼 응답이 있으면 ISO-TP로 보낸다 */
 static void handle_request(const uint8_t *req, uint16_t len, uint8_t functional, uint32_t now_ms)
 {
