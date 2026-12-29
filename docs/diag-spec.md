@@ -41,7 +41,7 @@
 | DiagnosticSessionControl | `0x10` | O | O | (Day 16) | 아니요 | 구현 완료 (서브 기능 `0x01`, `0x03`) |
 | ECUReset | `0x11` | O | O | (Day 16) | 아니요 | 구현 완료 (Day 6, hardReset(`0x01`)만 지원) |
 | ClearDiagnosticInformation | `0x14` | O | O | (Day 16) | 아니요 | 구현 중 (Day 5, 전체 DTC 삭제 그룹 `FFFFFF`만 지원) |
-| ReadDTCInformation | `0x19` | O | O | (Day 16) | 아니요 | 구현 중 (Day 5, 서브 기능 `0x01`, `0x02` 지원) |
+| ReadDTCInformation | `0x19` | O | O | (Day 16) | 아니요 | 구현 (Day 5 `0x01`·`0x02`, Day 11 `0x04` Freeze Frame) |
 | ReadDataByIdentifier | `0x22` | O | O | (Day 16) | 아니요 (DID별 세션 접근 조건은 6절 참조) | 구현 (Day 4) |
 | SecurityAccess | `0x27` | X (`0x7F`) | O | (Day 16) | 아니요 (해당 서비스에서 보안 해제 수행) | 구현 (Day 11, 레벨 1: `0x01`/`0x02`). 보드 미검증 |
 | RoutineControl | `0x31` | X (`0x7F`) | O | (Day 16) | 예 (레벨 1) | 구현 (Day 11, `startRoutine` `0x01`, RID `0x0201`만 지원). 보드 미검증 |
@@ -89,6 +89,7 @@
 | `REQ-DIAG-021` | 부팅 시 자가 점검 결과를 DID `0x0103`으로 제공하며, 확장 세션에서만 조회할 수 있어야 한다. | 실험 ⑦: 기본 세션에서 `7F 22 31` 반환, 확장 세션에서 응답 데이터(17 B)와 부팅 메시지의 출력값 일치 확인 | Day 8 |
 | `REQ-DIAG-022` | ECU는 확장 세션에서 `27 01` 요청에 `67 01 <Seed 4B>`로 응답하고, `27 02 <Key 4B>` 요청의 Key가 유효하면 `67 02`로 응답하여 보안 레벨 1을 해제해야 한다. 잘못된 Key가 3회 입력되면 `0x36`을 반환하고, 이후 10,000 ms 동안 `0x37`을 반환해야 한다. 부팅 직후에도 동일한 지연을 적용해야 한다. 유효한 Seed 없이 Key를 요청하면 `0x24`를 반환해야 하며, `0x10` 요청 또는 S3 만료 시 보안 상태를 다시 잠가야 한다. | ISO 14229-1 요약 자료, 공개 취약점 사례(시도 제한·지연 부재) | `test_security` 전체, `test_sa_session`, `test_sa_boot_delay`, `test_sa_length`, `test_sa_wrong_keys`, `test_relock`, `test_no_hooks` |
 | `REQ-DIAG-023` | ECU는 확장 세션에서 보안 레벨 1이 해제된 경우에만 `31 01 02 01` 요청을 수행하고 `71 01 02 01`로 응답해야 한다. 기본 세션에서는 `0x7F`, 보안 잠금 상태에서는 `0x33`, 창문이 정지 상태(모드 OFF, 듀티 0, 최근 5 ms 동안 엔코더 변화 0)가 아니면 `0x22`, 지원하지 않는 RID에는 `0x31`을 반환해야 한다. | Day 9 한계(원점 복귀 없음), D18 | `test_sa_unlock_and_routine`, `test_routine_nrc`, `test_relock` |
+| `REQ-DIAG-024` | ECU는 DTC의 `testFailed`가 0에서 1로 전환되는 시점에 창문 상태(DID `0x0120`, 11 B)를 저장해야 한다. 기록 `0x01`은 삭제 이후 최초 발생 기록, `0x02`는 가장 최근 발생 기록으로 관리한다. `19 04 <DTC 3B> <기록 번호>` 요청에는 `59 04 <DTC 3B> <상태> [<기록 번호> 01 01 20 <데이터 11B>]...` 형식으로 응답해야 한다. 저장된 기록이 없으면 DTC와 상태만 반환하고, 존재하지 않는 DTC 또는 지원하지 않는 기록 번호에는 `0x31`을 반환해야 한다. `14 FF FF FF` 요청 시 저장된 기록도 함께 삭제해야 한다. | ISO 14229-1 `0x19 04` 요약 자료, M1-3·T11-3 | `test_snap_first_last`, `test_snap_clear`, `test_snap_cycle_keeps`, `test_snap_final`, `test_snap_bad_args`, `test_rdtc_snapshot`, `test_rdtc_snapshot_nrc` |
 
 ## 5. NRC 판정 순서 (Day 3)
 
@@ -135,10 +136,24 @@
 
 | DTC | 고장 정의 | 고장 판정 조건 | 디바운스 임계값 (고장 확정 기준) | 지원 상태 비트 | Freeze Frame 저장 항목 | 요구사항 ID |
 |---|---|---|---|---|---|---|
-| `0x96011C` (B1601-1C) | 창문 위치 센서 값 범위 초과 | 위치 값 > 100 % | 카운터 +1/−1, 문턱 5 (지속 고장 시 약 50 ms) | `0x7F` | 미지원 (범위 밖) | `REQ-DIAG-012` |
-| `0x960219` (B1602-19) | 창문 모터 과전류 | 전류 값 > 문턱 (주입 값) | 카운터 +1/−1, 문턱 5 (지속 고장 시 약 50 ms) | `0x7F` | 미지원 (범위 밖) | `REQ-DIAG-013` |
-| `0xC14087` (U0140-87) | 차체 제어기(BCM) 메시지 누락 | WIN_CMD(`0x2A0`)를 150 ms 동안 수신하지 못한 경우. 최초 정상 수신 이전에는 고장 판정을 수행하지 않으며, DTC 상태는 `0x50`으로 유지함. USART `b`/`B` 모의 고장 주입 기능 유지 (Day 10) | 카운터 +1/−1, 판정 임계값 5. 실패 확정 40 ms, 통과 확정 90 ms (Day 10 실측) | `0x7F` | 미지원 (범위 밖) | `REQ-DIAG-014` |
-| `0xF00047` (U3000-47) | 제어기 내부 고장: Window Watchdog(WWDG) 리셋 발생 | 부팅 시 `RCC_CSR.WWDGRSTF` = 1 | 미적용 (부팅 시 1회 검사 후 최종 판정 결과 직접 기록) | `0x7F` | 미지원 (구현 범위 외) | `REQ-DIAG-019` |
+| `0x96011C` (B1601-1C) | 창문 위치 센서 값 범위 초과 | 위치 값 > 100% | 카운터 +1/−1, 임계값 5 (고장 지속 시 약 50 ms) | `0x7F` | DID `0x0120` (최초·최근 기록, Day 11) | `REQ-DIAG-012` |
+| `0x960219` (B1602-19) | 창문 모터 과전류 | 전류 값 > 임계값 (주입 값) | 카운터 +1/−1, 임계값 5 (고장 지속 시 약 50 ms) | `0x7F` | DID `0x0120` (최초·최근 기록, Day 11) | `REQ-DIAG-013` |
+| `0xC14087` (U0140-87) | 차체 제어기(BCM) 메시지 누락 | WIN_CMD(`0x2A0`)를 150 ms 동안 수신하지 못한 경우. 최초 정상 수신 전에는 고장 판정을 수행하지 않으며, DTC 상태는 `0x50`으로 유지함. USART `b`/`B` 모의 고장 주입 기능 유지 (Day 10) | 카운터 +1/−1, 임계값 5 (실패 확정 40 ms, 통과 확정 90 ms, Day 10 실측) | `0x7F` | DID `0x0120` (최초·최근 기록, Day 11) | `REQ-DIAG-014` |
+| `0xF00047` (U3000-47) | 제어기 내부 고장: Window Watchdog(WWDG) 리셋 발생 | 부팅 시 `RCC_CSR.WWDGRSTF` = 1 | 미적용 (부팅 시 1회 검사 후 최종 판정 결과를 직접 기록) | `0x7F` | 미저장 (스냅샷 함수 연결 전에 판정, Day 11) | `REQ-DIAG-019` |
+
+### Freeze Frame 데이터 (DID `0x0120`, Day 11)
+
+| 바이트 | 항목 | 형식 | 비고 |
+|---|---|---|---|
+| 0~1 | 창문 위치 | int16 ‰ | `win_t.pos_pm` |
+| 2~3 | 모터 듀티 | int16 ‰ | `motor_duty()`. 브레이크 적용 중에는 0 |
+| 4~5 | 엔코더 변화량 | int16 카운트 / 5 ms | 출력이 0이어도 회전 중이면 0이 아님 (Day 10 관성 회전) |
+| 6 | 상태 플래그 | 비트 필드 | bit 0 위치 제어, bit 1 UART 시험 모드, bit 2 브레이크, bit 3 통신 두절, bit 4 끝단 구동 차단 |
+| 7~10 | 가동 시간 | uint32 ms | `HAL_GetTick()`, 리셋 시 0부터 시작 |
+
+- 저장 시점은 `testFailed`가 0에서 1로 전환되는 시점(디바운스 확정)이며, 실제 고장 발생 시점보다 최대 40 ms 늦을 수 있다.
+- 기록 번호 `0x01`(삭제 이후 최초 발생 기록)은 덮어쓰지 않으며, `0x02`(최근 발생 기록)는 고장이 발생할 때마다 갱신한다.
+- 전압 항목은 ADC 입력 연결 여부를 확인한 후 추가한다.
 
 - 정의 근거 및 한계:
   - **근거 수준:** SAE J2012 원문 및 DTC·FTB 목록이 수록된 J2012-DA는 유료 문서이므로 직접 확인하지 못하였다. SAE의 공식 문서 소개를 통해 확인한 범위는 DTC 형식 식별자 `0x00`과 `0x04`의 구분 및 제조사 정의 코드 범위의 존재로 한정된다. 개별 DTC 코드와 FTB의 의미는 실제 차량 정비 자료의 사용 사례를 기반으로 추정하였으며, 표준 원문과의 일치 여부는 검증하지 않았다.
@@ -184,6 +199,7 @@
 | `REQ-SAFE-002` 통신 두절 시 정지 | D13 | `wincom.c`(`wincom_poll()`, 150 ms), `tasks.c`(`MotorTask()` 통신 두절 판정·브레이크 상태 유지), `motor.c`(`motor_brake()`) | `test_timeout_edge`, `test_rx_after_now`, `test_tick_wrap`, `test_recover_needs_new_req`, `test_brake` | 수동 검증: Day 10 실험 ②·②-b (`day10_stop*.txt`, `day10_brake*.txt`) | 단위시험 통과. 보드 시험: 마지막 메시지 수신부터 브레이크 상태 전환까지 150~153 ms(11/11), 브레이크 적용 후 추가 이동량 307~336카운트(6/6, 400카운트 이하), 동일한 req_id 수신에 따른 재구동 0회(11회 시험) |
 | `REQ-DIAG-022` SecurityAccess | D12 | `security.c`(`sec_request_seed()`, `sec_send_key()`, `sec_lock()`), `uds.c`(`svc_security_access()`, 재잠금 처리), `diag.c`(`diag_set_hooks()`) | `test_security`(12개 함수, 39 checks), `test_sa_session`, `test_sa_boot_delay`, `test_sa_length`, `test_sa_wrong_keys`, `test_relock`, `test_no_hooks` | 자동(준비): `sa_default` (Day 12 실행 예정) | 단위시험 통과. **보드 미검증**(RNG 미연결로 보드에서 `27 01` 요청 시 `0x22` 반환, D-126) |
 | `REQ-DIAG-023` 원점 설정 루틴 | D12, D18 | `uds.c`(`svc_routine_control()`, 판정 3단계), `tasks.c`(`diag_zero_pos()`, `s_mot_dcnt`) | `test_sa_unlock_and_routine`, `test_routine_nrc`, `test_relock` | 자동(준비): `rc_default`, `rc_locked` (Day 12 실행 예정) | 단위시험 통과. 정지 상태 판정 및 실제 원점 설정 동작은 **보드 미검증** |
+| `REQ-DIAG-024` Freeze Frame | D6, D13 | `dtc.c`(`snap_capture()`, `dtc_snapshot()`, `dtc_set_snapshot_fn()`), `uds.c`(`read_dtc_snapshot()`), `tasks.c`(`dtc_snap_fill()`) | `test_snap_first_last`, `test_snap_clear`, `test_snap_cycle_keeps`, `test_snap_final`, `test_snap_bad_args`, `test_rdtc_snapshot`, `test_rdtc_snapshot_nrc` | 자동(준비): `rdtc_snap_none`, `rdtc_snap_bad_dtc` / 수동: Day 12 이동 중 통신 두절 스냅샷 검증 | 단위시험 통과. 실제 스냅샷 저장 데이터는 **보드 미검증** |
 
 ### 추적표를 통해 확인한 요구사항 및 검증 공백 (Day 7)
 
