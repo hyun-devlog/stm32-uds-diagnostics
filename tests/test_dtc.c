@@ -168,6 +168,92 @@ static void test_invalid_id(void)
     CHECK(ST(DTC_POS_RANGE) == 0x50);
 }
 
+/* ---- Freeze Frame (Day 11, D-127~130) ---- */
+static int g_snap_calls;
+static void snap_stub(uint8_t out[DTC_SNAP_LEN])
+{
+    g_snap_calls++;
+    for (unsigned i = 0; i < DTC_SNAP_LEN; i++)
+        out[i] = (uint8_t)(g_snap_calls * 16 + (int)i);   /* 몇 번째 호출인지 첫 바이트로 구분 */
+}
+
+static void test_snap_first_last(void)
+{
+    uint8_t b[DTC_SNAP_LEN];
+    dtc_init();
+    dtc_set_snapshot_fn(NULL);
+    report_n(DTC_BCM_LOST, 1, 5);
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_FIRST, b) == 0);     /* 함수 없으면 기록 없음 */
+
+    dtc_init();
+    g_snap_calls = 0;
+    dtc_set_snapshot_fn(snap_stub);
+    report_n(DTC_BCM_LOST, 1, 4);
+    CHECK(g_snap_calls == 0);                                           /* 확정 전 */
+    report_n(DTC_BCM_LOST, 1, 1);
+    CHECK(g_snap_calls == 1);                                           /* 5번째 판정 = TF 0→1 */
+    report_n(DTC_BCM_LOST, 1, 20);
+    CHECK(g_snap_calls == 1);                                           /* 고장이 이어지는 동안 다시 찍지 않음 */
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_FIRST, b) == 1 && b[0] == 0x10);
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_LAST, b) == 1 && b[0] == 0x10);
+
+    report_n(DTC_BCM_LOST, 0, 10);                                      /* 복구: TF 해제 */
+    CHECK((ST(DTC_BCM_LOST) & DTC_ST_TF) == 0);
+    report_n(DTC_BCM_LOST, 1, 5);                                       /* 재발 */
+    CHECK(g_snap_calls == 2);
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_FIRST, b) == 1 && b[0] == 0x10);   /* 최초 유지 */
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_LAST, b) == 1 && b[0] == 0x20 && b[10] == 0x2A);
+    CHECK(dtc_snapshot(DTC_POS_RANGE, DTC_SNAP_REC_FIRST, b) == 0);    /* 다른 DTC는 영향 없음 */
+}
+
+static void test_snap_clear(void)                                       /* H6, D-129 */
+{
+    uint8_t b[DTC_SNAP_LEN];
+    dtc_init();
+    dtc_set_snapshot_fn(snap_stub);
+    report_n(DTC_BCM_LOST, 1, 5);
+    dtc_clear_all();
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_FIRST, b) == 0);
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_LAST, b) == 0);
+    g_snap_calls = 0;
+    report_n(DTC_BCM_LOST, 1, 5);                                       /* 삭제 후 다시 최초가 됨 */
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_FIRST, b) == 1 && b[0] == 0x10);
+}
+
+static void test_snap_cycle_keeps(void)                                 /* 운전 사이클 변경은 기록을 지우지 않음 */
+{
+    uint8_t b[DTC_SNAP_LEN];
+    dtc_init();
+    dtc_set_snapshot_fn(snap_stub);
+    report_n(DTC_POS_RANGE, 1, 5);
+    dtc_new_cycle();
+    CHECK(dtc_snapshot(DTC_POS_RANGE, DTC_SNAP_REC_FIRST, b) == 1);
+}
+
+static void test_snap_final(void)
+{
+    uint8_t b[DTC_SNAP_LEN];
+    dtc_init();
+    g_snap_calls = 0;
+    dtc_set_snapshot_fn(snap_stub);
+    dtc_report_final(DTC_WDG_RESET, 1);
+    dtc_report_final(DTC_WDG_RESET, 1);                                 /* 이미 TF: 다시 찍지 않음 */
+    CHECK(g_snap_calls == 1);
+    CHECK(dtc_snapshot(DTC_WDG_RESET, DTC_SNAP_REC_LAST, b) == 1);
+}
+
+static void test_snap_bad_args(void)
+{
+    uint8_t b[DTC_SNAP_LEN];
+    dtc_init();
+    dtc_set_snapshot_fn(snap_stub);
+    report_n(DTC_BCM_LOST, 1, 5);
+    CHECK(dtc_snapshot(DTC_BCM_LOST, 0x03u, b) == 0);
+    CHECK(dtc_snapshot(DTC_BCM_LOST, DTC_SNAP_REC_ALL, b) == 0);       /* 0xFF는 uds.c가 풀어서 부름 */
+    CHECK(dtc_snapshot((dtc_id_t)DTC_COUNT, DTC_SNAP_REC_FIRST, b) == 0);
+    dtc_set_snapshot_fn(NULL);
+}
+
 int main(void)
 {
     printf("test_init_status\n");        test_init_status();
@@ -182,6 +268,11 @@ int main(void)
     printf("test_fdc\n");                test_fdc();
     printf("test_report_final\n");       test_report_final();
     printf("test_invalid_id\n");         test_invalid_id();
+    printf("test_snap_first_last\n");    test_snap_first_last();
+    printf("test_snap_clear\n");         test_snap_clear();
+    printf("test_snap_cycle_keeps\n");   test_snap_cycle_keeps();
+    printf("test_snap_final\n");         test_snap_final();
+    printf("test_snap_bad_args\n");      test_snap_bad_args();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;

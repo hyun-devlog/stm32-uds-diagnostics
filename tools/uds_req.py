@@ -24,6 +24,23 @@ def dtc_name(code):
 
 
 def decode(rsp):
+    if len(rsp) >= 6 and rsp[0] == 0x59 and rsp[1] == 0x04:        # 19 04 Freeze Frame (Day 11)
+        code = int.from_bytes(rsp[2:5], "big")
+        out = [f"  {dtc_name(code)} status 0x{rsp[5]:02X}"]
+        i = 6
+        while i + 4 + 11 <= len(rsp):
+            rec, did, d = rsp[i], int.from_bytes(rsp[i + 2:i + 4], "big"), rsp[i + 4:i + 15]
+            if did == 0x0120:
+                pos = int.from_bytes(d[0:2], "big", signed=True)
+                duty = int.from_bytes(d[2:4], "big", signed=True)
+                dc = int.from_bytes(d[4:6], "big", signed=True)
+                t = int.from_bytes(d[7:11], "big")
+                out.append(f"  기록 0x{rec:02X}: 위치 {pos}‰ 듀티 {duty}‰ 5ms 변화 {dc} 플래그 0x{d[6]:02X} 시각 {t} ms")
+            i += 15
+        if len(out) == 1:
+            out.append("  (저장된 기록 없음)")
+        return "\n".join(out)
+    
     if len(rsp) >= 3 and rsp[0] == 0x59 and rsp[1] == 0x02:
         out = [f"  availability mask 0x{rsp[2]:02X}"]
         for i in range(3, len(rsp) - 3, 4):

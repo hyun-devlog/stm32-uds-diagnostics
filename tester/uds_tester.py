@@ -58,6 +58,8 @@ SCENARIO = [
     ("ecu_reset",            "REQ-DIAG-018", PHYS_ID, h("11 01"), h("51 01"), "eq", RESET_WAIT_S),
     ("session_after_reset",  "REQ-DIAG-018", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
     ("dtc_after_reset",      "REQ-DIAG-015", PHYS_ID, h("19 01 FF"), h("59 01 7F 04 00 00"), "eq", 0),
+    ("rdtc_snap_none",       "REQ-DIAG-024", PHYS_ID, h("19 04 96 01 1C 01"), h("59 04 96 01 1C"), "prefix", 0),
+    ("rdtc_snap_bad_dtc",    "REQ-DIAG-024", PHYS_ID, h("19 04 12 34 56 01"), h("7F 19 31"), "eq", 0),
     ("ecu_reset_soft",       "REQ-DIAG-018", PHYS_ID, h("11 03"), h("7F 11 12"), "eq", 0),
     ("ecu_reset_length",     "REQ-DIAG-018", PHYS_ID, h("11 01 00"), h("7F 11 13"), "eq", 0),
     ("ecu_reset_suppressed", "REQ-DIAG-018", PHYS_ID, h("11 81"), NONE, "eq", RESET_WAIT_S),

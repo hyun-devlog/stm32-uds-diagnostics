@@ -75,6 +75,7 @@ static const uds_subfn_t k_rc_subfns[] = {
 static const uds_subfn_t k_rdtc_subfns[] = {
     { 0x01u, SESS_ALL },             /* reportNumberOfDTCByStatusMask */
     { 0x02u, SESS_ALL },             /* reportDTCByStatusMask */
+    { 0x04u, SESS_ALL },             /* reportDTCSnapshotRecordByDTCNumber (Day 11) */
 };
 
 /* 서비스 표 (SID 순서대로). 마지막 칸: 필요한 보안 레벨 (Day 11) */
@@ -82,7 +83,7 @@ static const uds_service_t k_services[] = {
     { 0x10u, SESS_ALL,      k_dsc_subfns,  2u, svc_session_control, 0u },  /* REQ-DIAG-002 */
     { 0x11u, SESS_ALL,      k_er_subfns,   1u, svc_ecu_reset,       0u },  /* REQ-DIAG-018 */
     { 0x14u, SESS_ALL,      NULL,          0u, svc_clear_dtc,       0u },  /* REQ-DIAG-017 */
-    { 0x19u, SESS_ALL,      k_rdtc_subfns, 2u, svc_read_dtc_info,   0u },  /* REQ-DIAG-015, 016 */
+    { 0x19u, SESS_ALL,      k_rdtc_subfns, 3u, svc_read_dtc_info,   0u },  /* REQ-DIAG-015, 016 */
     { 0x22u, SESS_ALL,      NULL,          0u, svc_read_data_by_id, 0u },  /* REQ-DIAG-008 */
     { 0x27u, SESS_EXTENDED, k_sa_subfns,   2u, svc_security_access, 0u },  /* REQ-DIAG-022 (Day 11) */
     { 0x31u, SESS_EXTENDED, k_rc_subfns,   1u, svc_routine_control, 1u },  /* REQ-DIAG-023 (Day 11) */
@@ -333,6 +334,51 @@ static uint8_t svc_clear_dtc(uds_t *u, const uint8_t *req, uint16_t len,
     return 0u;
 }
 
+/* 19 04 <DTC 3B> <기록 번호> → 59 04 <DTC 3B> <상태> (<기록 번호> 01 <DID 2B> <데이터 11B>)...
+   기록 번호: 01 최초, 02 최근, FF 전체. 저장된 기록이 없으면 DTC와 상태만 (Day 11, D-128) */
+static uint8_t read_dtc_snapshot(const uint8_t *req, uint16_t len,
+                                 uint8_t *rsp, uint16_t *rsp_len)
+{
+    static const uint8_t k_recs[] = { DTC_SNAP_REC_FIRST, DTC_SNAP_REC_LAST };
+    uint32_t code;
+    uint8_t  rec, idx;
+    uint16_t pos;
+    const dtc_entry_t *e = NULL;
+
+    if (len != 6u)
+        return UDS_NRC_IMLOIF;
+    code = ((uint32_t)req[2] << 16) | ((uint32_t)req[3] << 8) | req[4];
+    rec  = req[5];
+    for (idx = 0u; idx < dtc_count(); idx++) {
+        if (dtc_get(idx)->code == code) { e = dtc_get(idx); break; }
+    }
+    if (e == NULL)
+        return UDS_NRC_ROOR;                          /* 없는 DTC */
+    if (rec != DTC_SNAP_REC_FIRST && rec != DTC_SNAP_REC_LAST && rec != DTC_SNAP_REC_ALL)
+        return UDS_NRC_ROOR;                          /* 지원하지 않는 기록 번호 */
+
+    rsp[0] = 0x59u;
+    rsp[1] = 0x04u;
+    rsp[2] = req[2];
+    rsp[3] = req[3];
+    rsp[4] = req[4];
+    rsp[5] = e->status;
+    pos    = 6u;
+    for (uint8_t i = 0u; i < sizeof k_recs; i++) {
+        if (rec != DTC_SNAP_REC_ALL && rec != k_recs[i])
+            continue;
+        if (!dtc_snapshot((dtc_id_t)idx, k_recs[i], &rsp[pos + 4u]))
+            continue;                                 /* 저장된 기록 없음: 건너뜀 */
+        rsp[pos]      = k_recs[i];
+        rsp[pos + 1u] = 1u;                           /* 식별자 수: DID 0x0120 하나 */
+        rsp[pos + 2u] = (uint8_t)(DTC_SNAP_DID >> 8);
+        rsp[pos + 3u] = (uint8_t)(DTC_SNAP_DID & 0xFFu);
+        pos = (uint16_t)(pos + 4u + DTC_SNAP_LEN);
+    }
+    *rsp_len = pos;
+    return 0u;
+}
+
 /* 0x19 ReadDTCInformation
    19 01 <mask> → 59 01 <가용 마스크> <형식 식별자> <개수 2B>
    19 02 <mask> → 59 02 <가용 마스크> (<DTC 3B> <상태>)... */
@@ -345,6 +391,8 @@ static uint8_t svc_read_dtc_info(uds_t *u, const uint8_t *req, uint16_t len,
     uint16_t pos;
 
     (void)u;
+    if (sf == 0x04u)
+        return read_dtc_snapshot(req, len, rsp, rsp_len);
     if (len != 3u)
         return UDS_NRC_IMLOIF;
     mask = req[2];   /* 지원하지 않는 비트(bit 7)는 상태에 1이 될 일이 없어 저절로 무시됨 */

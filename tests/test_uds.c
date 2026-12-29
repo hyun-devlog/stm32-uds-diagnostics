@@ -630,6 +630,57 @@ static void test_no_hooks(void)
     CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x27, 0x22 }, 3));      /* 난수원 연결 전 */
 }
 
+/* ---- 19 04 Freeze Frame (Day 11, REQ-DIAG-024) ---- */
+static void snap_fill(uint8_t out[DTC_SNAP_LEN])
+{
+    static uint8_t n;
+    n++;
+    for (unsigned i = 0; i < DTC_SNAP_LEN; i++) out[i] = (uint8_t)(n * 16 + (int)i);
+}
+
+static void test_rdtc_snapshot(void)                               /* H6, H7 */
+{
+    uds_t u; uds_init(&u);
+    const uint8_t q_all[]   = { 0x19, 0x04, 0xC1, 0x40, 0x87, 0xFF };
+    const uint8_t q_first[] = { 0x19, 0x04, 0xC1, 0x40, 0x87, 0x01 };
+    dtc_init();
+    dtc_set_snapshot_fn(snap_fill);
+
+    req(&u, q_all, 6, 0, 0);                                       /* 기록 없음: DTC + 상태만 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x04, 0xC1, 0x40, 0x87, 0x50 }, 6));
+
+    for (int i = 0; i < 5; i++) dtc_report(DTC_BCM_LOST, 1);     /* 1회째 고장 */
+    for (int i = 0; i < 10; i++) dtc_report(DTC_BCM_LOST, 0);    /* 복구 */
+    for (int i = 0; i < 5; i++) dtc_report(DTC_BCM_LOST, 1);     /* 2회째 고장 */
+
+    req(&u, q_all, 6, 0, 0);
+    CHECK(g_sent && g_rsp_len == 36);                             /* 6 + 2 × (4 + 11) */
+    CHECK(g_rsp[5] == 0x2F);
+    CHECK(g_rsp[6] == 0x01 && g_rsp[7] == 0x01 && g_rsp[8] == 0x01 && g_rsp[9] == 0x20);
+    CHECK(g_rsp[21] == 0x02 && g_rsp[24] == 0x20);                /* 두 번째 기록 헤더 */
+    CHECK(g_rsp[10] != g_rsp[25]);                                /* 최초와 최근이 다른 순간 */
+
+    req(&u, q_first, 6, 0, 0);
+    CHECK(g_sent && g_rsp_len == 21 && g_rsp[6] == 0x01);
+
+    req(&u, (const uint8_t[]){ 0x14, 0xFF, 0xFF, 0xFF }, 4, 0, 0);
+    req(&u, q_first, 6, 0, 0);                                     /* 삭제 직후 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x04, 0xC1, 0x40, 0x87, 0x50 }, 6));
+    dtc_set_snapshot_fn(NULL);
+}
+
+static void test_rdtc_snapshot_nrc(void)
+{
+    uds_t u; uds_init(&u);
+    dtc_init();
+    req(&u, (const uint8_t[]){ 0x19, 0x04, 0x12, 0x34, 0x56, 0x01 }, 6, 0, 0);   /* 없는 DTC */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x19, 0x31 }, 3));
+    req(&u, (const uint8_t[]){ 0x19, 0x04, 0xC1, 0x40, 0x87, 0x03 }, 6, 0, 0);   /* 없는 기록 번호 */
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x19, 0x31 }, 3));
+    req(&u, (const uint8_t[]){ 0x19, 0x04, 0xC1, 0x40, 0x87 }, 5, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x7F, 0x19, 0x13 }, 3));
+}
+
 int main(void)
 {
     printf("test_dsc_extended\n");                         test_dsc_extended();
@@ -671,6 +722,8 @@ int main(void)
     printf("test_routine_nrc\n");                          test_routine_nrc();
     printf("test_relock\n");                               test_relock();
     printf("test_no_hooks\n");                             test_no_hooks();
+    printf("test_rdtc_snapshot\n");                        test_rdtc_snapshot();
+    printf("test_rdtc_snapshot_nrc\n");                    test_rdtc_snapshot_nrc();
 
     printf("\n%d checks, %d failed\n", g_checks, g_fails);
     return g_fails ? 1 : 0;
