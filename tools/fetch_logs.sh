@@ -3,7 +3,7 @@
 # 사용: tools/fetch_logs.sh day12
 set -eu
 PI=${PI:-user@canpi.local}
-for f in $(ssh "$PI" "ls ~/logs/$1_* 2>/dev/null"); do
+for f in $(ssh "$PI" "ls ~/logs/$1* 2>/dev/null"); do
   scp "$PI:$f" docs/logs/
 done
-ls -l docs/logs/"$1"_*
+ls -l docs/logs/"$1"*

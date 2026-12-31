@@ -624,6 +624,18 @@ static void heartbeat(void)
             (unsigned long)((esr & CAN_ESR_EPVF) != 0u), (unsigned long)((esr & CAN_ESR_BOFF) != 0u));
         uart_out(s, k, (int)sizeof s);
     }
+    {
+        rng_hw_stats_t st;
+        uint32_t       pllq = (RCC->PLLCFGR & RCC_PLLCFGR_PLLQ) >> RCC_PLLCFGR_PLLQ_Pos;
+
+        rng_hw_get_stats(&st);                       /* diagTask가 쓰는 값. 출력용이라 동시 갱신은 허용 */
+        k = snprintf(s, sizeof s,
+            "rng ok=%lu seed=%lu clk=%lu rep=%lu to=%lu sr=%02lX pllq=%lu\r\n",
+            (unsigned long)st.ok, (unsigned long)st.seed_err, (unsigned long)st.clk_err,
+            (unsigned long)st.repeat, (unsigned long)st.timeout,
+            (unsigned long)(RNG->SR & 0x67u), (unsigned long)pllq);
+        uart_out(s, k, (int)sizeof s);
+    }
 }
 
 void LogTask(void *argument)
