@@ -1,0 +1,44 @@
+# day12_ff
+# date: 2026-12-31 20:56:19 +0900  host: canpi
+# cmd: python3 sa_check.py --seeds 0 --unlock --zero
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+[세션] 10 03
+  10 03          → 50 03 00 32 01 F4  (0.7 ms)
+[해제] 27 01 → Key → 27 02
+  27 01          → 7F 27 22  (0.7 ms)
+  27 01          → 67 01 75 8D 34 6B  (0.7 ms)
+  Seed 758D346B → Key EC28697F
+  27 02 EC 28 69 7F → 67 02  (0.7 ms)
+  27 01          → 67 01 00 00 00 00  (0.7 ms)
+  해제 성공, 해제 뒤 Seed 0 (정상)
+[원점] 31 01 02 01 x 1 (간격 0.1 s)
+  22 01 01       → 62 01 01 00  (0.7 ms)
+  31 01 02 01    → 71 01 02 01  (0.7 ms)
+  22 01 01       → 62 01 01 00  (0.7 ms)
+  결과: {'71': 1}
+# exit=0
+
+# day12_ff
+# date: 2026-12-31 20:56:30 +0900  host: canpi
+# cmd: python3 uds_req.py 14 FF FF FF
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+> 14 FF FF FF
+< 54  (0.7 ms)
+# exit=0
+
+# day12_ff
+# date: 2026-12-31 20:56:37 +0900  host: canpi
+# cmd: python3 uds_req.py 19 04 C1 40 87 FF
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+> 19 04 C1 40 87 FF
+< 59 04 C1 40 87 00  (0.7 ms)
+# exit=0
+
+# day12_ff
+# date: 2026-12-31 20:56:56 +0900  host: canpi
+# cmd: python3 uds_req.py 19 04 C1 40 87 FF
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+> 19 04 C1 40 87 FF
+< 59 04 C1 40 87 2F 01 01 01 20 02 C8 00 00 00 10 0C 00 00 A8 AF 02 01 01 20 02 C8 00 00 00 10 0C 00 00 A8 AF  (2.3 ms)
+# exit=0
+

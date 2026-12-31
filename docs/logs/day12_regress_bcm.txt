@@ -1,0 +1,5 @@
+(1798716097.302003) bcm_sim: can0, WIN_CMD 0x2A0 / 50 ms, 시작 req=193, 로그 /home/user/logs/day12_regress_bcm.txt
+(1798716097.347305) [sts] mode=OFF pos=0 flags=0x04 WAIT req=193
+(1798716105.549462) [sts] mode=OFF pos=0 flags=0x04 WAIT req=0
+(1798716105.599450) [sts] mode=OFF pos=0 flags=0x04 WAIT req=193
+(1798716130.674708) > q

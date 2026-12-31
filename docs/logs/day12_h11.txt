@@ -1,0 +1,14 @@
+# day12_h11
+# date: 2026-12-31 20:41:46 +0900  host: canpi
+# cmd: python3 sa_check.py --seeds 100 --csv /home/user/logs/day12_h11_seeds.csv
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+[세션] 10 03
+  10 03          → 50 03 00 32 01 F4  (0.7 ms)
+[H5] 27 01 x 100
+  받은 Seed 100개, 서로 다른 값 100개, 중복 0개
+  1인 비트 비율 0.494 (이론값 0.5), 0x00000000 0개
+  처음 5개: 33270AFE 495D4426 1BBF7A7C B62F29BC 88D434F1
+  Seed가 아닌 응답: {'NRC 37': 7, 'NRC 22': 3}
+  저장: /home/user/logs/day12_h11_seeds.csv
+# exit=0
+
