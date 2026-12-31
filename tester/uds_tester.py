@@ -49,15 +49,21 @@ SCENARIO = [
     ("tester_present",       "REQ-DIAG-004", PHYS_ID, h("3E 00"), h("7E 00"), "eq", 0),
     ("rdbi_vin",             "REQ-DIAG-009", PHYS_ID, h("22 F1 90"), h("62 F1 90") + VIN, "eq", 0),
     ("rdbi_pos_default",     "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
+    ("sa_default",           "REQ-DIAG-022", PHYS_ID, h("27 01"), h("7F 27 7F"), "eq", 0),
+    ("rc_default",           "REQ-DIAG-023", PHYS_ID, h("31 01 02 01"), h("7F 31 7F"), "eq", 0),
     ("dsc_extended",         "REQ-DIAG-002", PHYS_ID, h("10 03"), h("50 03") + DSC_TIMING, "eq", 0),
     ("rdbi_pos_extended",    "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("62 01 01"), "prefix", 0),
+    ("rc_locked",            "REQ-DIAG-023", PHYS_ID, h("31 01 02 01"), h("7F 31 33"), "eq", 0),
     # 여러 DID: 응답 49 B = FF 1 + CF 7. 커널 FC의 STmin 0에서 CF 순서(TXFP) 회귀 시험
     ("rdbi_multi_cf",        "REQ-DIAG-008", PHYS_ID, h("22 F1 90 F1 95 F1 90"),
      h("62 F1 90") + VIN + h("F1 95") + SW_VER + h("F1 90") + VIN, "eq", 0),
     # 0x11 ECUReset
     ("ecu_reset",            "REQ-DIAG-018", PHYS_ID, h("11 01"), h("51 01"), "eq", RESET_WAIT_S),
     ("session_after_reset",  "REQ-DIAG-018", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
-    ("dtc_after_reset",      "REQ-DIAG-015", PHYS_ID, h("19 01 FF"), h("59 01 7F 04 00 00"), "eq", 0),
+    # 리셋 뒤 고장·확정 DTC 0건 (마스크 09, D-135). 마스크 FF는 미시험 비트(0x50)도 세므로 bcm_sim 유무에 따라 달라짐
+    ("dtc_after_reset",      "REQ-DIAG-015", PHYS_ID, h("19 01 09"), h("59 01 7F 04 00 00"), "eq", 0),
+    # 미시험 DTC 수: --bcm off면 U0140-87(0x50) 1건, on이면 0건 (D-110, D-135). 기대값은 main()에서 채움
+    ("dtc_untested",         "REQ-DIAG-015", PHYS_ID, h("19 01 50"), "BCM_UNTESTED", "eq", 0),
     ("rdtc_snap_none",       "REQ-DIAG-024", PHYS_ID, h("19 04 96 01 1C 01"), h("59 04 96 01 1C"), "prefix", 0),
     ("rdtc_snap_bad_dtc",    "REQ-DIAG-024", PHYS_ID, h("19 04 12 34 56 01"), h("7F 19 31"), "eq", 0),
     ("ecu_reset_soft",       "REQ-DIAG-018", PHYS_ID, h("11 03"), h("7F 11 12"), "eq", 0),
@@ -149,7 +155,15 @@ def main():
     ap.add_argument("--repeat", type=int, default=1, help="전체 시나리오 반복 횟수 (기본 1)")
     ap.add_argument("--csv", help="요청마다 한 줄씩 결과를 저장할 CSV 파일")
     ap.add_argument("--gap", type=float, default=1.0, help="반복 사이 대기 s (기본 1.0)")
+    ap.add_argument("--bcm", choices=["on", "off"], required=True,
+                    help="bcm_sim(WIN_CMD 송신) 실행 여부. dtc_untested의 기대 개수가 달라진다 (D-135)")
     args = ap.parse_args()
+
+    global SCENARIO
+    n_untested = 1 if args.bcm == "off" else 0
+    SCENARIO = [sc[:4] + (h("59 01 7F 04 00") + bytes([n_untested]),) + sc[5:]
+                if sc[4] == "BCM_UNTESTED" else sc for sc in SCENARIO]
+    print(f"bcm_sim {args.bcm}: dtc_untested 기대 {n_untested}건")
 
     rows, totals, all_ok = [], [], True
     n = len(SCENARIO)

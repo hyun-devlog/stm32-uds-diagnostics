@@ -26,7 +26,7 @@ static uint32_t rd32(const uint8_t b[4])
 static void setup(sec_t *s)
 {
     g_rng_vals[0] = 0x11223344u; g_rng_vals[1] = 0xCAFEBABEu; g_rng_vals[2] = 0x0BADF00Du;
-    g_rng_vals[3] = 0u;          g_rng_vals[4] = 0x01020304u; g_rng_vals[5] = 0xA5A5A5A5u;
+    g_rng_vals[3] = 0x0F0F0F0Fu; g_rng_vals[4] = 0x01020304u; g_rng_vals[5] = 0xA5A5A5A5u;
     g_rng_vals[6] = 0x5A5A5A5Au; g_rng_vals[7] = 0xDEADBEEFu;
     g_rng_i = 0u;
     sec_init(s, 0u, rng_seq);
@@ -140,13 +140,18 @@ static void test_lock_keeps_delay(void)               /* D-122 */
     CHECK(sec_request_seed(&s, T0 + 100u, seed) == SEC_NRC_RTDNE);
 }
 
-static void test_seed_zero_avoided(void)
+static void test_seed_zero_rejected(void)              /* D-133, 이슈 #12 */
 {
-    sec_t s; uint8_t seed[4];
+    sec_t s; uint8_t seed[4], key[4] = { 0 };
     setup(&s);
-    g_rng_i = 3u;                                                /* 다음 난수 0 */
-    CHECK(sec_request_seed(&s, T0, seed) == 0u);
-    CHECK(rd32(seed) == 1u);
+    g_rng_vals[3] = 0u;                                          /* 이 시험에서만 4번째 난수를 0으로 */
+    g_rng_i = 3u;                                                /* 다음 난수 0 = 난수 실패 */
+    CHECK(sec_request_seed(&s, T0, seed) == SEC_NRC_CNC);
+    CHECK(s.seed_valid == 0u);                                   /* Seed를 만들지 않음 */
+    CHECK(sec_send_key(&s, T0, key) == SEC_NRC_RSE);             /* 그래서 Key는 순서 오류 */
+    CHECK(s.attempts == 0u);                                     /* 실패를 시도로 세지 않음 */
+    CHECK(sec_request_seed(&s, T0, seed) == 0u);                 /* 다음 난수는 정상 */
+    CHECK(rd32(seed) == 0x01020304u);
 }
 
 static void test_no_rng(void)
@@ -180,7 +185,7 @@ int main(void)
     printf("test_correct_key_in_delay\n");    test_correct_key_in_delay();
     printf("test_success_resets_attempts\n"); test_success_resets_attempts();
     printf("test_lock_keeps_delay\n");        test_lock_keeps_delay();
-    printf("test_seed_zero_avoided\n");       test_seed_zero_avoided();
+    printf("test_seed_zero_rejected\n");      test_seed_zero_rejected();
     printf("test_no_rng\n");                  test_no_rng();
     printf("test_tick_wrap\n");               test_tick_wrap();
     printf("test_key_vector\n");              test_key_vector();

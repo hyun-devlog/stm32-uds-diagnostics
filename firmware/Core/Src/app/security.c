@@ -43,7 +43,7 @@ uint8_t sec_request_seed(sec_t *s, uint32_t now_ms, uint8_t seed_out[SEC_SEED_LE
 
     v = s->rng();
     if (v == 0u)
-        v = 1u;                                /* 0은 "해제 상태" 표시와 겹치므로 피함 */
+        return SEC_NRC_CNC;                    /* 0 = 난수 실패. 고정 Seed로 대체하지 않음 (D-133) */
     s->seed       = v;
     s->seed_valid = 1u;                        /* 다시 요청하면 새 Seed로 바뀜 */
     seed_out[0] = (uint8_t)(v >> 24);

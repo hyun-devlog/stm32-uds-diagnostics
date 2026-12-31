@@ -10,12 +10,13 @@
 #define SEC_DELAY_MS 10000u /* 초과 후 지연, 부팅 직후 지연 (D-119, D-120) */
 
 /* 반환 NRC (0 = 성공). uds.h와 같은 값 */
-#define SEC_NRC_CNC 0x22u   /* conditionsNotCorrect: 난수 함수 없음 */
+#define SEC_NRC_CNC 0x22u   /* conditionsNotCorrect: 난수 함수 없음 또는 난수 실패 (D-133) */
 #define SEC_NRC_RSE 0x24u   /* requestSequenceError: 유효한 Seed 없이 Key */
 #define SEC_NRC_IK 0x35u    /* invalidKey */
 #define SEC_NRC_ENOA 0x36u  /* exceededNumberOfAttempts */
 #define SEC_NRC_RTDNE 0x37u /* requiredTimeDelayNotExpired */
 
+/* 난수 함수: 32비트 난수, 실패하면 0 (D-133). 0을 받으면 Seed를 만들지 않는다 */
 typedef uint32_t (*sec_rng_fn)(void);
 
 typedef struct
@@ -36,7 +37,8 @@ void sec_init(sec_t* s, uint32_t now_ms, sec_rng_fn rng);
 /* 다시 잠근다 (0x10, S3 만료). 시도 횟수와 지연은 유지 (D-122) */
 void sec_lock(sec_t* s);
 
-/* 27 01: 성공하면 0과 seed_out 4바이트(빅 엔디언). 해제 상태면 Seed 0 */
+/* 27 01: 성공하면 0과 seed_out 4바이트(빅 엔디언). 해제 상태면 Seed 0.
+   난수 함수가 없거나 0을 돌려주면 0x22 (D-126, D-133) */
 uint8_t sec_request_seed(sec_t* s, uint32_t now_ms, uint8_t seed_out[SEC_SEED_LEN]);
 
 /* 27 02: 성공하면 0 (해제) */

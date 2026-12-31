@@ -1,0 +1,11 @@
+(1798718172.785002) bcm_sim: can0, WIN_CMD 0x2A0 / 50 ms, 시작 req=220, 로그 /home/user/logs/day12_ff_bcm.txt
+(1798718172.833516) [sts] mode=OFF pos=0 flags=0x04 WAIT req=220
+(1798718206.970438) > t 0
+(1798718206.970530) [cmd] 목표 0‰ req=221
+(1798718207.033135) [sts] mode=POS pos=0 flags=0x00 req=221  (명령 → 반영 62.6 ms, Pi 기준)
+(1798718211.178313) > x 1000 150
+(1798718211.178389) [cmd] 목표 1000‰ req=222, 150 ms 뒤 송신 중단
+(1798718211.233075) [sts] mode=POS pos=43 flags=0x00 req=222  (명령 → 반영 54.7 ms, Pi 기준)
+(1798718211.328737) [cmd] 송신 중단 (예약)
+(1798718211.483066) [sts] mode=OFF pos=712 flags=0x06 LOST WAIT req=222
+(1798718221.176273) > q

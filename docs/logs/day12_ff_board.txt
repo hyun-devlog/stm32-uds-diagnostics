@@ -1,0 +1,350 @@
+# day12_ff  2026-12-31 20:56:08 +0900  port=/dev/cu.usbserial-5AE20059131  git=0605858
+--- forcing DTR inactive
+--- forcing RTS inactive
+--- Miniterm on /dev/cu.usbserial-5AE20059131  115200,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Dec 31 2026 20:13:54
+rst csr=04000000 PIN
+selftest ram=PASS t=10988us flash crc=6CA03868 len=61852 t=3157us
+can_drv_init=0 state=2 err=0x00000000
+motor init=0 arr=8399
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=1046/1012 wdg=50 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1056 kp100=100 ki=0 gap=4986-5013
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=2049/2015 wdg=100 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1003 kp100=100 ki=0 gap=4986-5013
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=3052/3018 wdg=150 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1003 kp100=100 ki=0 gap=4986-5013
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=4055/4021 wdg=201 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1003 kp100=100 ki=0 gap=4986-5013
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=5058/5024 wdg=251 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1003 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=12 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=6062/6028 wdg=301 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=32 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=7066/7032 wdg=351 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=52 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=8070/8036 wdg=401 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=73 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=9074/9040 wdg=452 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=93 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=10078/10044 wdg=502 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=113 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=11082/11048 wdg=552 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=133 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=12086/12052 wdg=602 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=153 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=13090/13056 wdg=652 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=173 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=14094/14060 wdg=703 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=193 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=15098/15064 wdg=753 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=213 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=16102/16068 wdg=803 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=233 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=17106/17072 wdg=853 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=253 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=18110/18076 wdg=903 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=273 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=19114/19080 wdg=954 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=293 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=20118/20084 wdg=1004 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=314 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=21122/21088 wdg=1054 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=334 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=8 func=0 sent=8 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=22126/22092 wdg=1104 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=354 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=23130/23096 wdg=1154 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=374 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=24134/24100 wdg=1205 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=394 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=25138/25104 wdg=1255 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=414 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/304/208 tick=26142/26108 wdg=1305 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=434 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=27146/27112 wdg=1355 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=454 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=28150/28116 wdg=1405 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=474 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=9 func=0 sent=9 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=29154/29120 wdg=1456 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=494 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=30158/30124 wdg=1506 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=514 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=31162/31128 wdg=1556 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=534 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=32166/32132 wdg=1606 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=554 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=33170/33136 wdg=1656 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=575 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=34174/34140 wdg=1707 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=595 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=35178/35144 wdg=1757 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=615 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=36182/36148 wdg=1807 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=635 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=37186/37152 wdg=1857 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=655 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=38190/38156 wdg=1907 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=1 req=220 ok=675 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=39194/39160 wdg=1958 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=0 req=221 ok=695 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=40198/40164 wdg=2008 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=0 req=221 ok=715 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=41202/41168 wdg=2058 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=0 req=221 ok=735 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/00 fdc=-128/-128/-128 regs=0/0/0 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=424/195/297/208 tick=42206/42172 wdg=2108 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1004 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=0 wait=0 req=221 ok=755 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+evt reg dtc=C14087 t=43183 lat=0 regs=1
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=43209/43175 wdg=2158 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=745 lim=0 cnt=1653 d=1653 dt=1003 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=44215/44181 wdg=2209 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=37 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=45221/45187 wdg=2259 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=46227/46193 wdg=2309 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=47233/47199 wdg=2359 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=10 func=0 sent=10 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=48239/48205 wdg=2410 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=49245/49211 wdg=2460 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=50251/50217 wdg=2510 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=51257/51223 wdg=2561 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=52263/52229 wdg=2611 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=53269/53235 wdg=2661 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=54275/54241 wdg=2712 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=55281/55247 wdg=2762 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=11 func=0 sent=11 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/2F fdc=-128/-128/127 regs=0/0/1 gapmax=10 ore=0 rst=50
+rtos logdrop=0 cmddrop=0 qmax=1 mtxfail=0 fretry=0 heap=4696 stk=424/186/297/208 tick=56287/56253 wdg=2812 ref=20-20
+mot m=O duty=0 dec=S brk=1 tgt=1000 pos=763 lim=0 cnt=1690 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+wc arm=1 lost=1 wait=1 req=222 ok=771 bad=0 stale=0 lostn=1 lt=43138 stop=151 c0=1360 txf=1 tec=0 rec=0 ep=0 bo=0
+rng ok=1 seed=1 clk=0 rep=0 to=0 sr=41 pllq=7
+
+--- exit ---
