@@ -93,8 +93,11 @@ def unlock(s):
     print("[해제] 27 01 → Key → 27 02")
     for _ in range(15):
         r, _ = req(s, "27 01")
-        if r and r[0] == 0x7F and r[2] == 0x37:
+        if r and r[0] == 0x7F and r[2] == 0x37:          # 부팅 직후 지연 (D-120)
             time.sleep(1.0)
+            continue
+        if r and r[0] == 0x7F and r[2] == 0x22:          # RNG Seed 오류로 거절 (D-133): 회복됐으니 다시
+            time.sleep(0.02)
             continue
         break
     sd = seed_of(r)
