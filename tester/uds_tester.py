@@ -49,8 +49,11 @@ SCENARIO = [
     ("tester_present",       "REQ-DIAG-004", PHYS_ID, h("3E 00"), h("7E 00"), "eq", 0),
     ("rdbi_vin",             "REQ-DIAG-009", PHYS_ID, h("22 F1 90"), h("62 F1 90") + VIN, "eq", 0),
     ("rdbi_pos_default",     "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("7F 22 31"), "eq", 0),
+    ("sa_default",           "REQ-DIAG-022", PHYS_ID, h("27 01"), h("7F 27 7F"), "eq", 0),
+    ("rc_default",           "REQ-DIAG-023", PHYS_ID, h("31 01 02 01"), h("7F 31 7F"), "eq", 0),
     ("dsc_extended",         "REQ-DIAG-002", PHYS_ID, h("10 03"), h("50 03") + DSC_TIMING, "eq", 0),
     ("rdbi_pos_extended",    "REQ-DIAG-011", PHYS_ID, h("22 01 01"), h("62 01 01"), "prefix", 0),
+    ("rc_locked",            "REQ-DIAG-023", PHYS_ID, h("31 01 02 01"), h("7F 31 33"), "eq", 0),
     # 여러 DID: 응답 49 B = FF 1 + CF 7. 커널 FC의 STmin 0에서 CF 순서(TXFP) 회귀 시험
     ("rdbi_multi_cf",        "REQ-DIAG-008", PHYS_ID, h("22 F1 90 F1 95 F1 90"),
      h("62 F1 90") + VIN + h("F1 95") + SW_VER + h("F1 90") + VIN, "eq", 0),

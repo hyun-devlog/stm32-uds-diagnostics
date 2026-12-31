@@ -19,6 +19,7 @@
 #include "app/motor.h"
 #include "app/win.h"
 #include "app/wincom.h"
+#include "app/rng_hw.h"
 
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
@@ -133,7 +134,8 @@ static void diag_step(void)
 void DiagTask(void *argument)
 {
     (void)argument;
-    diag_set_hooks(NULL, diag_zero_pos);        /* RNG는 Day 12에 연결. 그 전까지 27 01 → 0x22 (D-126) */
+    rng_hw_init();                              /* PLL48CLK 48 MHz (D-131) */
+    diag_set_hooks(rng_hw_read, diag_zero_pos); /* Day 12: 하드웨어 난수 연결 (D-132, 이슈 #12) */
     dtc_set_snapshot_fn(dtc_snap_fill);         /* 부팅 시 U3000-47 판정보다 늦게 연결됨 (한계) */
     for (;;) {
         (void)ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1));
@@ -257,10 +259,15 @@ static volatile int32_t s_mot_dcnt;             /* 최근 5 ms 제어 주기의 
 /* 0x31 RID 0x0201 원점 설정 (diagTask에서 호출). 정지 상태일 때만 요청을 남긴다 */
 static int diag_zero_pos(void)
 {
-    if (s_win.mode != WIN_OFF || motor_duty() != 0 || s_mot_dcnt != 0)
-        return 1;                               /* → 0x22 */
-    s_cnt_reset_req = 1u;                       /* 실제 0점 이동은 motorTask가 함 (엔코더 단일 작성자) */
-    return 0;
+    int ok;
+
+    taskENTER_CRITICAL();                       /* 확인과 요청 사이에 motorTask가 끼지 못하게 (D-134) */
+    ok = (s_win.mode == WIN_OFF && !s_req.pending &&   /* 적용 전 명령이 있으면 거절 */
+          motor_duty() == 0 && s_mot_dcnt == 0);
+    if (ok)
+        s_cnt_reset_req = 1u;                   /* 실제 0점 이동은 motorTask가 함 (엔코더 단일 작성자) */
+    taskEXIT_CRITICAL();
+    return ok ? 0 : 1;                          /* 1 → 0x22 */
 }
 
 /* Freeze Frame 데이터 (faultTask에서 dtcMutex 안에서 호출, D-130)
@@ -805,6 +812,15 @@ void MotorTask(void *argument)
             s_win.pid.ki = ki_applied ? KI_ON : 0.0f;
             pid_reset(&s_win.pid);
         }
+
+        if (s_cnt_reset_req) {                                       /* D-134: 새 명령보다 먼저 */
+            s_cnt_reset_req = 0u;
+            if (s_win.mode == WIN_OFF) {                             /* 제어 중 0점 이동 금지 */
+                motor_count_reset();
+                cnt_prev = motor_count();                            /* 다음 5 ms 변화량이 튀지 않게 */
+            }
+        }
+
         if (s_req.pending) {                                         /* faultTask 요청 반영 */
             uint8_t mode, rec;
             int16_t duty, target;
@@ -827,11 +843,6 @@ void MotorTask(void *argument)
                 s_rec_n    = 0u;
                 s_rec_state = REC_RUN;
             }
-        }
-        if (s_cnt_reset_req) {
-            s_cnt_reset_req = 0u;
-            if (s_win.mode == WIN_OFF)                               /* 제어 중 0점 이동 금지 */
-                motor_count_reset();
         }
 
         {
