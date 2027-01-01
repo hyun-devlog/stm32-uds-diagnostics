@@ -397,6 +397,43 @@ static void test_rdtc_format(void)                    /* REQ-DIAG-015, 016: 길�
     CHECK(nrc_is(0x19, UDS_NRC_SFNS));
 }
 
+static void test_rdtc_fdc(void)                       /* REQ-DIAG-025 (Day 13, 19 14) */
+{
+    uds_t u; uds_init(&u); dtc_init();
+
+    req(&u, (const uint8_t[]){ 0x19, 0x14 }, 2, 0, 0);             /* prefailed 없음: 헤더만 */
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x14 }, 2));
+
+    dtc_report(DTC_POS_RANGE, 1); dtc_report(DTC_POS_RANGE, 1);    /* 카운터 2 → FDC 2×127/5 = 50 */
+    dtc_report(DTC_BCM_LOST, 1);                                   /* 카운터 1 → FDC 25 */
+    req(&u, (const uint8_t[]){ 0x19, 0x14 }, 2, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x14, 0x96, 0x01, 0x1C, 0x32,
+                                    0xC1, 0x40, 0x87, 0x19 }, 10)); /* 표 순서 */
+
+    for (int i = 0; i < 3; i++) dtc_report(DTC_POS_RANGE, 1);      /* 확정: FDC 127은 제외 */
+    req(&u, (const uint8_t[]){ 0x19, 0x14 }, 2, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x14, 0xC1, 0x40, 0x87, 0x19 }, 6));
+
+    dtc_report(DTC_POS_RANGE, 0);                                  /* 확정 뒤 통과 1회: 카운터 4 → 101 */
+    req(&u, (const uint8_t[]){ 0x19, 0x14 }, 2, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x14, 0x96, 0x01, 0x1C, 0x65,
+                                    0xC1, 0x40, 0x87, 0x19 }, 10)); /* confirmed여도 prefailed면 보고 */
+
+    dtc_report(DTC_BCM_LOST, 0); dtc_report(DTC_BCM_LOST, 0);      /* 카운터 −1 → 음수는 제외 */
+    dtc_report_final(DTC_WDG_RESET, 0);                            /* −128 제외 */
+    req(&u, (const uint8_t[]){ 0x19, 0x14 }, 2, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x14, 0x96, 0x01, 0x1C, 0x65 }, 6));
+
+    req(&u, (const uint8_t[]){ 0x14, 0xFF, 0xFF, 0xFF }, 4, 0, 0); /* 삭제하면 FDC 0 */
+    req(&u, (const uint8_t[]){ 0x19, 0x14 }, 2, 0, 0);
+    CHECK(rsp_is((const uint8_t[]){ 0x59, 0x14 }, 2));
+
+    req(&u, (const uint8_t[]){ 0x19, 0x14, 0xFF }, 3, 0, 0);       /* 추가 바이트 */
+    CHECK(nrc_is(0x19, UDS_NRC_IMLOIF));
+    req(&u, (const uint8_t[]){ 0x19, 0x94 }, 2, 0, 0);             /* 긍정 응답 억제 비트 */
+    CHECK(g_sent == 0);
+}
+
 static void test_clear_dtc(void)                      /* REQ-DIAG-017 */
 {
     uds_t u; uds_init(&u); dtc_init();
@@ -707,6 +744,7 @@ int main(void)
     printf("test_rdtc_count\n");                           test_rdtc_count();
     printf("test_rdtc_list\n");                            test_rdtc_list();
     printf("test_rdtc_format\n");                          test_rdtc_format();
+    printf("test_rdtc_fdc\n");                             test_rdtc_fdc();
     printf("test_clear_dtc\n");                            test_clear_dtc();
     printf("test_clear_dtc_errors\n");                     test_clear_dtc_errors();
     printf("test_ecu_reset\n");                            test_ecu_reset();

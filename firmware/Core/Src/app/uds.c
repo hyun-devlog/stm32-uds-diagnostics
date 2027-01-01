@@ -76,6 +76,7 @@ static const uds_subfn_t k_rdtc_subfns[] = {
     { 0x01u, SESS_ALL },             /* reportNumberOfDTCByStatusMask */
     { 0x02u, SESS_ALL },             /* reportDTCByStatusMask */
     { 0x04u, SESS_ALL },             /* reportDTCSnapshotRecordByDTCNumber (Day 11) */
+    { 0x14u, SESS_ALL },             /* reportDTCFaultDetectionCounter (Day 13) */
 };
 
 /* 서비스 표 (SID 순서대로). 마지막 칸: 필요한 보안 레벨 (Day 11) */
@@ -83,7 +84,7 @@ static const uds_service_t k_services[] = {
     { 0x10u, SESS_ALL,      k_dsc_subfns,  2u, svc_session_control, 0u },  /* REQ-DIAG-002 */
     { 0x11u, SESS_ALL,      k_er_subfns,   1u, svc_ecu_reset,       0u },  /* REQ-DIAG-018 */
     { 0x14u, SESS_ALL,      NULL,          0u, svc_clear_dtc,       0u },  /* REQ-DIAG-017 */
-    { 0x19u, SESS_ALL,      k_rdtc_subfns, 3u, svc_read_dtc_info,   0u },  /* REQ-DIAG-015, 016 */
+    { 0x19u, SESS_ALL,      k_rdtc_subfns, 4u, svc_read_dtc_info,   0u },  /* REQ-DIAG-015, 016, 025 */
     { 0x22u, SESS_ALL,      NULL,          0u, svc_read_data_by_id, 0u },  /* REQ-DIAG-008 */
     { 0x27u, SESS_EXTENDED, k_sa_subfns,   2u, svc_security_access, 0u },  /* REQ-DIAG-022 (Day 11) */
     { 0x31u, SESS_EXTENDED, k_rc_subfns,   1u, svc_routine_control, 1u },  /* REQ-DIAG-023 (Day 11) */
@@ -379,6 +380,33 @@ static uint8_t read_dtc_snapshot(const uint8_t *req, uint16_t len,
     return 0u;
 }
 
+/* 19 14 → 59 14 (<DTC 3B> <FDC 1B>)...
+   FDC가 1~0x7E(prefailed)인 DTC만 보낸다. 0x7F(failed), 0 이하는 제외 (ISO 14229-1 reportDTCFaultDetectionCounter) */
+static uint8_t read_dtc_fdc(uint16_t len, uint8_t *rsp, uint16_t *rsp_len)
+{
+    uint16_t pos = 2u;
+
+    if (len != 2u)
+        return UDS_NRC_IMLOIF;
+    rsp[0] = 0x59u;
+    rsp[1] = 0x14u;
+    for (uint8_t i = 0u; i < dtc_count(); i++) {
+        const dtc_entry_t *e = dtc_get(i);
+        int8_t             f = dtc_fdc((dtc_id_t)i);
+
+        if (f <= 0 || f >= 127)
+            continue;
+        if ((uint32_t)pos + 4u > UDS_RSP_MAX)
+            return UDS_NRC_RTL;
+        rsp[pos++] = (uint8_t)(e->code >> 16);
+        rsp[pos++] = (uint8_t)(e->code >> 8);
+        rsp[pos++] = (uint8_t)(e->code & 0xFFu);
+        rsp[pos++] = (uint8_t)f;
+    }
+    *rsp_len = pos;
+    return 0u;
+}
+
 /* 0x19 ReadDTCInformation
    19 01 <mask> → 59 01 <가용 마스크> <형식 식별자> <개수 2B>
    19 02 <mask> → 59 02 <가용 마스크> (<DTC 3B> <상태>)... */
@@ -393,6 +421,8 @@ static uint8_t svc_read_dtc_info(uds_t *u, const uint8_t *req, uint16_t len,
     (void)u;
     if (sf == 0x04u)
         return read_dtc_snapshot(req, len, rsp, rsp_len);
+    if (sf == 0x14u)
+        return read_dtc_fdc(len, rsp, rsp_len);
     if (len != 3u)
         return UDS_NRC_IMLOIF;
     mask = req[2];   /* 지원하지 않는 비트(bit 7)는 상태에 1이 될 일이 없어 저절로 무시됨 */
