@@ -20,6 +20,7 @@
 #define WINCOM_STS_LIMIT 0x01u /* 끝 위치 차단 중 */
 #define WINCOM_STS_LOST 0x02u  /* 통신 두절 판정 중 */
 #define WINCOM_STS_WAIT 0x04u  /* 재구동 대기: 새 req_id를 받기 전 (D-105) */
+#define WINCOM_STS_PINCH 0x08u /* 끼임 감지 뒤 역회전함: 새 명령 전까지 유지 (D-144) */
 
 typedef struct
 {

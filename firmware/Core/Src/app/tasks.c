@@ -20,6 +20,7 @@
 #include "app/win.h"
 #include "app/wincom.h"
 #include "app/rng_hw.h"
+#include "app/pinch.h"
 
 #define DIAG_HEARTBEAT 1   /* 0: 1초 상태 출력 끔 (Day 7 D-71 스위치를 main.c에서 옮김) */
 #define DIAG_CF_BURST  16u /* 한 번 깨어났을 때 이어서 보낼 CF 최대 개수 */
@@ -196,6 +197,10 @@ static volatile uint16_t s_rec_n;
 static volatile uint8_t  s_rec_state;
 static int16_t           s_rec_tgt, s_rec_from;
 static uint8_t           s_rec_kp, s_rec_ki, s_rec_dec;
+static pinch_t           s_pinch;                   /* motorTask만 씀 (D-140) */
+static volatile uint8_t  s_pinch_on = 1u, s_pinch_flag;   /* 'k'로 켜고 끔 / STS 0x08 (D-144) */
+static volatile int32_t  s_pinch_cnt, s_pinch_dcnt;       /* 마지막 감지 위치·그때 5 ms 변화량 */
+static volatile uint32_t s_pinch_ms;
 
 static void mot_post(uint8_t mode, int16_t duty, int16_t target, uint8_t rec)
 {
@@ -246,6 +251,7 @@ static void wc_send_sts(uint32_t now)
     if (s_wc.wait_new) fl |= WINCOM_STS_WAIT;
     taskEXIT_CRITICAL();
     if (s_win.limit)   fl |= WINCOM_STS_LIMIT;
+    if (s_pinch_flag)  fl |= WINCOM_STS_PINCH;
 
     m = (s_win.mode == WIN_POS) ? WINCOM_MODE_POS :
         (s_win.mode == WIN_OPEN) ? WINCOM_MODE_TEST : WINCOM_MODE_OFF;   /* 내부 enum → 인터페이스 값 (D-114) */
@@ -318,6 +324,7 @@ static int motor_test_key(uint8_t ch)
     case 'g': s_kp_idx = (uint8_t)((s_kp_idx + 1u) % 3u); return 1;
     case 'n': s_ki_on = (uint8_t)!s_ki_on;                return 1;
     case 'v': s_dump_req = 1u;                            return 1;
+    case 'k': s_pinch_on = (uint8_t)!s_pinch_on;          return 1;   /* 끼임 판정 켬/끔 (시험용, D-144) */
     default:
         p = (ch != 0u) ? strchr(keys, ch) : NULL;
         if (p == NULL)
@@ -603,6 +610,11 @@ static void heartbeat(void)
         uart_out(s, k, (int)sizeof s);
     }
 
+    k = snprintf(s, sizeof s, "pin on=%u n=%lu fl=%u cnt=%ld d=%ld t=%lu\r\n",
+                 (unsigned)s_pinch_on, (unsigned long)s_pinch.events, (unsigned)s_pinch_flag,
+                 (long)s_pinch_cnt, (long)s_pinch_dcnt, (unsigned long)s_pinch_ms);
+    uart_out(s, k, (int)sizeof s);
+
     {
         uint32_t esr = CAN1->ESR;
         uint8_t  arm, lost, wait, req;
@@ -846,6 +858,8 @@ void MotorTask(void *argument)
             win_set_mode(&s_win, (win_mode_t)mode);
             s_win.duty_cmd  = duty;
             s_win.target_pm = target;
+            pinch_reset(&s_pinch);                           /* 새 명령: 출발 판정 제외부터 다시 (D-142) */
+            s_pinch_flag = 0u;                               /* D-144: 새 명령에서만 해제 */
             if (rec && s_rec_state != REC_DUMP) {
                 s_rec_tgt  = target;
                 s_rec_from = s_win.pos_pm;
@@ -879,6 +893,17 @@ void MotorTask(void *argument)
 
         {
             int16_t out = win_step(&s_win, cnt, MOT_PERIOD_MS / 1000.0f);   /* 위치는 계속 갱신 */
+
+            if (s_pinch_on && s_win.mode == WIN_POS &&
+                pinch_step(&s_pinch, out, s_mot_dcnt, cnt, WIN_TRAVEL_CNT)) {
+                s_win.target_pm = pinch_reverse_target(s_win.pos_pm);   /* D-141: 250‰ 연다 */
+                pid_reset(&s_win.pid);
+                out = win_step(&s_win, cnt, MOT_PERIOD_MS / 1000.0f);   /* 같은 주기에 역회전 */
+                s_pinch_flag = 1u;
+                s_pinch_cnt  = cnt;
+                s_pinch_dcnt = s_mot_dcnt;
+                s_pinch_ms   = HAL_GetTick();
+            }
 
             if (brake && s_win.mode == WIN_OFF) {
                 motor_brake();                                       /* 새 명령이 올 때까지 브레이크 유지 */
