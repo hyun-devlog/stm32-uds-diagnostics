@@ -17,6 +17,7 @@ TESTS=(
   "test_win:$APP/pid.c $APP/win.c"
   "test_wincom:$APP/wincom.c"
   "test_pinch:$APP/pinch.c"
+  "test_failsafe:$APP/failsafe.c"
   "test_security:$APP/security.c"
 )
 
