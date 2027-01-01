@@ -1,0 +1,6929 @@
+# day13_pinch2  2027-01-01 19:16:45 +0900  port=/dev/cu.usbserial-5AE20059131  git=1167b40
+--- forcing DTR inactive
+--- forcing RTS inactive
+--- Miniterm on /dev/cu.usbserial-5AE20059131  115200,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+
+boot fw=SW 0.4.0 mode=diag deb=5 built=Jan  1 2027 19:00:26
+rst csr=04000000 PIN
+selftest ram=PASS t=10988us flash crc=D6AC397C len=62444 t=3187us
+can_drv_init=0 state=2 err=0x00000000
+motor init=0 arr=8399
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=1046/1012 wdg=50 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1056 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=2052/2018 wdg=100 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=3058/3024 wdg=151 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=4064/4030 wdg=201 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=5070/5036 wdg=251 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=6076/6042 wdg=302 ref=20-20
+mot m=O duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=7082/7048 wdg=352 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=8088/8054 wdg=402 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=01 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=9094/9060 wdg=453 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=10100/10066 wdg=503 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=11106/11072 wdg=553 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=12112/12078 wdg=603 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=13118/13084 wdg=654 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=14124/14090 wdg=704 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=15130/15096 wdg=754 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=16136/16102 wdg=805 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=0 lim=0 cnt=0 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=17142/17108 wdg=855 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=2203 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=18149/18115 wdg=905 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=19156/19122 wdg=956 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=20163/20129 wdg=1006 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2203 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=21170/21136 wdg=1056 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=22177/22143 wdg=1107 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=23184/23150 wdg=1157 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=24191/24157 wdg=1207 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=0 dec=S n=400
+stp 0 0 800
+stp 1 0 800
+stp 2 3 800
+stp 3 6 800
+stp 4 10 800
+stp 5 16 800
+stp 6 22 800
+stp 7 29 800
+stp 8 37 800
+stp 9 45 800
+stp 10 55 800
+stp 11 64 800
+stp 12 74 800
+stp 13 85 800
+stp 14 96 800
+stp 15 107 800
+stp 16 119 800
+stp 17 131 800
+stp 18 144 800
+stp 19 157 800
+stp 20 170 800
+stp 21 183 800
+stp 22 196 800
+stp 23 210 800
+stp 24 224 800
+stp 25 238 800
+stp 26 252 800
+stp 27 266 800
+stp 28 280 800
+stp 29 295 800
+stp 30 310 800
+stp 31 324 800
+stp 32 339 800
+stp 33 354 800
+stp 34 369 800
+stp 35 384 800
+stp 36 399 800
+stp 37 414 800
+stp 38 429 800
+stp 39 444 800
+stp 40 460 800
+stp 41 475 800
+stp 42 490 800
+stp 43 506 800
+stp 44 521 800
+stp 45 537 800
+stp 46 552 800
+stp 47 568 800
+stp 48 584 800
+stp 49 599 800
+stp 50 615 800
+stp 51 630 800
+stp 52 646 782
+stp 53 662 747
+stp 54 678 712
+stp 55 694 583
+stp 56 709 559
+stp 57 724 535
+stp 58 739 512
+stp 59 753 489
+stp 60 768 466
+stp 61 781 445
+stp 62 795 423
+stp 63 808 403
+stp 64 820 383
+stp 65 832 364
+stp 66 844 344
+stp 67 856 318
+stp 68 867 294
+stp 69 877 271
+stp 70 887 249
+stp 71 897 227
+stp 72 906 207
+stp 73 915 187
+stp 74 923 169
+stp 75 931 151
+stp 76 939 135
+stp 77 945 120
+stp 78 952 105
+stp 79 958 100
+stp 80 964 100
+stp 81 969 100
+stp 82 974 100
+stp 83 978 100
+stp 84 983 100
+stp 85 987 100
+stp 86 991 100
+stp 87 995 0
+stp 88 998 0
+stp 89 1001 0
+stp 90 1004 0
+stp 91 1008 -100
+stp 92 1011 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1017 -100
+stp 96 1018 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1018 -100
+stp 101 1018 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1015 -100
+stp 105 1014 -100
+stp 106 1014 -100
+stp 107 1013 -100
+stp 108 1012 -100
+stp 109 1011 -100
+stp 110 1009 -100
+stp 111 1008 -100
+stp 112 1007 -100
+stp 113 1006 -100
+stp 114 1004 0
+stp 115 1003 0
+stp 116 1002 0
+stp 117 1001 0
+stp 118 1000 0
+stp 119 999 0
+stp 120 998 0
+stp 121 997 0
+stp 122 996 0
+stp 123 996 0
+stp 124 995 0
+stp 125 995 0
+stp 126 994 100
+stp 127 993 100
+stp 128 993 100
+stp 129 994 100
+stp 130 994 100
+stp 131 995 0
+stp 132 995 0
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 994 100
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 994 100
+stp 163 994 100
+stp 164 994 100
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 994 100
+stp 173 994 100
+stp 174 994 100
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 994 100
+stp 183 994 100
+stp 184 994 100
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 994 100
+stp 193 994 100
+stp 194 994 100
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 994 100
+stp 203 994 100
+stp 204 994 100
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 994 100
+stp 213 994 100
+stp 214 994 100
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 994 100
+stp 223 994 100
+stp 224 994 100
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 994 100
+stp 233 994 100
+stp 234 994 100
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 994 100
+stp 243 994 100
+stp 244 994 100
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 994 100
+stp 253 994 100
+stp 254 994 100
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 994 100
+stp 263 994 100
+stp 264 994 100
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 994 100
+stp 273 994 100
+stp 274 994 100
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 994 100
+stp 283 994 100
+stp 284 994 100
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 994 100
+stp 293 994 100
+stp 294 994 100
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 994 100
+stp 303 994 100
+stp 304 994 100
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 994 100
+stp 313 994 100
+stp 314 994 100
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 994 100
+stp 323 994 100
+stp 324 994 100
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 994 100
+stp 333 994 100
+stp 334 994 100
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 994 100
+stp 343 994 100
+stp 344 994 100
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 994 100
+stp 353 994 100
+stp 354 994 100
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 994 100
+stp 363 994 100
+stp 364 994 100
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 994 100
+stp 373 994 100
+stp 374 994 100
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 994 100
+stp 383 994 100
+stp 384 994 100
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 994 100
+stp 393 994 100
+stp 394 994 100
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=25527/25493 wdg=1274 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1336 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=26534/26500 wdg=1325 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=27541/27507 wdg=1375 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=28548/28514 wdg=1425 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2202 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=29555/29521 wdg=1476 ref=20-20
+mot m=P duty=-800 dec=S brk=0 tgt=0 pos=967 lim=0 cnt=2137 d=-65 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=30562/30528 wdg=1526 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-2127 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/304/208 tick=31569/31535 wdg=1576 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=32576/32542 wdg=1627 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=33583/33549 wdg=1677 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=34589/34555 wdg=1727 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=35595/35561 wdg=1778 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=36602/36568 wdg=1828 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=37608/37574 wdg=1878 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=38614/38580 wdg=1929 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=39621/39587 wdg=1979 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2205 d=2195 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=40628/40594 wdg=2029 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-2 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=41635/41601 wdg=2080 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=42642/42608 wdg=2130 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 50 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 149 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 201 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 285 800
+stp 29 300 800
+stp 30 314 800
+stp 31 329 800
+stp 32 344 800
+stp 33 359 800
+stp 34 374 800
+stp 35 389 800
+stp 36 404 800
+stp 37 419 800
+stp 38 434 800
+stp 39 449 800
+stp 40 464 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 526 800
+stp 45 542 800
+stp 46 557 800
+stp 47 573 800
+stp 48 588 800
+stp 49 604 800
+stp 50 620 800
+stp 51 635 800
+stp 52 651 771
+stp 53 667 736
+stp 54 683 701
+stp 55 699 575
+stp 56 714 551
+stp 57 729 527
+stp 58 744 504
+stp 59 758 481
+stp 60 772 459
+stp 61 786 437
+stp 62 799 416
+stp 63 812 396
+stp 64 825 376
+stp 65 837 357
+stp 66 848 335
+stp 67 860 309
+stp 68 871 285
+stp 69 881 262
+stp 70 891 240
+stp 71 901 219
+stp 72 910 199
+stp 73 918 180
+stp 74 926 162
+stp 75 934 144
+stp 76 942 128
+stp 77 948 113
+stp 78 955 100
+stp 79 961 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 981 100
+stp 84 985 100
+stp 85 989 100
+stp 86 993 100
+stp 87 996 0
+stp 88 1000 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1017 -100
+stp 96 1017 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1015 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1013 -100
+stp 108 1012 -100
+stp 109 1011 -100
+stp 110 1010 -100
+stp 111 1009 -100
+stp 112 1008 -100
+stp 113 1007 -100
+stp 114 1006 -100
+stp 115 1004 0
+stp 116 1003 0
+stp 117 1002 0
+stp 118 1001 0
+stp 119 1000 0
+stp 120 999 0
+stp 121 999 0
+stp 122 997 0
+stp 123 997 0
+stp 124 996 0
+stp 125 995 0
+stp 126 995 0
+stp 127 995 0
+stp 128 994 100
+stp 129 993 100
+stp 130 993 100
+stp 131 994 100
+stp 132 994 100
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 995 0
+stp 143 994 100
+stp 144 994 100
+stp 145 994 100
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 995 0
+stp 153 994 100
+stp 154 994 100
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=43905/43871 wdg=2193 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1263 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=44912/44878 wdg=2243 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=45919/45885 wdg=2294 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=46926/46892 wdg=2344 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=47933/47899 wdg=2394 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=48940/48906 wdg=2445 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=49947/49913 wdg=2495 ref=20-20
+mot m=P duty=-800 dec=S brk=0 tgt=0 pos=523 lim=0 cnt=1133 d=-1070 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=50954/50920 wdg=2546 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-1123 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=51961/51927 wdg=2596 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=52967/52933 wdg=2646 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=53973/53939 wdg=2696 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=54979/54945 wdg=2747 ref=20-20
+mot m=P duty=375 dec=S brk=0 tgt=1000 pos=825 lim=0 cnt=1832 d=1822 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=55987/55953 wdg=2797 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=371 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=56994/56960 wdg=2848 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=58001/57967 wdg=2898 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 58 800
+stp 11 68 800
+stp 12 78 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 123 800
+stp 17 135 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 256 800
+stp 27 271 800
+stp 28 285 800
+stp 29 299 800
+stp 30 314 800
+stp 31 329 800
+stp 32 343 800
+stp 33 359 800
+stp 34 373 800
+stp 35 388 800
+stp 36 403 800
+stp 37 419 800
+stp 38 434 800
+stp 39 449 800
+stp 40 464 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 527 800
+stp 45 542 800
+stp 46 558 800
+stp 47 573 800
+stp 48 589 800
+stp 49 605 800
+stp 50 620 800
+stp 51 636 800
+stp 52 652 770
+stp 53 668 735
+stp 54 683 700
+stp 55 699 575
+stp 56 714 550
+stp 57 729 527
+stp 58 744 503
+stp 59 759 480
+stp 60 773 458
+stp 61 786 437
+stp 62 799 416
+stp 63 813 395
+stp 64 825 375
+stp 65 837 356
+stp 66 849 334
+stp 67 860 309
+stp 68 871 285
+stp 69 882 261
+stp 70 892 239
+stp 71 901 218
+stp 72 910 198
+stp 73 919 179
+stp 74 927 161
+stp 75 934 144
+stp 76 942 128
+stp 77 948 113
+stp 78 955 100
+stp 79 961 100
+stp 80 967 100
+stp 81 971 100
+stp 82 976 100
+stp 83 981 100
+stp 84 985 100
+stp 85 989 100
+stp 86 993 100
+stp 87 997 0
+stp 88 1000 0
+stp 89 1004 0
+stp 90 1007 -100
+stp 91 1010 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1016 -100
+stp 95 1017 -100
+stp 96 1018 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1018 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1015 -100
+stp 105 1014 -100
+stp 106 1014 -100
+stp 107 1013 -100
+stp 108 1012 -100
+stp 109 1011 -100
+stp 110 1010 -100
+stp 111 1009 -100
+stp 112 1008 -100
+stp 113 1006 -100
+stp 114 1005 -100
+stp 115 1004 0
+stp 116 1003 0
+stp 117 1001 0
+stp 118 1000 0
+stp 119 1000 0
+stp 120 999 0
+stp 121 998 0
+stp 122 997 0
+stp 123 996 0
+stp 124 995 0
+stp 125 995 0
+stp 126 995 0
+stp 127 994 100
+stp 128 993 100
+stp 129 993 100
+stp 130 994 100
+stp 131 994 100
+stp 132 995 0
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=59764/59730 wdg=2986 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1763 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=60772/60738 wdg=3036 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=61779/61745 wdg=3087 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=62786/62752 wdg=3137 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=63793/63759 wdg=3187 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=64800/64766 wdg=3238 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=65807/65773 wdg=3288 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=66814/66780 wdg=3339 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=12 d=-2191 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=67821/67787 wdg=3389 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-2 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=68828/68794 wdg=3439 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=69834/69800 wdg=3490 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=70841/70807 wdg=3540 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=71847/71813 wdg=3590 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=961 lim=0 cnt=2137 d=2127 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=72855/72821 wdg=3641 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=65 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=73862/73828 wdg=3691 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=74869/74835 wdg=3741 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 20 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 285 800
+stp 29 299 800
+stp 30 314 800
+stp 31 329 800
+stp 32 344 800
+stp 33 359 800
+stp 34 373 800
+stp 35 388 800
+stp 36 404 800
+stp 37 419 800
+stp 38 434 800
+stp 39 449 800
+stp 40 465 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 527 800
+stp 45 542 800
+stp 46 558 800
+stp 47 573 800
+stp 48 589 800
+stp 49 604 800
+stp 50 620 800
+stp 51 636 800
+stp 52 652 770
+stp 53 668 735
+stp 54 683 701
+stp 55 699 575
+stp 56 714 551
+stp 57 729 527
+stp 58 744 504
+stp 59 758 481
+stp 60 772 459
+stp 61 786 437
+stp 62 799 416
+stp 63 813 395
+stp 64 825 376
+stp 65 837 357
+stp 66 848 335
+stp 67 860 309
+stp 68 870 286
+stp 69 881 262
+stp 70 891 240
+stp 71 901 219
+stp 72 910 199
+stp 73 918 180
+stp 74 926 162
+stp 75 934 145
+stp 76 942 128
+stp 77 948 114
+stp 78 954 100
+stp 79 961 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 981 100
+stp 84 985 100
+stp 85 989 100
+stp 86 993 100
+stp 87 996 0
+stp 88 1000 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1017 -100
+stp 96 1017 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1015 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1013 -100
+stp 108 1012 -100
+stp 109 1011 -100
+stp 110 1010 -100
+stp 111 1009 -100
+stp 112 1008 -100
+stp 113 1007 -100
+stp 114 1006 -100
+stp 115 1004 0
+stp 116 1004 0
+stp 117 1002 0
+stp 118 1001 0
+stp 119 1000 0
+stp 120 1000 0
+stp 121 999 0
+stp 122 998 0
+stp 123 997 0
+stp 124 996 0
+stp 125 996 0
+stp 126 995 0
+stp 127 995 0
+stp 128 994 100
+stp 129 994 100
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 994 100
+stp 142 994 100
+stp 143 994 100
+stp 144 995 0
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 994 100
+stp 152 994 100
+stp 153 994 100
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 994 100
+stp 162 994 100
+stp 163 994 100
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 994 100
+stp 172 994 100
+stp 173 994 100
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 994 100
+stp 182 994 100
+stp 183 994 100
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 994 100
+stp 192 994 100
+stp 193 994 100
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 994 100
+stp 202 994 100
+stp 203 994 100
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 994 100
+stp 212 994 100
+stp 213 994 100
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 994 100
+stp 222 994 100
+stp 223 994 100
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 994 100
+stp 232 994 100
+stp 233 994 100
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 994 100
+stp 242 994 100
+stp 243 994 100
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 994 100
+stp 252 994 100
+stp 253 994 100
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 994 100
+stp 262 994 100
+stp 263 994 100
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 994 100
+stp 272 994 100
+stp 273 994 100
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 994 100
+stp 282 994 100
+stp 283 994 100
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 994 100
+stp 292 994 100
+stp 293 994 100
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 994 100
+stp 302 994 100
+stp 303 994 100
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 994 100
+stp 312 994 100
+stp 313 994 100
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 994 100
+stp 322 994 100
+stp 323 994 100
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 994 100
+stp 332 994 100
+stp 333 994 100
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 994 100
+stp 342 994 100
+stp 343 994 100
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 994 100
+stp 352 994 100
+stp 353 994 100
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 994 100
+stp 362 994 100
+stp 363 994 100
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 994 100
+stp 372 994 100
+stp 373 994 100
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 994 100
+stp 382 994 100
+stp 383 994 100
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 994 100
+stp 392 994 100
+stp 393 994 100
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=76376/76342 wdg=3817 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1507 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=77383/77349 wdg=3867 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=78390/78356 wdg=3917 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=79397/79363 wdg=3968 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=80404/80370 wdg=4018 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=81411/81377 wdg=4068 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=0 pos=-7 lim=0 cnt=-16 d=-2218 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=82418/82384 wdg=4119 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=2 lim=0 cnt=5 d=21 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=83424/83390 wdg=4169 ref=20-20
+mot m=P duty=800 dec=S brk=0 tgt=1000 pos=449 lim=0 cnt=1000 d=995 dt=1006 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=84431/84397 wdg=4219 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=1202 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=85439/85405 wdg=4270 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=2 dec=S n=400
+stp 0 2 800
+stp 1 3 800
+stp 2 4 800
+stp 3 8 800
+stp 4 12 800
+stp 5 18 800
+stp 6 24 800
+stp 7 31 800
+stp 8 39 800
+stp 9 48 800
+stp 10 57 800
+stp 11 67 800
+stp 12 77 800
+stp 13 88 800
+stp 14 99 800
+stp 15 111 800
+stp 16 123 800
+stp 17 135 800
+stp 18 148 800
+stp 19 160 800
+stp 20 173 800
+stp 21 186 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 256 800
+stp 27 270 800
+stp 28 285 800
+stp 29 299 800
+stp 30 314 800
+stp 31 328 800
+stp 32 343 800
+stp 33 358 800
+stp 34 373 800
+stp 35 388 800
+stp 36 403 800
+stp 37 418 800
+stp 38 434 800
+stp 39 449 800
+stp 40 464 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 526 800
+stp 45 542 800
+stp 46 557 800
+stp 47 573 800
+stp 48 588 800
+stp 49 604 800
+stp 50 620 800
+stp 51 636 800
+stp 52 652 770
+stp 53 668 735
+stp 54 683 700
+stp 55 699 575
+stp 56 714 551
+stp 57 729 527
+stp 58 744 504
+stp 59 758 481
+stp 60 772 459
+stp 61 786 437
+stp 62 799 416
+stp 63 813 395
+stp 64 825 375
+stp 65 837 357
+stp 66 849 334
+stp 67 860 309
+stp 68 871 285
+stp 69 881 262
+stp 70 892 239
+stp 71 901 218
+stp 72 910 198
+stp 73 919 179
+stp 74 927 161
+stp 75 934 144
+stp 76 942 128
+stp 77 948 113
+stp 78 955 100
+stp 79 961 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 981 100
+stp 84 985 100
+stp 85 989 100
+stp 86 993 100
+stp 87 996 0
+stp 88 1000 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1012 -100
+stp 110 1011 -100
+stp 111 1009 -100
+stp 112 1009 -100
+stp 113 1007 -100
+stp 114 1006 -100
+stp 115 1005 -100
+stp 116 1004 0
+stp 117 1003 0
+stp 118 1001 0
+stp 119 1000 0
+stp 120 1000 0
+stp 121 999 0
+stp 122 998 0
+stp 123 997 0
+stp 124 996 0
+stp 125 995 0
+stp 126 995 0
+stp 127 994 100
+stp 128 994 100
+stp 129 994 100
+stp 130 994 100
+stp 131 994 100
+stp 132 995 0
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 994 100
+stp 141 994 100
+stp 142 994 100
+stp 143 995 0
+stp 144 995 0
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 994 100
+stp 151 994 100
+stp 152 994 100
+stp 153 995 0
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 994 100
+stp 161 994 100
+stp 162 994 100
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 994 100
+stp 171 994 100
+stp 172 994 100
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 994 100
+stp 181 994 100
+stp 182 994 100
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 994 100
+stp 191 994 100
+stp 192 994 100
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 994 100
+stp 201 994 100
+stp 202 994 100
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 994 100
+stp 211 994 100
+stp 212 994 100
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 994 100
+stp 221 994 100
+stp 222 994 100
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 994 100
+stp 231 994 100
+stp 232 994 100
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 994 100
+stp 241 994 100
+stp 242 994 100
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 994 100
+stp 251 994 100
+stp 252 994 100
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 994 100
+stp 261 994 100
+stp 262 994 100
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 994 100
+stp 271 994 100
+stp 272 994 100
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 994 100
+stp 281 994 100
+stp 282 994 100
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 994 100
+stp 291 994 100
+stp 292 994 100
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 994 100
+stp 301 994 100
+stp 302 994 100
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 994 100
+stp 311 994 100
+stp 312 994 100
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 994 100
+stp 321 994 100
+stp 322 994 100
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 994 100
+stp 331 994 100
+stp 332 994 100
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 994 100
+stp 341 994 100
+stp 342 994 100
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 994 100
+stp 351 994 100
+stp 352 994 100
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 994 100
+stp 361 994 100
+stp 362 994 100
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 994 100
+stp 371 994 100
+stp 372 994 100
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 994 100
+stp 381 994 100
+stp 382 994 100
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 994 100
+stp 391 994 100
+stp 392 994 100
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=87416/87382 wdg=4369 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=1 dt=1978 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=88424/88390 wdg=4419 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=89431/89397 wdg=4469 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=90438/90404 wdg=4520 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=91445/91411 wdg=4570 ref=20-20
+mot m=P duty=-800 dec=S brk=0 tgt=0 pos=887 lim=0 cnt=1957 d=-245 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=92452/92418 wdg=4620 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-1947 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=93459/93425 wdg=4671 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=94466/94432 wdg=4721 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=95473/95439 wdg=4771 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2203 d=2193 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=96481/96447 wdg=4822 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 149 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 201 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 286 800
+stp 29 300 800
+stp 30 315 800
+stp 31 329 800
+stp 32 344 800
+stp 33 359 800
+stp 34 374 800
+stp 35 389 800
+stp 36 404 800
+stp 37 419 800
+stp 38 434 800
+stp 39 450 800
+stp 40 465 800
+stp 41 481 800
+stp 42 496 800
+stp 43 511 800
+stp 44 527 800
+stp 45 543 800
+stp 46 558 800
+stp 47 574 800
+stp 48 589 800
+stp 49 605 800
+stp 50 621 800
+stp 51 636 800
+stp 52 652 769
+stp 53 668 734
+stp 54 684 599
+stp 55 699 575
+stp 56 714 550
+stp 57 729 527
+stp 58 744 504
+stp 59 758 481
+stp 60 772 460
+stp 61 786 437
+stp 62 799 417
+stp 63 812 397
+stp 64 824 377
+stp 65 836 358
+stp 66 848 336
+stp 67 859 311
+stp 68 870 287
+stp 69 880 264
+stp 70 890 242
+stp 71 900 221
+stp 72 909 201
+stp 73 917 182
+stp 74 925 164
+stp 75 933 147
+stp 76 940 131
+stp 77 947 116
+stp 78 953 102
+stp 79 959 100
+stp 80 965 100
+stp 81 970 100
+stp 82 975 100
+stp 83 980 100
+stp 84 984 100
+stp 85 988 100
+stp 86 992 100
+stp 87 995 0
+stp 88 999 0
+stp 89 1002 0
+stp 90 1005 -100
+stp 91 1009 -100
+stp 92 1011 -100
+stp 93 1013 -100
+stp 94 1014 -100
+stp 95 1015 -100
+stp 96 1016 -100
+stp 97 1016 -100
+stp 98 1017 -100
+stp 99 1017 -100
+stp 100 1016 -100
+stp 101 1016 -100
+stp 102 1016 -100
+stp 103 1016 -100
+stp 104 1015 -100
+stp 105 1014 -100
+stp 106 1014 -100
+stp 107 1013 -100
+stp 108 1012 -100
+stp 109 1011 -100
+stp 110 1010 -100
+stp 111 1009 -100
+stp 112 1008 -100
+stp 113 1007 -100
+stp 114 1006 -100
+stp 115 1004 0
+stp 116 1004 0
+stp 117 1002 0
+stp 118 1001 0
+stp 119 1000 0
+stp 120 1000 0
+stp 121 999 0
+stp 122 998 0
+stp 123 997 0
+stp 124 997 0
+stp 125 996 0
+stp 126 996 0
+stp 127 995 0
+stp 128 995 0
+stp 129 995 0
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 994 100
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 994 100
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 994 100
+stp 163 994 100
+stp 164 994 100
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 994 100
+stp 173 994 100
+stp 174 994 100
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 994 100
+stp 183 994 100
+stp 184 994 100
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 994 100
+stp 193 994 100
+stp 194 994 100
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 994 100
+stp 203 994 100
+stp 204 994 100
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 994 100
+stp 213 994 100
+stp 214 994 100
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 994 100
+stp 223 994 100
+stp 224 994 100
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 994 100
+stp 233 994 100
+stp 234 994 100
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 994 100
+stp 243 994 100
+stp 244 994 100
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 994 100
+stp 253 994 100
+stp 254 994 100
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 994 100
+stp 263 994 100
+stp 264 994 100
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 994 100
+stp 273 994 100
+stp 274 994 100
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 994 100
+stp 283 994 100
+stp 284 994 100
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 994 100
+stp 293 994 100
+stp 294 994 100
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 994 100
+stp 303 994 100
+stp 304 994 100
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 994 100
+stp 313 994 100
+stp 314 994 100
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 994 100
+stp 323 994 100
+stp 324 994 100
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 994 100
+stp 333 994 100
+stp 334 994 100
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 994 100
+stp 343 994 100
+stp 344 994 100
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 994 100
+stp 353 994 100
+stp 354 994 100
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 994 100
+stp 363 994 100
+stp 364 994 100
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 994 100
+stp 373 994 100
+stp 374 994 100
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 994 100
+stp 383 994 100
+stp 384 994 100
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 994 100
+stp 393 994 100
+stp 394 994 100
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=98508/98474 wdg=4923 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2202 d=-2 dt=2027 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=99515/99481 wdg=4974 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=100522/100488 wdg=5024 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2203 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=101529/101495 wdg=5074 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=102536/102502 wdg=5125 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=103543/103509 wdg=5175 ref=20-20
+mot m=P duty=-778 dec=S brk=0 tgt=0 pos=351 lim=0 cnt=743 d=-1461 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=104551/104517 wdg=5225 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-733 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=105558/105524 wdg=5276 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=106565/106531 wdg=5326 ref=20-20
+mot m=P duty=-100 dec=S brk=0 tgt=1000 pos=1005 lim=0 cnt=2226 d=2216 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=107573/107539 wdg=5376 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-23 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=108580/108546 wdg=5427 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 20 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 50 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 149 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 201 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 286 800
+stp 29 300 800
+stp 30 315 800
+stp 31 330 800
+stp 32 345 800
+stp 33 359 800
+stp 34 374 800
+stp 35 389 800
+stp 36 404 800
+stp 37 420 800
+stp 38 435 800
+stp 39 450 800
+stp 40 465 800
+stp 41 481 800
+stp 42 496 800
+stp 43 512 800
+stp 44 527 800
+stp 45 543 800
+stp 46 558 800
+stp 47 574 800
+stp 48 589 800
+stp 49 605 800
+stp 50 621 800
+stp 51 636 800
+stp 52 652 769
+stp 53 668 734
+stp 54 684 599
+stp 55 699 575
+stp 56 714 550
+stp 57 729 527
+stp 58 744 504
+stp 59 758 482
+stp 60 772 460
+stp 61 785 438
+stp 62 799 417
+stp 63 812 397
+stp 64 824 377
+stp 65 836 358
+stp 66 848 336
+stp 67 859 312
+stp 68 869 288
+stp 69 880 265
+stp 70 890 243
+stp 71 899 222
+stp 72 908 202
+stp 73 917 183
+stp 74 925 165
+stp 75 933 147
+stp 76 940 131
+stp 77 947 116
+stp 78 953 102
+stp 79 959 100
+stp 80 965 100
+stp 81 970 100
+stp 82 975 100
+stp 83 980 100
+stp 84 984 100
+stp 85 988 100
+stp 86 991 100
+stp 87 995 0
+stp 88 999 0
+stp 89 1002 0
+stp 90 1005 -100
+stp 91 1008 -100
+stp 92 1011 -100
+stp 93 1013 -100
+stp 94 1014 -100
+stp 95 1015 -100
+stp 96 1016 -100
+stp 97 1016 -100
+stp 98 1016 -100
+stp 99 1016 -100
+stp 100 1016 -100
+stp 101 1016 -100
+stp 102 1015 -100
+stp 103 1015 -100
+stp 104 1014 -100
+stp 105 1014 -100
+stp 106 1013 -100
+stp 107 1012 -100
+stp 108 1011 -100
+stp 109 1010 -100
+stp 110 1009 -100
+stp 111 1008 -100
+stp 112 1006 -100
+stp 113 1005 -100
+stp 114 1004 0
+stp 115 1003 0
+stp 116 1002 0
+stp 117 1001 0
+stp 118 1000 0
+stp 119 999 0
+stp 120 998 0
+stp 121 997 0
+stp 122 997 0
+stp 123 996 0
+stp 124 995 0
+stp 125 995 0
+stp 126 995 0
+stp 127 994 100
+stp 128 994 100
+stp 129 994 100
+stp 130 994 100
+stp 131 994 100
+stp 132 995 0
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 994 100
+stp 141 994 100
+stp 142 994 100
+stp 143 995 0
+stp 144 995 0
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 994 100
+stp 151 994 100
+stp 152 995 0
+stp 153 995 0
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=109732/109698 wdg=5484 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1153 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=110740/110706 wdg=5535 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=111747/111713 wdg=5585 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=112754/112720 wdg=5636 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-2193 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=113761/113727 wdg=5686 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=114768/114734 wdg=5736 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=115775/115741 wdg=5787 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=116782/116748 wdg=5837 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=2193 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=117790/117756 wdg=5887 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=118797/118763 wdg=5938 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=119804/119770 wdg=5988 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 20 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 285 800
+stp 29 300 800
+stp 30 314 800
+stp 31 329 800
+stp 32 344 800
+stp 33 359 800
+stp 34 373 800
+stp 35 388 800
+stp 36 403 800
+stp 37 419 800
+stp 38 434 800
+stp 39 449 800
+stp 40 464 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 526 800
+stp 45 542 800
+stp 46 557 800
+stp 47 573 800
+stp 48 588 800
+stp 49 604 800
+stp 50 620 800
+stp 51 635 800
+stp 52 651 772
+stp 53 667 737
+stp 54 682 702
+stp 55 698 576
+stp 56 714 552
+stp 57 728 528
+stp 58 743 505
+stp 59 758 482
+stp 60 772 460
+stp 61 785 438
+stp 62 799 417
+stp 63 812 397
+stp 64 824 377
+stp 65 836 357
+stp 66 848 335
+stp 67 859 310
+stp 68 870 287
+stp 69 881 263
+stp 70 891 241
+stp 71 900 220
+stp 72 909 200
+stp 73 918 180
+stp 74 926 162
+stp 75 934 145
+stp 76 941 129
+stp 77 948 114
+stp 78 954 100
+stp 79 960 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 981 100
+stp 84 985 100
+stp 85 989 100
+stp 86 993 100
+stp 87 996 0
+stp 88 1000 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1012 -100
+stp 110 1011 -100
+stp 111 1009 -100
+stp 112 1009 -100
+stp 113 1007 -100
+stp 114 1006 -100
+stp 115 1005 -100
+stp 116 1004 0
+stp 117 1003 0
+stp 118 1001 0
+stp 119 1000 0
+stp 120 1000 0
+stp 121 999 0
+stp 122 998 0
+stp 123 997 0
+stp 124 996 0
+stp 125 995 0
+stp 126 995 0
+stp 127 995 0
+stp 128 994 100
+stp 129 993 100
+stp 130 993 100
+stp 131 994 100
+stp 132 994 100
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=121657/121623 wdg=6081 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1854 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=122665/122631 wdg=6131 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=123672/123638 wdg=6181 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=124679/124645 wdg=6232 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=125686/125652 wdg=6282 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=126693/126659 wdg=6332 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-2193 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=127700/127666 wdg=6383 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=128707/128673 wdg=6433 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=129714/129680 wdg=6484 ref=20-20
+mot m=P duty=579 dec=S brk=0 tgt=1000 pos=696 lim=0 cnt=1550 d=1540 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=130722/130688 wdg=6534 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=653 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=131729/131695 wdg=6584 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 58 800
+stp 11 68 800
+stp 12 78 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 123 800
+stp 17 135 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 256 800
+stp 27 271 800
+stp 28 285 800
+stp 29 299 800
+stp 30 314 800
+stp 31 328 800
+stp 32 343 800
+stp 33 358 800
+stp 34 373 800
+stp 35 388 800
+stp 36 403 800
+stp 37 418 800
+stp 38 433 800
+stp 39 448 800
+stp 40 463 800
+stp 41 479 800
+stp 42 494 800
+stp 43 509 800
+stp 44 525 800
+stp 45 541 800
+stp 46 556 800
+stp 47 571 800
+stp 48 587 800
+stp 49 602 800
+stp 50 618 800
+stp 51 634 800
+stp 52 649 775
+stp 53 665 740
+stp 54 681 705
+stp 55 696 579
+stp 56 712 555
+stp 57 727 530
+stp 58 742 507
+stp 59 756 485
+stp 60 770 462
+stp 61 784 440
+stp 62 797 420
+stp 63 810 399
+stp 64 823 379
+stp 65 835 360
+stp 66 846 339
+stp 67 858 314
+stp 68 869 290
+stp 69 879 266
+stp 70 889 244
+stp 71 899 223
+stp 72 908 203
+stp 73 917 183
+stp 74 925 165
+stp 75 933 148
+stp 76 940 132
+stp 77 947 117
+stp 78 953 102
+stp 79 959 100
+stp 80 965 100
+stp 81 970 100
+stp 82 975 100
+stp 83 980 100
+stp 84 984 100
+stp 85 988 100
+stp 86 992 100
+stp 87 995 0
+stp 88 999 0
+stp 89 1002 0
+stp 90 1005 -100
+stp 91 1009 -100
+stp 92 1011 -100
+stp 93 1013 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1017 -100
+stp 98 1017 -100
+stp 99 1017 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1015 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1013 -100
+stp 110 1012 -100
+stp 111 1011 -100
+stp 112 1009 -100
+stp 113 1009 -100
+stp 114 1007 -100
+stp 115 1006 -100
+stp 116 1005 -100
+stp 117 1004 0
+stp 118 1003 0
+stp 119 1001 0
+stp 120 1000 0
+stp 121 1000 0
+stp 122 999 0
+stp 123 998 0
+stp 124 997 0
+stp 125 996 0
+stp 126 996 0
+stp 127 995 0
+stp 128 995 0
+stp 129 994 100
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 994 100
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=133282/133248 wdg=6662 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1554 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=134290/134256 wdg=6712 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=135297/135263 wdg=6763 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=136304/136270 wdg=6813 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=137311/137277 wdg=6863 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=138318/138284 wdg=6914 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=2 lim=0 cnt=5 d=-2198 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=139325/139291 wdg=6964 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=2 lim=0 cnt=5 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=140332/140298 wdg=7014 ref=20-20
+mot m=P duty=379 dec=S brk=0 tgt=1000 pos=823 lim=0 cnt=1844 d=1839 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=141340/141306 wdg=7065 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2203 d=359 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=142348/142314 wdg=7115 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=143355/143321 wdg=7166 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=144362/144328 wdg=7216 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=2 dec=S n=400
+stp 0 2 800
+stp 1 2 800
+stp 2 4 800
+stp 3 8 800
+stp 4 12 800
+stp 5 18 800
+stp 6 24 800
+stp 7 31 800
+stp 8 39 800
+stp 9 47 800
+stp 10 56 800
+stp 11 66 800
+stp 12 77 800
+stp 13 87 800
+stp 14 98 800
+stp 15 110 800
+stp 16 122 800
+stp 17 134 800
+stp 18 147 800
+stp 19 159 800
+stp 20 172 800
+stp 21 186 800
+stp 22 199 800
+stp 23 213 800
+stp 24 227 800
+stp 25 241 800
+stp 26 255 800
+stp 27 269 800
+stp 28 284 800
+stp 29 298 800
+stp 30 313 800
+stp 31 327 800
+stp 32 342 800
+stp 33 357 800
+stp 34 372 800
+stp 35 387 800
+stp 36 402 800
+stp 37 417 800
+stp 38 432 800
+stp 39 447 800
+stp 40 462 800
+stp 41 478 800
+stp 42 494 800
+stp 43 509 800
+stp 44 524 800
+stp 45 540 800
+stp 46 556 800
+stp 47 571 800
+stp 48 587 800
+stp 49 602 800
+stp 50 618 800
+stp 51 634 800
+stp 52 649 775
+stp 53 665 741
+stp 54 681 706
+stp 55 696 579
+stp 56 712 555
+stp 57 727 530
+stp 58 742 507
+stp 59 756 485
+stp 60 770 462
+stp 61 784 440
+stp 62 797 420
+stp 63 810 399
+stp 64 823 379
+stp 65 835 360
+stp 66 846 339
+stp 67 858 314
+stp 68 869 289
+stp 69 879 266
+stp 70 889 244
+stp 71 899 222
+stp 72 908 202
+stp 73 917 183
+stp 74 925 165
+stp 75 933 147
+stp 76 940 131
+stp 77 947 116
+stp 78 953 102
+stp 79 959 100
+stp 80 965 100
+stp 81 970 100
+stp 82 975 100
+stp 83 980 100
+stp 84 984 100
+stp 85 988 100
+stp 86 992 100
+stp 87 995 0
+stp 88 999 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1011 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1017 -100
+stp 98 1017 -100
+stp 99 1017 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1015 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1012 -100
+stp 110 1011 -100
+stp 111 1010 -100
+stp 112 1009 -100
+stp 113 1008 -100
+stp 114 1007 -100
+stp 115 1006 -100
+stp 116 1004 0
+stp 117 1003 0
+stp 118 1002 0
+stp 119 1001 0
+stp 120 1000 0
+stp 121 1000 0
+stp 122 999 0
+stp 123 998 0
+stp 124 997 0
+stp 125 996 0
+stp 126 996 0
+stp 127 995 0
+stp 128 995 0
+stp 129 995 0
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 994 100
+stp 134 994 100
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 995 0
+stp 143 995 0
+stp 144 994 100
+stp 145 994 100
+stp 146 994 100
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 995 0
+stp 153 995 0
+stp 154 994 100
+stp 155 994 100
+stp 156 994 100
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 994 100
+stp 165 994 100
+stp 166 994 100
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 994 100
+stp 175 994 100
+stp 176 994 100
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 994 100
+stp 185 994 100
+stp 186 994 100
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 994 100
+stp 195 994 100
+stp 196 994 100
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 994 100
+stp 205 994 100
+stp 206 994 100
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 994 100
+stp 215 994 100
+stp 216 994 100
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 994 100
+stp 225 994 100
+stp 226 994 100
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 994 100
+stp 235 994 100
+stp 236 994 100
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 994 100
+stp 245 994 100
+stp 246 994 100
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 994 100
+stp 255 994 100
+stp 256 994 100
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 994 100
+stp 265 994 100
+stp 266 994 100
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 994 100
+stp 275 994 100
+stp 276 994 100
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 994 100
+stp 285 994 100
+stp 286 994 100
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 994 100
+stp 295 994 100
+stp 296 994 100
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 994 100
+stp 305 994 100
+stp 306 994 100
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 994 100
+stp 315 994 100
+stp 316 994 100
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 994 100
+stp 325 994 100
+stp 326 994 100
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 994 100
+stp 335 994 100
+stp 336 994 100
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 994 100
+stp 345 994 100
+stp 346 994 100
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 994 100
+stp 355 994 100
+stp 356 994 100
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 994 100
+stp 365 994 100
+stp 366 994 100
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 994 100
+stp 375 994 100
+stp 376 994 100
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 994 100
+stp 385 994 100
+stp 386 994 100
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 994 100
+stp 395 994 100
+stp 396 994 100
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=145929/145895 wdg=7294 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=-2 dt=1567 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=146937/146903 wdg=7345 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=147944/147910 wdg=7395 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=148951/148917 wdg=7445 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=149958/149924 wdg=7496 ref=20-20
+mot m=P duty=-528 dec=S brk=0 tgt=0 pos=271 lim=0 cnt=567 d=-1637 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=150966/150932 wdg=7546 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=9 d=-558 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=151973/151939 wdg=7596 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=9 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=152980/152946 wdg=7647 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=9 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=153987/153953 wdg=7697 ref=20-20
+mot m=P duty=-100 dec=S brk=0 tgt=1000 pos=1017 lim=0 cnt=2252 d=2243 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=154995/154961 wdg=7748 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-49 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=156002/155968 wdg=7798 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 201 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 285 800
+stp 29 300 800
+stp 30 314 800
+stp 31 329 800
+stp 32 344 800
+stp 33 359 800
+stp 34 373 800
+stp 35 388 800
+stp 36 404 800
+stp 37 419 800
+stp 38 434 800
+stp 39 449 800
+stp 40 464 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 526 800
+stp 45 542 800
+stp 46 557 800
+stp 47 573 800
+stp 48 588 800
+stp 49 604 800
+stp 50 620 800
+stp 51 635 800
+stp 52 651 772
+stp 53 667 737
+stp 54 682 702
+stp 55 698 577
+stp 56 714 552
+stp 57 728 528
+stp 58 743 505
+stp 59 757 482
+stp 60 771 460
+stp 61 785 438
+stp 62 799 417
+stp 63 812 397
+stp 64 824 377
+stp 65 836 358
+stp 66 848 336
+stp 67 859 311
+stp 68 870 287
+stp 69 880 264
+stp 70 891 241
+stp 71 900 220
+stp 72 909 200
+stp 73 918 181
+stp 74 926 163
+stp 75 934 145
+stp 76 941 130
+stp 77 948 114
+stp 78 954 100
+stp 79 960 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 980 100
+stp 84 985 100
+stp 85 989 100
+stp 86 992 100
+stp 87 996 0
+stp 88 1000 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1017 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1012 -100
+stp 110 1011 -100
+stp 111 1010 -100
+stp 112 1009 -100
+stp 113 1008 -100
+stp 114 1007 -100
+stp 115 1005 -100
+stp 116 1004 0
+stp 117 1003 0
+stp 118 1002 0
+stp 119 1001 0
+stp 120 1000 0
+stp 121 999 0
+stp 122 998 0
+stp 123 997 0
+stp 124 997 0
+stp 125 996 0
+stp 126 995 0
+stp 127 995 0
+stp 128 995 0
+stp 129 994 100
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 994 100
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 995 0
+stp 163 995 0
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 995 0
+stp 173 995 0
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 995 0
+stp 183 995 0
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 995 0
+stp 193 995 0
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 995 0
+stp 203 995 0
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 995 0
+stp 213 995 0
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 995 0
+stp 223 995 0
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 995 0
+stp 233 995 0
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 995 0
+stp 243 995 0
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 995 0
+stp 253 995 0
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 995 0
+stp 263 995 0
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 995 0
+stp 273 995 0
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 995 0
+stp 283 995 0
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 995 0
+stp 293 995 0
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 995 0
+stp 303 995 0
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 995 0
+stp 313 995 0
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 995 0
+stp 323 995 0
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 995 0
+stp 333 995 0
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 995 0
+stp 343 995 0
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 995 0
+stp 353 995 0
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 995 0
+stp 363 995 0
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 995 0
+stp 373 995 0
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 995 0
+stp 383 995 0
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 995 0
+stp 393 995 0
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=157315/157281 wdg=7864 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1314 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=158323/158289 wdg=7914 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=159330/159296 wdg=7964 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=160337/160303 wdg=8015 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=161344/161310 wdg=8065 ref=20-20
+mot m=P duty=-579 dec=S brk=0 tgt=0 pos=303 lim=0 cnt=665 d=-1538 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=162352/162318 wdg=8115 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-655 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=163359/163325 wdg=8166 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=164366/164332 wdg=8216 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=165373/165339 wdg=8266 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=2192 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=166381/166347 wdg=8317 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=2 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=167388/167354 wdg=8367 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 20 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 59 800
+stp 11 68 800
+stp 12 79 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 124 800
+stp 17 136 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 257 800
+stp 27 271 800
+stp 28 285 800
+stp 29 300 800
+stp 30 314 800
+stp 31 329 800
+stp 32 344 800
+stp 33 359 800
+stp 34 373 800
+stp 35 388 800
+stp 36 404 800
+stp 37 419 800
+stp 38 434 800
+stp 39 449 800
+stp 40 464 800
+stp 41 480 800
+stp 42 495 800
+stp 43 511 800
+stp 44 527 800
+stp 45 542 800
+stp 46 558 800
+stp 47 573 800
+stp 48 589 800
+stp 49 604 800
+stp 50 620 800
+stp 51 636 800
+stp 52 652 770
+stp 53 668 735
+stp 54 683 700
+stp 55 699 575
+stp 56 714 551
+stp 57 729 527
+stp 58 744 504
+stp 59 758 481
+stp 60 772 459
+stp 61 786 437
+stp 62 799 416
+stp 63 813 395
+stp 64 825 376
+stp 65 837 357
+stp 66 849 334
+stp 67 860 309
+stp 68 871 285
+stp 69 881 262
+stp 70 891 240
+stp 71 901 219
+stp 72 910 199
+stp 73 919 179
+stp 74 927 161
+stp 75 934 144
+stp 76 942 128
+stp 77 948 113
+stp 78 955 100
+stp 79 961 100
+stp 80 967 100
+stp 81 971 100
+stp 82 976 100
+stp 83 981 100
+stp 84 985 100
+stp 85 989 100
+stp 86 993 100
+stp 87 996 0
+stp 88 1000 0
+stp 89 1003 0
+stp 90 1007 -100
+stp 91 1009 -100
+stp 92 1012 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1017 -100
+stp 96 1017 -100
+stp 97 1018 -100
+stp 98 1018 -100
+stp 99 1018 -100
+stp 100 1018 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1015 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1013 -100
+stp 108 1012 -100
+stp 109 1011 -100
+stp 110 1010 -100
+stp 111 1009 -100
+stp 112 1008 -100
+stp 113 1007 -100
+stp 114 1006 -100
+stp 115 1004 0
+stp 116 1003 0
+stp 117 1002 0
+stp 118 1001 0
+stp 119 1000 0
+stp 120 999 0
+stp 121 999 0
+stp 122 998 0
+stp 123 997 0
+stp 124 996 0
+stp 125 996 0
+stp 126 995 0
+stp 127 995 0
+stp 128 994 100
+stp 129 994 100
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 995 0
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 994 100
+stp 142 994 100
+stp 143 994 100
+stp 144 995 0
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 994 100
+stp 152 994 100
+stp 153 994 100
+stp 154 995 0
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 994 100
+stp 162 994 100
+stp 163 994 100
+stp 164 995 0
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 994 100
+stp 172 994 100
+stp 173 994 100
+stp 174 995 0
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 994 100
+stp 182 994 100
+stp 183 994 100
+stp 184 995 0
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 994 100
+stp 192 994 100
+stp 193 994 100
+stp 194 995 0
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 994 100
+stp 202 994 100
+stp 203 994 100
+stp 204 995 0
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 994 100
+stp 212 994 100
+stp 213 994 100
+stp 214 995 0
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 994 100
+stp 222 994 100
+stp 223 994 100
+stp 224 995 0
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 994 100
+stp 232 994 100
+stp 233 994 100
+stp 234 995 0
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 994 100
+stp 242 994 100
+stp 243 994 100
+stp 244 995 0
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 994 100
+stp 252 994 100
+stp 253 994 100
+stp 254 995 0
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 994 100
+stp 262 994 100
+stp 263 994 100
+stp 264 995 0
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 994 100
+stp 272 994 100
+stp 273 994 100
+stp 274 995 0
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 994 100
+stp 282 994 100
+stp 283 994 100
+stp 284 995 0
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 994 100
+stp 292 994 100
+stp 293 994 100
+stp 294 995 0
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 994 100
+stp 302 994 100
+stp 303 994 100
+stp 304 995 0
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 994 100
+stp 312 994 100
+stp 313 994 100
+stp 314 995 0
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 994 100
+stp 322 994 100
+stp 323 994 100
+stp 324 995 0
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 994 100
+stp 332 994 100
+stp 333 994 100
+stp 334 995 0
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 994 100
+stp 342 994 100
+stp 343 994 100
+stp 344 995 0
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 994 100
+stp 352 994 100
+stp 353 994 100
+stp 354 995 0
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 994 100
+stp 362 994 100
+stp 363 994 100
+stp 364 995 0
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 994 100
+stp 372 994 100
+stp 373 994 100
+stp 374 995 0
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 994 100
+stp 382 994 100
+stp 383 994 100
+stp 384 995 0
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 994 100
+stp 392 994 100
+stp 393 994 100
+stp 394 995 0
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=169034/169001 wdg=8450 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1647 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=170042/170008 wdg=8500 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=171049/171015 wdg=8550 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=172056/172022 wdg=8601 ref=20-20
+mot m=P duty=-800 dec=S brk=0 tgt=0 pos=644 lim=0 cnt=1407 d=-797 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=173064/173030 wdg=8651 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-1397 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=174071/174037 wdg=8701 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=175078/175044 wdg=8752 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=2194 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=176086/176052 wdg=8802 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=177093/177059 wdg=8852 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 58 800
+stp 11 68 800
+stp 12 78 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 123 800
+stp 17 135 800
+stp 18 148 800
+stp 19 161 800
+stp 20 174 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 256 800
+stp 27 271 800
+stp 28 285 800
+stp 29 299 800
+stp 30 314 800
+stp 31 328 800
+stp 32 343 800
+stp 33 358 800
+stp 34 373 800
+stp 35 388 800
+stp 36 403 800
+stp 37 418 800
+stp 38 433 800
+stp 39 448 800
+stp 40 464 800
+stp 41 479 800
+stp 42 495 800
+stp 43 510 800
+stp 44 526 800
+stp 45 541 800
+stp 46 556 800
+stp 47 572 800
+stp 48 588 800
+stp 49 603 800
+stp 50 619 800
+stp 51 635 800
+stp 52 650 773
+stp 53 666 738
+stp 54 682 703
+stp 55 697 577
+stp 56 713 553
+stp 57 728 529
+stp 58 742 506
+stp 59 757 483
+stp 60 771 461
+stp 61 785 439
+stp 62 798 418
+stp 63 811 397
+stp 64 823 378
+stp 65 836 359
+stp 66 847 337
+stp 67 859 312
+stp 68 869 288
+stp 69 880 265
+stp 70 890 243
+stp 71 900 221
+stp 72 909 201
+stp 73 917 182
+stp 74 925 164
+stp 75 933 147
+stp 76 940 131
+stp 77 948 115
+stp 78 954 101
+stp 79 960 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 980 100
+stp 84 985 100
+stp 85 988 100
+stp 86 992 100
+stp 87 996 0
+stp 88 999 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1011 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1017 -100
+stp 98 1017 -100
+stp 99 1017 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1012 -100
+stp 110 1011 -100
+stp 111 1010 -100
+stp 112 1009 -100
+stp 113 1008 -100
+stp 114 1007 -100
+stp 115 1006 -100
+stp 116 1004 0
+stp 117 1004 0
+stp 118 1002 0
+stp 119 1001 0
+stp 120 1000 0
+stp 121 1000 0
+stp 122 999 0
+stp 123 998 0
+stp 124 997 0
+stp 125 996 0
+stp 126 996 0
+stp 127 995 0
+stp 128 995 0
+stp 129 995 0
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 994 100
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 994 100
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 994 100
+stp 163 994 100
+stp 164 994 100
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 994 100
+stp 173 994 100
+stp 174 994 100
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 994 100
+stp 183 994 100
+stp 184 994 100
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 994 100
+stp 193 994 100
+stp 194 994 100
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 994 100
+stp 203 994 100
+stp 204 994 100
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 994 100
+stp 213 994 100
+stp 214 994 100
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 994 100
+stp 223 994 100
+stp 224 994 100
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 994 100
+stp 233 994 100
+stp 234 994 100
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 994 100
+stp 243 994 100
+stp 244 994 100
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 994 100
+stp 253 994 100
+stp 254 994 100
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 994 100
+stp 263 994 100
+stp 264 994 100
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 994 100
+stp 273 994 100
+stp 274 994 100
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 994 100
+stp 283 994 100
+stp 284 994 100
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 994 100
+stp 293 994 100
+stp 294 994 100
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 994 100
+stp 303 994 100
+stp 304 994 100
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 994 100
+stp 313 994 100
+stp 314 994 100
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 994 100
+stp 323 994 100
+stp 324 994 100
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 994 100
+stp 333 994 100
+stp 334 994 100
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 994 100
+stp 343 994 100
+stp 344 994 100
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 994 100
+stp 353 994 100
+stp 354 994 100
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 994 100
+stp 363 994 100
+stp 364 994 100
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 994 100
+stp 373 994 100
+stp 374 994 100
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 994 100
+stp 383 994 100
+stp 384 994 100
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 994 100
+stp 393 994 100
+stp 394 994 100
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=178560/178526 wdg=8926 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2203 d=0 dt=1467 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=179567/179533 wdg=8976 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=180574/180540 wdg=9027 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=181581/181547 wdg=9077 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=182588/182554 wdg=9127 ref=20-20
+mot m=P duty=-310 dec=S brk=0 tgt=0 pos=140 lim=0 cnt=286 d=-1918 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=183596/183562 wdg=9178 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=-276 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=184603/184569 wdg=9228 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=0 pos=4 lim=0 cnt=10 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=185610/185576 wdg=9278 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=2194 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=186618/186584 wdg=9329 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=187625/187591 wdg=9379 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=0 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+stp begin kp100=100 ki=0 tgt=1000 from=4 dec=S n=400
+stp 0 4 800
+stp 1 4 800
+stp 2 7 800
+stp 3 10 800
+stp 4 14 800
+stp 5 19 800
+stp 6 26 800
+stp 7 33 800
+stp 8 41 800
+stp 9 49 800
+stp 10 58 800
+stp 11 68 800
+stp 12 78 800
+stp 13 89 800
+stp 14 100 800
+stp 15 112 800
+stp 16 123 800
+stp 17 135 800
+stp 18 148 800
+stp 19 161 800
+stp 20 173 800
+stp 21 187 800
+stp 22 200 800
+stp 23 214 800
+stp 24 228 800
+stp 25 242 800
+stp 26 256 800
+stp 27 270 800
+stp 28 285 800
+stp 29 299 800
+stp 30 313 800
+stp 31 328 800
+stp 32 343 800
+stp 33 358 800
+stp 34 373 800
+stp 35 387 800
+stp 36 402 800
+stp 37 417 800
+stp 38 433 800
+stp 39 448 800
+stp 40 463 800
+stp 41 479 800
+stp 42 494 800
+stp 43 509 800
+stp 44 525 800
+stp 45 541 800
+stp 46 556 800
+stp 47 572 800
+stp 48 587 800
+stp 49 603 800
+stp 50 618 800
+stp 51 634 800
+stp 52 650 774
+stp 53 666 739
+stp 54 682 704
+stp 55 697 578
+stp 56 712 554
+stp 57 727 530
+stp 58 742 507
+stp 59 757 484
+stp 60 771 462
+stp 61 785 440
+stp 62 798 419
+stp 63 811 398
+stp 64 823 379
+stp 65 835 360
+stp 66 847 338
+stp 67 858 313
+stp 68 869 289
+stp 69 880 265
+stp 70 890 243
+stp 71 899 222
+stp 72 908 202
+stp 73 917 183
+stp 74 925 164
+stp 75 933 147
+stp 76 940 131
+stp 77 947 116
+stp 78 954 101
+stp 79 960 100
+stp 80 966 100
+stp 81 971 100
+stp 82 976 100
+stp 83 980 100
+stp 84 984 100
+stp 85 988 100
+stp 86 992 100
+stp 87 995 0
+stp 88 999 0
+stp 89 1003 0
+stp 90 1006 -100
+stp 91 1009 -100
+stp 92 1011 -100
+stp 93 1014 -100
+stp 94 1015 -100
+stp 95 1016 -100
+stp 96 1017 -100
+stp 97 1017 -100
+stp 98 1017 -100
+stp 99 1017 -100
+stp 100 1017 -100
+stp 101 1017 -100
+stp 102 1017 -100
+stp 103 1016 -100
+stp 104 1016 -100
+stp 105 1015 -100
+stp 106 1014 -100
+stp 107 1014 -100
+stp 108 1013 -100
+stp 109 1012 -100
+stp 110 1011 -100
+stp 111 1010 -100
+stp 112 1009 -100
+stp 113 1008 -100
+stp 114 1007 -100
+stp 115 1006 -100
+stp 116 1004 0
+stp 117 1003 0
+stp 118 1002 0
+stp 119 1001 0
+stp 120 1000 0
+stp 121 1000 0
+stp 122 999 0
+stp 123 998 0
+stp 124 997 0
+stp 125 996 0
+stp 126 996 0
+stp 127 995 0
+stp 128 995 0
+stp 129 995 0
+stp 130 994 100
+stp 131 994 100
+stp 132 994 100
+stp 133 994 100
+stp 134 995 0
+stp 135 995 0
+stp 136 995 0
+stp 137 995 0
+stp 138 995 0
+stp 139 995 0
+stp 140 995 0
+stp 141 995 0
+stp 142 994 100
+stp 143 994 100
+stp 144 994 100
+stp 145 995 0
+stp 146 995 0
+stp 147 995 0
+stp 148 995 0
+stp 149 995 0
+stp 150 995 0
+stp 151 995 0
+stp 152 994 100
+stp 153 994 100
+stp 154 994 100
+stp 155 995 0
+stp 156 995 0
+stp 157 995 0
+stp 158 995 0
+stp 159 995 0
+stp 160 995 0
+stp 161 995 0
+stp 162 994 100
+stp 163 994 100
+stp 164 994 100
+stp 165 995 0
+stp 166 995 0
+stp 167 995 0
+stp 168 995 0
+stp 169 995 0
+stp 170 995 0
+stp 171 995 0
+stp 172 994 100
+stp 173 994 100
+stp 174 994 100
+stp 175 995 0
+stp 176 995 0
+stp 177 995 0
+stp 178 995 0
+stp 179 995 0
+stp 180 995 0
+stp 181 995 0
+stp 182 994 100
+stp 183 994 100
+stp 184 994 100
+stp 185 995 0
+stp 186 995 0
+stp 187 995 0
+stp 188 995 0
+stp 189 995 0
+stp 190 995 0
+stp 191 995 0
+stp 192 994 100
+stp 193 994 100
+stp 194 994 100
+stp 195 995 0
+stp 196 995 0
+stp 197 995 0
+stp 198 995 0
+stp 199 995 0
+stp 200 995 0
+stp 201 995 0
+stp 202 994 100
+stp 203 994 100
+stp 204 994 100
+stp 205 995 0
+stp 206 995 0
+stp 207 995 0
+stp 208 995 0
+stp 209 995 0
+stp 210 995 0
+stp 211 995 0
+stp 212 994 100
+stp 213 994 100
+stp 214 994 100
+stp 215 995 0
+stp 216 995 0
+stp 217 995 0
+stp 218 995 0
+stp 219 995 0
+stp 220 995 0
+stp 221 995 0
+stp 222 994 100
+stp 223 994 100
+stp 224 994 100
+stp 225 995 0
+stp 226 995 0
+stp 227 995 0
+stp 228 995 0
+stp 229 995 0
+stp 230 995 0
+stp 231 995 0
+stp 232 994 100
+stp 233 994 100
+stp 234 994 100
+stp 235 995 0
+stp 236 995 0
+stp 237 995 0
+stp 238 995 0
+stp 239 995 0
+stp 240 995 0
+stp 241 995 0
+stp 242 994 100
+stp 243 994 100
+stp 244 994 100
+stp 245 995 0
+stp 246 995 0
+stp 247 995 0
+stp 248 995 0
+stp 249 995 0
+stp 250 995 0
+stp 251 995 0
+stp 252 994 100
+stp 253 994 100
+stp 254 994 100
+stp 255 995 0
+stp 256 995 0
+stp 257 995 0
+stp 258 995 0
+stp 259 995 0
+stp 260 995 0
+stp 261 995 0
+stp 262 994 100
+stp 263 994 100
+stp 264 994 100
+stp 265 995 0
+stp 266 995 0
+stp 267 995 0
+stp 268 995 0
+stp 269 995 0
+stp 270 995 0
+stp 271 995 0
+stp 272 994 100
+stp 273 994 100
+stp 274 994 100
+stp 275 995 0
+stp 276 995 0
+stp 277 995 0
+stp 278 995 0
+stp 279 995 0
+stp 280 995 0
+stp 281 995 0
+stp 282 994 100
+stp 283 994 100
+stp 284 994 100
+stp 285 995 0
+stp 286 995 0
+stp 287 995 0
+stp 288 995 0
+stp 289 995 0
+stp 290 995 0
+stp 291 995 0
+stp 292 994 100
+stp 293 994 100
+stp 294 994 100
+stp 295 995 0
+stp 296 995 0
+stp 297 995 0
+stp 298 995 0
+stp 299 995 0
+stp 300 995 0
+stp 301 995 0
+stp 302 994 100
+stp 303 994 100
+stp 304 994 100
+stp 305 995 0
+stp 306 995 0
+stp 307 995 0
+stp 308 995 0
+stp 309 995 0
+stp 310 995 0
+stp 311 995 0
+stp 312 994 100
+stp 313 994 100
+stp 314 994 100
+stp 315 995 0
+stp 316 995 0
+stp 317 995 0
+stp 318 995 0
+stp 319 995 0
+stp 320 995 0
+stp 321 995 0
+stp 322 994 100
+stp 323 994 100
+stp 324 994 100
+stp 325 995 0
+stp 326 995 0
+stp 327 995 0
+stp 328 995 0
+stp 329 995 0
+stp 330 995 0
+stp 331 995 0
+stp 332 994 100
+stp 333 994 100
+stp 334 994 100
+stp 335 995 0
+stp 336 995 0
+stp 337 995 0
+stp 338 995 0
+stp 339 995 0
+stp 340 995 0
+stp 341 995 0
+stp 342 994 100
+stp 343 994 100
+stp 344 994 100
+stp 345 995 0
+stp 346 995 0
+stp 347 995 0
+stp 348 995 0
+stp 349 995 0
+stp 350 995 0
+stp 351 995 0
+stp 352 994 100
+stp 353 994 100
+stp 354 994 100
+stp 355 995 0
+stp 356 995 0
+stp 357 995 0
+stp 358 995 0
+stp 359 995 0
+stp 360 995 0
+stp 361 995 0
+stp 362 994 100
+stp 363 994 100
+stp 364 994 100
+stp 365 995 0
+stp 366 995 0
+stp 367 995 0
+stp 368 995 0
+stp 369 995 0
+stp 370 995 0
+stp 371 995 0
+stp 372 994 100
+stp 373 994 100
+stp 374 994 100
+stp 375 995 0
+stp 376 995 0
+stp 377 995 0
+stp 378 995 0
+stp 379 995 0
+stp 380 995 0
+stp 381 995 0
+stp 382 994 100
+stp 383 994 100
+stp 384 994 100
+stp 385 995 0
+stp 386 995 0
+stp 387 995 0
+stp 388 995 0
+stp 389 995 0
+stp 390 995 0
+stp 391 995 0
+stp 392 994 100
+stp 393 994 100
+stp 394 994 100
+stp 395 995 0
+stp 396 995 0
+stp 397 995 0
+stp 398 995 0
+stp 399 995 0
+stp end
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=189232/189198 wdg=9459 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=-1 dt=1607 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=190239/190205 wdg=9510 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=-1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=191247/191213 wdg=9560 ref=20-20
+mot m=P duty=100 dec=S brk=0 tgt=1000 pos=994 lim=0 cnt=2202 d=0 dt=1008 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=192254/192220 wdg=9611 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2203 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+diag phys=0 func=0 sent=0 busy=0 err=0 fbad=0 drop0=0 drop1=0
+dtc st=00/00/50 fdc=-128/-128/0 regs=0/0/0 gapmax=10 ore=0 rst=00
+rtos logdrop=0 cmddrop=0 qmax=0 mtxfail=0 fretry=0 heap=4696 stk=451/195/287/208 tick=193261/193227 wdg=9661 ref=20-20
+mot m=P duty=0 dec=S brk=0 tgt=1000 pos=995 lim=0 cnt=2204 d=1 dt=1007 kp100=100 ki=0 gap=4986-5013
+pin on=1 n=0 fl=0 cnt=0 d=0 t=0
+wc arm=0 lost=0 wait=1 req=0 ok=0 bad=0 stale=0 lostn=0 lt=0 stop=0 c0=0 txf=0 tec=0 rec=0 ep=0 bo=0
+rng ok=0 seed=0 clk=0 rep=0 to=0 sr=41 pllq=7
+
+--- exit ---

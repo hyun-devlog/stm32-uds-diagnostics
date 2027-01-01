@@ -192,8 +192,9 @@
 | `REQ-DIAG-020` 자원 여유량 DID | — | `did.c`, `tasks.c`의 `update_resource_did()` | `test_rdbi_resources` | 수동: Day 8 실험 ③ (하트비트 출력값과 일치 3/3, 기본 세션 NRC `0x31` 반환 확인) | 단위시험 통과, 보드 수동 시험 완료 |
 | `REQ-DIAG-021` 자가 점검 결과 DID | D19 | `selftest.c`, `did.c`의 `did_set_selftest()`, `main.c`(부팅 시 자가 점검) | `test_rdbi_selftest` | 수동: Day 8 실험 ⑦ (`day8_selfcheck_pi.txt` ⑦-0 기본 세션 NRC `0x31`, ⑦-1 확장 세션 응답이 부팅 기록과 일치), `day8_selfcheck_board.txt`(보드·PC CRC 7/7 일치) | 단위시험 통과, 보드 수동 시험 완료. RAM 시험 FAIL 경로 및 Flash 손상 검출은 **보드 미검증**(고장 주입 Day 15) |
 | `REQ-WIN-001` 위치 제어 정착 | D18, D5 | `win.c`의 `win_step()`, `pid.c`, `tasks.c`의 `MotorTask()` | `test_pid_p`, `test_win_modes`, `test_deadband` | 수동: Day 9 실험 ③ 재측정 (`day9_track2.txt`, 0/25/50/75/100% 스텝 8회) | 단위시험 통과, 보드 시험 8/8 정착(오차 0~4‰, D-101 이후). D-100에서는 전체 스텝 중 1회 미정착(+13‰) |
-| `REQ-WIN-002` 끝 위치 제한 | D18 | `win.c`의 `win_step()`(목표 범위 제한, 끝 위치 초과 방향 출력 차단, 끝 근처 감속) | `test_win_limits`, `test_end_cap` | 수동: Day 9 실험 ④ (`day9_track.txt`, `day9_track2.txt`, 0↔100% 스텝) | 단위시험 통과. **보드 시험 미달**: 관성으로 최대 18‰ 초과. 속도 기반 제어 적용 후 Day 13 재검증 |
+| `REQ-WIN-002` 끝 위치 제한 | D18 | `win.c`의 `win_step()`(목표 범위 제한, 끝 위치 초과 방향 출력 차단, 끝 근처 감속) | `test_win_limits`, `test_end_cap` | 수동: Day 9 실험 ④ (`day9_track.txt`, `day9_track2.txt`, 0↔100% 스텝) | 단위시험 통과. **보드 시험 미달**: 관성으로 인해 목표 위치를 최대 18‰ 초과(Day 9). Day 13 재측정 21회에서도 최대 위치가 목표 위치를 15~18‰ 초과. 속도 기반 제어는 미적용 상태로 후속 과제에 이월 |
 | `REQ-WIN-003` 출력 듀티 상한 | D18 | `motor.h`의 `motor_clamp()`, `motor_duty_to_ccr()` | `test_clamp`, `test_slow_decay` | 수동: Day 9 실험 ①·② (`day9_motor_open.txt`, `day9_step.txt`, 최대 출력 800‰) | 단위시험 통과, 보드 시험에서 출력 상한 초과 없음 |
+| `REQ-WIN-004` 끼임 시 역회전 | D-140~145 | `pinch.c`의 `pinch_step()`·`pinch_reverse_target()`, `tasks.c`의 `MotorTask()`(감지한 제어 주기 내 역회전), `wc_send_sts()`(PINCH 플래그 설정) | `test_stall_trips_after_debounce`, `test_blank_at_start`, `test_brief_dip_no_trip`, `test_threshold_boundary`, `test_opening_and_low_duty_ignored`, `test_end_zone_ignored`, `test_reverse_target`, `test_normal_close_no_trip` | 수동: Day 13 실험 ② (`day13_pinch_board.txt`, `day13_pinch2_board.txt`) | 단위시험 22 checks 통과. 보드 시험: 천을 이용한 끼임 모사 시험 6/6회 역회전 성공, 반응 시간 중앙값 65 ms, 정상 닫힘 시험 1/21회 오감지 발생. 점진적인 끼임 상황 1회에서 반응 시간 515 ms 기록 (데모 수준) |
 | `REQ-SAFE-001` 리셋 후 출력 0 | D19 | `motor.c`의 `motor_init()`, `win.c`(`WIN_OFF` → 0), `tasks.c`(motorTask 생존 감시, `WDG_MISS_MOTOR`) | `test_zero`, `test_win_modes` | 수동: Day 9 실험 ⑤ (`day9_wdg_motor.txt`, 구동 중 WWDG 리셋 3회) | 단위시험 통과, 보드 시험 3/3 재구동 없음. 리셋 중 관성 회전(약 1바퀴)은 별도 한계로 기록. `motorTask` 단독 정지에 따른 리셋은 **보드 미검증** |
 | `REQ-WIN-005` CAN 목표 위치 명령 | D18 | `wincom.c`(`wincom_rx()`), `can_drv.c`(필터 뱅크 2, `0x2A0` → FIFO0), `tasks.c`(`wc_on_frame()`, `wc_send_sts()`) | `test_boot_baseline`, `test_repeat_ignored`, `test_bad_frames`, `test_build_sts` | 수동 검증: Day 10 실험 ① (`day10_cmd.txt`, `day10_cmd_uart.txt`, `day10_cmd_bcm.txt`) | 단위시험 통과(`test_wincom` 32개 검증 항목). 보드 시험: 목표 위치 정착 오차 1~4‰(10/10), 부팅 후 최초 수신 프레임에 대한 명령 미실행 확인 |
 | `REQ-SAFE-002` 통신 두절 시 정지 | D13 | `wincom.c`(`wincom_poll()`, 150 ms), `tasks.c`(`MotorTask()` 통신 두절 판정·브레이크 상태 유지), `motor.c`(`motor_brake()`) | `test_timeout_edge`, `test_rx_after_now`, `test_tick_wrap`, `test_recover_needs_new_req`, `test_brake` | 수동 검증: Day 10 실험 ②·②-b (`day10_stop*.txt`, `day10_brake*.txt`) | 단위시험 통과. 보드 시험: 마지막 메시지 수신부터 브레이크 상태 전환까지 150~153 ms(11/11), 브레이크 적용 후 추가 이동량 307~336카운트(6/6, 400카운트 이하), 동일한 req_id 수신에 따른 재구동 0회(11회 시험) |
@@ -217,9 +218,9 @@
 | 요구사항 ID | 요구사항 | 정의 근거 | 검증 결과 | 일정 |
 |---|---|---|---|---|
 | `REQ-WIN-001` | ECU는 열림 0~100%의 목표 위치를 수신하면 창문을 해당 위치로 이동시키고, 정착 오차는 전체 이동 범위의 ±1% 이내여야 한다. | D18 | 달성: D-101 이후 8/8, 오차 0~4‰ (Day 9 실험 ③) | Day 9 |
-| `REQ-WIN-002` | 창문 위치는 0%와 100%(소프트웨어 한계값)를 초과하지 않아야 하며, 한계에 도달하면 모터 출력을 0으로 설정해야 한다. | D18 | **미달**: 전체 스텝에서 최대 18‰ 초과 (Day 9 실험 ④). 속도 기반 제어 적용 후 Day 13 재검증 | Day 9 → 13 |
+| `REQ-WIN-002` | 창문 위치는 0%와 100%(소프트웨어 한계값)를 초과하지 않아야 하며, 한계에 도달하면 모터 출력을 0으로 설정해야 한다. | D18 | **미달**: 전체 스텝에서 목표 위치를 최대 18‰ 초과 (Day 9 실험 ④). Day 13 재측정 21회에서도 최대 위치가 목표 위치를 15~18‰ 초과. 속도 기반 제어는 후속 과제로 이월 | Day 9 → 13 |
 | `REQ-WIN-003` | 모터 출력 듀티는 80%를 초과하지 않아야 한다. | 모터 정격 7.4 V, 완충 시 전원 전압 상승 | 달성: `test_motor` 상한 시험 통과, 실험 중 최대 800‰ | Day 9 |
-| `REQ-WIN-004` | 닫힘 방향 이동 중 끼임이 감지되면 모터를 정지한 후 열림 방향으로 역회전해야 한다. (데모 수준, 법규 시험 조건 미적용) | FMVSS 118 S5 개념 참고 | 미검증 | Day 13 |
+| `REQ-WIN-004` | 닫힘 방향 이동 중 끼임이 감지되면 모터를 정지한 후 열림 방향으로 역회전해야 한다. (데모 수준, 법규 시험 조건 미적용) | FMVSS 118 S5 개념 참고 | **부분 달성(데모 수준)**: 천을 이용한 끼임 모사 시험 6/6회 역회전 성공, 반응 시간 중앙값 65 ms, 정상 닫힘 시험 1/21회 오감지 발생. 점진적인 끼임 상황에서는 감지 지연 확인(D-145) | Day 13 |
 | `REQ-WIN-005` | ECU는 CAN 제어 명령을 통해 목표 위치를 수신할 수 있어야 한다. | D18 | 달성: 목표 위치 정착 오차 1~4‰ (10/10, Day 10 실험 ①) | Day 10 |
 | `REQ-SAFE-001` | ECU 리셋 이후 유효한 새 명령을 수신하기 전까지 모터 출력을 0으로 유지해야 한다. | Day 8 Safety Mechanism 표 | 달성: WWDG 리셋 3/3, 재부팅 후 재구동 없음 (Day 9 실험 ⑤). 리셋 중 관성 회전 약 1바퀴는 별도 한계로 기록 | Day 9 |
 | `REQ-SAFE-002` | WIN_CMD를 150 ms 동안 수신하지 못한 경우, 160 ms 이내에 모터를 브레이크 상태로 전환해야 하며, 전환 후 추가 이동량은 400카운트(약 180‰) 이하여야 한다. 기존 req_id와 다른 새로운 명령을 수신하기 전까지 재구동하지 않아야 한다. | D13, FTTI 개념(감지 시간 + 반응 시간) | 달성(D-117 이후): 브레이크 전환 시간 150~153 ms(11/11), 전환 후 추가 이동량 307~336카운트(6/6), 재구동 0회(11회 시험). 기존 요구사항("출력 0")으로는 관성 회전에 따른 추가 이동량 2,796~2,821카운트를 검증 기준에서 식별할 수 없어 요구사항 문구 변경(Day 10 실험 ②) | Day 10 |
@@ -237,7 +238,7 @@
 | | | | 4 | 하위 4비트 alive counter |
 | `0x2A1` WIN_STS | ECU → BCM | 50 ms | 0 | 현재 제어 모드 (0 = 정지, 1 = 위치 제어, 0x80 = UART 시험 모드) |
 | | | | 1~2 | 현재 위치 ‰ |
-| | | | 3 | 상태 플래그: bit 0 = 끝단 구동 차단, bit 1 = 통신 두절, bit 2 = 재구동 대기 |
+| | | | 3 | 상태 플래그: bit 0 = 끝단 구동 차단, bit 1 = 통신 두절, bit 2 = 재구동 대기, bit 3 = 끼임 감지에 따른 역회전 (새로운 명령을 수신할 때까지 유지, Day 13) |
 | | | | 4 | 마지막으로 실행한 명령의 req_id |
 | | | | 5 | 하위 4비트 alive counter |
 
