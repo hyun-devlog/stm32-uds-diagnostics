@@ -16,6 +16,7 @@ TESTS=(
   "test_motor:"
   "test_win:$APP/pid.c $APP/win.c"
   "test_wincom:$APP/wincom.c"
+  "test_pinch:$APP/pinch.c"
   "test_security:$APP/security.c"
 )
 

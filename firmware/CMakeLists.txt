@@ -62,6 +62,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/app/wincom.c
     Core/Src/app/security.c
     Core/Src/app/rng_hw.c
+    Core/Src/app/pinch.c
 )
 
 # Add include paths
