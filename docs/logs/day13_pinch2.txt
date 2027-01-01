@@ -1,0 +1,15 @@
+blocks=14 normal=14 pinch=0
+#1 normal  max=1018‰ final=995‰ reach990=430 ms
+#2 normal  max=1018‰ final=995‰ reach990=430 ms
+#3 normal  max=1018‰ final=995‰ reach990=430 ms
+#4 normal  max=1018‰ final=995‰ reach990=430 ms
+#5 normal  max=1018‰ final=995‰ reach990=430 ms
+#6 normal  max=1017‰ final=995‰ reach990=430 ms
+#7 normal  max=1016‰ final=995‰ reach990=430 ms
+#8 normal  max=1018‰ final=995‰ reach990=430 ms
+#9 normal  max=1017‰ final=995‰ reach990=430 ms
+#10 normal  max=1017‰ final=995‰ reach990=430 ms
+#11 normal  max=1018‰ final=995‰ reach990=430 ms
+#12 normal  max=1018‰ final=995‰ reach990=430 ms
+#13 normal  max=1017‰ final=995‰ reach990=430 ms
+#14 normal  max=1017‰ final=995‰ reach990=430 ms

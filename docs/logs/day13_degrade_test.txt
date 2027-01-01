@@ -1,0 +1,25 @@
+# day13_degrade_test
+# date: 2027-01-01 18:31:59 +0900  host: canpi
+# cmd: python3 degrade_run.py --out /home/user/logs/day13_degrade_test --runs 2
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+degrade_run: 2회, 출력 /home/user/logs/day13_degrade_test_*.csv
+# day13_degrade_test
+# date: 2027-01-01 18:33:20 +0900  host: canpi
+# cmd: python3 degrade_run.py --out /home/user/logs/day13_degrade_test --runs 2
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+degrade_run: 2회, 출력 /home/user/logs/day13_degrade_test_*.csv
+[ 1/2] fault   열화 20 s → 0.60: 두절  10.4 s 뒤 (누락률 0.31), 누락 40/229, 최대 간격 200 ms
+[ 2/2] fault   열화 30 s → 0.60: 두절  10.4 s 뒤 (누락률 0.21), 누락 33/230, 최대 간격 200 ms
+송신 오류 0회
+# exit=0
+
+# day13_degrade_test
+# date: 2027-01-01 18:35:49 +0900  host: canpi
+# cmd: python3 degrade_run.py --out /home/user/logs/day13_degrade_test --runs 2
+# can0: state UP state ERROR-ACTIVE bitrate 500000 
+degrade_run: 2회, 출력 /home/user/logs/day13_degrade_test_*.csv
+[ 1/2] fault   열화 20 s → 0.60: 두절  10.4 s 뒤 (누락률 0.31), 누락 40/229, 최대 간격 200 ms
+[ 2/2] fault   열화 30 s → 0.60: 두절  10.4 s 뒤 (누락률 0.21), 누락 33/230, 최대 간격 200 ms
+송신 오류 0회
+# exit=0
+

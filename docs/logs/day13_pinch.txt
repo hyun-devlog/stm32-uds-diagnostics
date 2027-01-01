@@ -1,0 +1,14 @@
+blocks=12 normal=7 pinch=5
+#1 normal  max=1016‰ final=997‰ reach990=430 ms
+#2 normal  max=1015‰ final=997‰ reach990=430 ms
+#3 normal  max=1016‰ final=997‰ reach990=430 ms
+#4 normal  max=1016‰ final=998‰ reach990=430 ms
+#5 normal  max=1016‰ final=997‰ reach990=430 ms
+#6 normal  max=1016‰ final=997‰ reach990=430 ms
+#7 pinch   pos=802‰ ref=28.8 cnt/5ms half_at=72 reverse_at=84 latency=60 ms out 415→-554‰ final=547‰
+#8 pinch   pos=829‰ ref=26.6 cnt/5ms half_at=69 reverse_at=80 latency=55 ms out 370→-555‰ final=574‰
+#9 normal  max=1018‰ final=998‰ reach990=430 ms
+#10 pinch   pos=744‰ ref=31.0 cnt/5ms half_at=72 reverse_at=93 latency=105 ms out 504→-556‰ final=488‰
+#11 pinch   pos=745‰ ref=31.0 cnt/5ms half_at=52 reverse_at=155 latency=515 ms out 504→-556‰ final=493‰
+#12 pinch   pos=198‰ ref=28.8 cnt/5ms half_at=22 reverse_at=35 latency=65 ms out 800→-413‰ final=-4‰
+latency n=5 median=65 ms min=55 max=515

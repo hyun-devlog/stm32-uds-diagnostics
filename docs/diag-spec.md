@@ -41,7 +41,7 @@
 | DiagnosticSessionControl | `0x10` | O | O | (Day 16) | 아니요 | 구현 완료 (서브 기능 `0x01`, `0x03`) |
 | ECUReset | `0x11` | O | O | (Day 16) | 아니요 | 구현 완료 (Day 6, hardReset(`0x01`)만 지원) |
 | ClearDiagnosticInformation | `0x14` | O | O | (Day 16) | 아니요 | 구현 중 (Day 5, 전체 DTC 삭제 그룹 `FFFFFF`만 지원) |
-| ReadDTCInformation | `0x19` | O | O | (Day 16) | 아니요 | 구현 (Day 5 `0x01`·`0x02`, Day 11 `0x04` Freeze Frame) |
+| ReadDTCInformation | `0x19` | O | O | (Day 16) | 아니요 | 구현 (Day 5 `0x01`·`0x02`, Day 11 `0x04` Freeze Frame, Day 130x14 FDC) |
 | ReadDataByIdentifier | `0x22` | O | O | (Day 16) | 아니요 (DID별 세션 접근 조건은 6절 참조) | 구현 (Day 4) |
 | SecurityAccess | `0x27` | X (`0x7F`) | O | (Day 16) | 아니요 (해당 서비스에서 보안 해제 수행) | 구현 (Day 11, 레벨 1: `0x01`/`0x02`). 보드 미검증 |
 | RoutineControl | `0x31` | X (`0x7F`) | O | (Day 16) | 예 (레벨 1) | 구현 (Day 11, `startRoutine` `0x01`, RID `0x0201`만 지원). 보드 미검증 |
@@ -90,6 +90,7 @@
 | `REQ-DIAG-022` | ECU는 확장 세션에서 `27 01` 요청에 `67 01 <Seed 4B>`로 응답하고, `27 02 <Key 4B>` 요청의 Key가 유효하면 `67 02`로 응답하여 보안 레벨 1을 해제해야 한다. 잘못된 Key가 3회 입력되면 `0x36`을 반환하고, 이후 10,000 ms 동안 `0x37`을 반환해야 한다. 부팅 직후에도 동일한 지연을 적용해야 한다. 유효한 Seed 없이 Key를 요청하면 `0x24`를 반환해야 하며, `0x10` 요청 또는 S3 만료 시 보안 상태를 다시 잠가야 한다. | ISO 14229-1 요약 자료, 공개 취약점 사례(시도 제한·지연 부재) | `test_security` 전체, `test_sa_session`, `test_sa_boot_delay`, `test_sa_length`, `test_sa_wrong_keys`, `test_relock`, `test_no_hooks` |
 | `REQ-DIAG-023` | ECU는 확장 세션에서 보안 레벨 1이 해제된 경우에만 `31 01 02 01` 요청을 수행하고 `71 01 02 01`로 응답해야 한다. 기본 세션에서는 `0x7F`, 보안 잠금 상태에서는 `0x33`, 창문이 정지 상태(모드 OFF, 듀티 0, 최근 5 ms 동안 엔코더 변화 0)가 아니면 `0x22`, 지원하지 않는 RID에는 `0x31`을 반환해야 한다. | Day 9 한계(원점 복귀 없음), D18 | `test_sa_unlock_and_routine`, `test_routine_nrc`, `test_relock` |
 | `REQ-DIAG-024` | ECU는 DTC의 `testFailed`가 0에서 1로 전환되는 시점에 창문 상태(DID `0x0120`, 11 B)를 저장해야 한다. 기록 `0x01`은 삭제 이후 최초 발생 기록, `0x02`는 가장 최근 발생 기록으로 관리한다. `19 04 <DTC 3B> <기록 번호>` 요청에는 `59 04 <DTC 3B> <상태> [<기록 번호> 01 01 20 <데이터 11B>]...` 형식으로 응답해야 한다. 저장된 기록이 없으면 DTC와 상태만 반환하고, 존재하지 않는 DTC 또는 지원하지 않는 기록 번호에는 `0x31`을 반환해야 한다. `14 FF FF FF` 요청 시 저장된 기록도 함께 삭제해야 한다. | ISO 14229-1 `0x19 04` 요약 자료, M1-3·T11-3 | `test_snap_first_last`, `test_snap_clear`, `test_snap_cycle_keeps`, `test_snap_final`, `test_snap_bad_args`, `test_rdtc_snapshot`, `test_rdtc_snapshot_nrc` |
+| `REQ-DIAG-025` | ECU는 `19 14` 요청에 Fault Detection Counter가 `0x01`~`0x7E`(prefailed)인 DTC만 `59 14 (<DTC 3B> <FDC 1B>)...` 형식으로 응답해야 한다. | ISO 14229-1 reportDTCFaultDetectionCounter, Day 13 | `test_rdtc_fdc` |
 
 ## 5. NRC 판정 순서 (Day 3)
 
@@ -192,14 +193,17 @@
 | `REQ-DIAG-020` 자원 여유량 DID | — | `did.c`, `tasks.c`의 `update_resource_did()` | `test_rdbi_resources` | 수동: Day 8 실험 ③ (하트비트 출력값과 일치 3/3, 기본 세션 NRC `0x31` 반환 확인) | 단위시험 통과, 보드 수동 시험 완료 |
 | `REQ-DIAG-021` 자가 점검 결과 DID | D19 | `selftest.c`, `did.c`의 `did_set_selftest()`, `main.c`(부팅 시 자가 점검) | `test_rdbi_selftest` | 수동: Day 8 실험 ⑦ (`day8_selfcheck_pi.txt` ⑦-0 기본 세션 NRC `0x31`, ⑦-1 확장 세션 응답이 부팅 기록과 일치), `day8_selfcheck_board.txt`(보드·PC CRC 7/7 일치) | 단위시험 통과, 보드 수동 시험 완료. RAM 시험 FAIL 경로 및 Flash 손상 검출은 **보드 미검증**(고장 주입 Day 15) |
 | `REQ-WIN-001` 위치 제어 정착 | D18, D5 | `win.c`의 `win_step()`, `pid.c`, `tasks.c`의 `MotorTask()` | `test_pid_p`, `test_win_modes`, `test_deadband` | 수동: Day 9 실험 ③ 재측정 (`day9_track2.txt`, 0/25/50/75/100% 스텝 8회) | 단위시험 통과, 보드 시험 8/8 정착(오차 0~4‰, D-101 이후). D-100에서는 전체 스텝 중 1회 미정착(+13‰) |
-| `REQ-WIN-002` 끝 위치 제한 | D18 | `win.c`의 `win_step()`(목표 범위 제한, 끝 위치 초과 방향 출력 차단, 끝 근처 감속) | `test_win_limits`, `test_end_cap` | 수동: Day 9 실험 ④ (`day9_track.txt`, `day9_track2.txt`, 0↔100% 스텝) | 단위시험 통과. **보드 시험 미달**: 관성으로 최대 18‰ 초과. 속도 기반 제어 적용 후 Day 13 재검증 |
+| `REQ-WIN-002` 끝 위치 제한 | D18 | `win.c`의 `win_step()`(목표 범위 제한, 끝 위치 초과 방향 출력 차단, 끝 근처 감속) | `test_win_limits`, `test_end_cap` | 수동: Day 9 실험 ④ (`day9_track.txt`, `day9_track2.txt`, 0↔100% 스텝) | 단위시험 통과. **보드 시험 미달**: 관성으로 인해 목표 위치를 최대 18‰ 초과(Day 9). Day 13 재측정 21회에서도 최대 위치가 목표 위치를 15~18‰ 초과. 속도 기반 제어는 미적용 상태로 후속 과제에 이월 |
 | `REQ-WIN-003` 출력 듀티 상한 | D18 | `motor.h`의 `motor_clamp()`, `motor_duty_to_ccr()` | `test_clamp`, `test_slow_decay` | 수동: Day 9 실험 ①·② (`day9_motor_open.txt`, `day9_step.txt`, 최대 출력 800‰) | 단위시험 통과, 보드 시험에서 출력 상한 초과 없음 |
-| `REQ-SAFE-001` 리셋 후 출력 0 | D19 | `motor.c`의 `motor_init()`, `win.c`(`WIN_OFF` → 0), `tasks.c`(motorTask 생존 감시, `WDG_MISS_MOTOR`) | `test_zero`, `test_win_modes` | 수동: Day 9 실험 ⑤ (`day9_wdg_motor.txt`, 구동 중 WWDG 리셋 3회) | 단위시험 통과, 보드 시험 3/3 재구동 없음. 리셋 중 관성 회전(약 1바퀴)은 별도 한계로 기록. `motorTask` 단독 정지에 따른 리셋은 **보드 미검증** |
+| `REQ-WIN-004` 끼임 시 역회전 | D-140~145 | `pinch.c`의 `pinch_step()`·`pinch_reverse_target()`, `tasks.c`의 `MotorTask()`(감지한 제어 주기 내 역회전), `wc_send_sts()`(PINCH 플래그 설정) | `test_stall_trips_after_debounce`, `test_blank_at_start`, `test_brief_dip_no_trip`, `test_threshold_boundary`, `test_opening_and_low_duty_ignored`, `test_end_zone_ignored`, `test_reverse_target`, `test_normal_close_no_trip` | 수동: Day 13 실험 ② (`day13_pinch_board.txt`, `day13_pinch2_board.txt`) | 단위시험 22 checks 통과. 보드 시험: 천을 이용한 끼임 모사 시험 6/6회 역회전 성공, 반응 시간 중앙값 65 ms, 정상 닫힘 시험 1/21회 오감지 발생. 점진적인 끼임 상황 1회에서 반응 시간 515 ms 기록 (데모 수준) |
 | `REQ-WIN-005` CAN 목표 위치 명령 | D18 | `wincom.c`(`wincom_rx()`), `can_drv.c`(필터 뱅크 2, `0x2A0` → FIFO0), `tasks.c`(`wc_on_frame()`, `wc_send_sts()`) | `test_boot_baseline`, `test_repeat_ignored`, `test_bad_frames`, `test_build_sts` | 수동 검증: Day 10 실험 ① (`day10_cmd.txt`, `day10_cmd_uart.txt`, `day10_cmd_bcm.txt`) | 단위시험 통과(`test_wincom` 32개 검증 항목). 보드 시험: 목표 위치 정착 오차 1~4‰(10/10), 부팅 후 최초 수신 프레임에 대한 명령 미실행 확인 |
+| `REQ-SAFE-001` 리셋 후 출력 0 | D19 | `motor.c`의 `motor_init()`, `win.c`(`WIN_OFF` → 0), `tasks.c`(motorTask 생존 감시, `WDG_MISS_MOTOR`) | `test_zero`, `test_win_modes` | 수동: Day 9 실험 ⑤ (`day9_wdg_motor.txt`, 구동 중 WWDG 리셋 3회) | 단위시험 통과, 보드 시험 3/3 재구동 없음. 리셋 중 관성 회전(약 1바퀴)은 별도 한계로 기록. `motorTask` 단독 정지에 따른 리셋은 **보드 미검증** |
 | `REQ-SAFE-002` 통신 두절 시 정지 | D13 | `wincom.c`(`wincom_poll()`, 150 ms), `tasks.c`(`MotorTask()` 통신 두절 판정·브레이크 상태 유지), `motor.c`(`motor_brake()`) | `test_timeout_edge`, `test_rx_after_now`, `test_tick_wrap`, `test_recover_needs_new_req`, `test_brake` | 수동 검증: Day 10 실험 ②·②-b (`day10_stop*.txt`, `day10_brake*.txt`) | 단위시험 통과. 보드 시험: 마지막 메시지 수신부터 브레이크 상태 전환까지 150~153 ms(11/11), 브레이크 적용 후 추가 이동량 307~336카운트(6/6, 400카운트 이하), 동일한 req_id 수신에 따른 재구동 0회(11회 시험) |
+| `REQ-SAFE-003` 고장별 기능 제한 | D-148~151 | `failsafe.c`의 `fs_step()`, `fs_apply()` | `test_init_normal`, `test_warning_hold`, `test_safe_stop_needs_new_req`, `test_pinch_degrade`, `test_fault_priority_and_exit`, `test_tick_wrap` | 미연결 | 단위시험 통과, 펌웨어 미포함 |
 | `REQ-DIAG-022` SecurityAccess | D12 | `security.c` (`sec_request_seed()`, `sec_send_key()`, `sec_lock()`), `uds.c` (`svc_security_access()`, 재잠금 처리), `diag.c` (`diag_set_hooks()`), `rng_hw.c` | `test_security` (43 checks), `test_sa_session`, `test_sa_boot_delay`, `test_sa_length`, `test_sa_wrong_keys`, `test_relock`, `test_no_hooks` | 자동: `sa_default` / 수동: `logs/day12_h5.txt`, `day12_h11.txt` (Seed 100개 고유), `day12_zero.txt` (보안 해제 `67 02`) | 단위시험 및 보드 검증 완료. 잘못된 Key 3회 입력과 지연 처리(`0x36`·`0x37`)는 **보드 미검증**. RNG Seed 오류로 유휴 상태 이후 첫 요청에서 `0x22` 반환 (#R) |
 | `REQ-DIAG-023` 원점 설정 루틴 | D12, D18 | `uds.c` (`svc_routine_control()`, 판정 3단계), `tasks.c` (`diag_zero_pos()`, `s_mot_dcnt`, D-134) | `test_sa_unlock_and_routine`, `test_routine_nrc`, `test_relock` | 자동: `rc_default`, `rc_locked` / 수동: `logs/day12_zero.txt` (정지 상태 `71`, 이동 중 30/30 `0x22`) | 단위시험 및 보드 검증 완료. 원점 설정 후 실제 카운트가 0이 되는지 확인하는 시험과 경쟁 상태 재현은 **보드 미검증** |
 | `REQ-DIAG-024` Freeze Frame | D6, D13 | `dtc.c` (`snap_capture()`, `dtc_snapshot()`, `dtc_set_snapshot_fn()`), `uds.c` (`read_dtc_snapshot()`), `tasks.c` (`dtc_snap_fill()`) | `test_snap_first_last`, `test_snap_clear`, `test_snap_cycle_keeps`, `test_snap_final`, `test_snap_bad_args`, `test_rdtc_snapshot`, `test_rdtc_snapshot_nrc` | 자동: `rdtc_snap_none`, `rdtc_snap_bad_dtc` / 수동: `logs/day12_ff.txt` (이동 중 통신 두절, 기록 01·02, 위치 712‰, 플래그 0x0C) | 단위시험 및 보드 검증 완료. 동일 고장 재발 시 최근 기록 갱신 동작은 **보드 미검증** |
+| `REQ-DIAG-025` FDC 조회 | D-146, D-147 | `uds.c`의 `read_dtc_fdc()`, `dtc.c`의 `dtc_fdc()` | `test_rdtc_fdc` | 보드 미시험 | 단위시험 통과. U0140-87은 두절 전 FDC가 양수가 되지 않음(D-147) |
 
 ### 추적표를 통해 확인한 요구사항 및 검증 공백 (Day 7)
 
@@ -217,12 +221,13 @@
 | 요구사항 ID | 요구사항 | 정의 근거 | 검증 결과 | 일정 |
 |---|---|---|---|---|
 | `REQ-WIN-001` | ECU는 열림 0~100%의 목표 위치를 수신하면 창문을 해당 위치로 이동시키고, 정착 오차는 전체 이동 범위의 ±1% 이내여야 한다. | D18 | 달성: D-101 이후 8/8, 오차 0~4‰ (Day 9 실험 ③) | Day 9 |
-| `REQ-WIN-002` | 창문 위치는 0%와 100%(소프트웨어 한계값)를 초과하지 않아야 하며, 한계에 도달하면 모터 출력을 0으로 설정해야 한다. | D18 | **미달**: 전체 스텝에서 최대 18‰ 초과 (Day 9 실험 ④). 속도 기반 제어 적용 후 Day 13 재검증 | Day 9 → 13 |
+| `REQ-WIN-002` | 창문 위치는 0%와 100%(소프트웨어 한계값)를 초과하지 않아야 하며, 한계에 도달하면 모터 출력을 0으로 설정해야 한다. | D18 | **미달**: 전체 스텝에서 목표 위치를 최대 18‰ 초과 (Day 9 실험 ④). Day 13 재측정 21회에서도 최대 위치가 목표 위치를 15~18‰ 초과. 속도 기반 제어는 후속 과제로 이월 | Day 9 → 13 |
 | `REQ-WIN-003` | 모터 출력 듀티는 80%를 초과하지 않아야 한다. | 모터 정격 7.4 V, 완충 시 전원 전압 상승 | 달성: `test_motor` 상한 시험 통과, 실험 중 최대 800‰ | Day 9 |
-| `REQ-WIN-004` | 닫힘 방향 이동 중 끼임이 감지되면 모터를 정지한 후 열림 방향으로 역회전해야 한다. (데모 수준, 법규 시험 조건 미적용) | FMVSS 118 S5 개념 참고 | 미검증 | Day 13 |
+| `REQ-WIN-004` | 닫힘 방향 이동 중 끼임이 감지되면 모터를 정지한 후 열림 방향으로 역회전해야 한다. (데모 수준, 법규 시험 조건 미적용) | FMVSS 118 S5 개념 참고 | **부분 달성(데모 수준)**: 천을 이용한 끼임 모사 시험 6/6회 역회전 성공, 반응 시간 중앙값 65 ms, 정상 닫힘 시험 1/21회 오감지 발생. 점진적인 끼임 상황에서는 감지 지연 확인(D-145) | Day 13 |
 | `REQ-WIN-005` | ECU는 CAN 제어 명령을 통해 목표 위치를 수신할 수 있어야 한다. | D18 | 달성: 목표 위치 정착 오차 1~4‰ (10/10, Day 10 실험 ①) | Day 10 |
 | `REQ-SAFE-001` | ECU 리셋 이후 유효한 새 명령을 수신하기 전까지 모터 출력을 0으로 유지해야 한다. | Day 8 Safety Mechanism 표 | 달성: WWDG 리셋 3/3, 재부팅 후 재구동 없음 (Day 9 실험 ⑤). 리셋 중 관성 회전 약 1바퀴는 별도 한계로 기록 | Day 9 |
 | `REQ-SAFE-002` | WIN_CMD를 150 ms 동안 수신하지 못한 경우, 160 ms 이내에 모터를 브레이크 상태로 전환해야 하며, 전환 후 추가 이동량은 400카운트(약 180‰) 이하여야 한다. 기존 req_id와 다른 새로운 명령을 수신하기 전까지 재구동하지 않아야 한다. | D13, FTTI 개념(감지 시간 + 반응 시간) | 달성(D-117 이후): 브레이크 전환 시간 150~153 ms(11/11), 전환 후 추가 이동량 307~336카운트(6/6), 재구동 0회(11회 시험). 기존 요구사항("출력 0")으로는 관성 회전에 따른 추가 이동량 2,796~2,821카운트를 검증 기준에서 식별할 수 없어 요구사항 문구 변경(Day 10 실험 ②) | Day 10 |
+| `REQ-SAFE-003` | ECU는 고장 유형에 따라 기능을 제한해야 한다. 통신 두절·위치 센서·모터 고장 시 출력을 0으로 하고 원인 해소 후 새 명령이 있어야 재구동하며, 반복 끼임 시 같은 운전 사이클 동안 닫힘을 금지해야 한다. | Day 13 | **부분**: PC 단위시험 35 checks, MotorTask 미연결 (D-151) | Day 13 → 이월 |
 
 - Vehicle HAL(`vhal_get/vhal_set`)은 속성 ID 기반의 학습용 인터페이스이며, Android VHAL이나 COVESA VSS 등 특정 규격을 구현한 것은 아니다.
 - 통신 두절 시 대응 동작은 Day 10에서 `REQ-SAFE-002`로 정의하였다. 추가 이동량의 허용 기준인 400카운트는 무부하 조건에서 측정한 최대값(336카운트)에 여유를 반영한 값이며, 실제 창문 부하 조건에서는 재산정해야 한다.
@@ -237,7 +242,7 @@
 | | | | 4 | 하위 4비트 alive counter |
 | `0x2A1` WIN_STS | ECU → BCM | 50 ms | 0 | 현재 제어 모드 (0 = 정지, 1 = 위치 제어, 0x80 = UART 시험 모드) |
 | | | | 1~2 | 현재 위치 ‰ |
-| | | | 3 | 상태 플래그: bit 0 = 끝단 구동 차단, bit 1 = 통신 두절, bit 2 = 재구동 대기 |
+| | | | 3 | 상태 플래그: bit 0 = 끝단 구동 차단, bit 1 = 통신 두절, bit 2 = 재구동 대기, bit 3 = 끼임 감지에 따른 역회전 (새로운 명령을 수신할 때까지 유지, Day 13) |
 | | | | 4 | 마지막으로 실행한 명령의 req_id |
 | | | | 5 | 하위 4비트 alive counter |
 

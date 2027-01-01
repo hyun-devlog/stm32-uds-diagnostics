@@ -94,7 +94,7 @@ def rx_loop(sock):
                     extra = f"  (명령 → 반영 {now_ms() - state['t_req']:.1f} ms, Pi 기준)"
                     state["t_req"] = None
             log(f"[sts] mode={MODE_NAME.get(mode, mode)} pos={pos} flags=0x{fl:02X}"
-                f"{' LIMIT' if fl & 1 else ''}{' LOST' if fl & 2 else ''}{' WAIT' if fl & 4 else ''}"
+                f"{' LIMIT' if fl & 1 else ''}{' LOST' if fl & 2 else ''}{' WAIT' if fl & 4 else ''}{' PINCH' if fl & 8 else ''}"
                 f" req={req}{extra}")
             prev = key
 
